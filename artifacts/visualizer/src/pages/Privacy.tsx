@@ -6,12 +6,12 @@ export default function Privacy() {
   return (
     <article className="max-w-3xl mx-auto space-y-6 leading-relaxed text-sm sm:text-base">
       <h1 className="text-3xl font-bold">개인정보처리방침</h1>
-      <p>PackeTracing(https://4d4cat.com)의 서비스 이용 과정에서 사용하는 브라우저 저장 기능, 방문 분석, 광고 및 댓글 서비스와 관련된 개인정보 처리 내용을 안내합니다.</p>
-      <p className="text-muted-foreground">시행일: 2026년 12월 27일</p>
+      <p>PackeTracing(https://packetracing.4d4cat.com)의 서비스 이용 과정에서 사용하는 브라우저 저장 기능, 방문 분석, 광고 및 댓글 서비스와 관련된 개인정보 처리 내용을 안내합니다.</p>
+      <p className="text-muted-foreground">시행일: 2026년 12월 28일</p>
 
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">1. 처리 목적과 항목</h2>
-        <p>사이트는 학습 콘텐츠를 회원가입이나 로그인 없이 제공합니다. 댓글 작성에만 GitHub 로그인이 필요합니다. 사이트 자체의 주제 검색·필터는 브라우저에서 처리하며, 검색어를 별도 계정 정보와 연결하는 기능은 제공하지 않습니다.</p>
+        <p>사이트는 학습 콘텐츠를 회원가입이나 로그인 없이 제공합니다. 댓글 작성 및 반응에는 GitHub 로그인이 필요합니다. 사이트 자체의 주제 검색·필터는 브라우저에서 처리하며, 검색어를 별도 계정 정보와 연결하는 기능은 제공하지 않습니다.</p>
         <ul className="list-disc pl-5 space-y-1">
           <li><strong>화면 설정:</strong> 선택한 테마를 브라우저 localStorage의 <code>theme</code> 항목에 저장합니다.</li>
           <li><strong>방문 통계:</strong> Google Analytics 4를 통해 페이지 이용 현황 등을 분석할 수 있습니다. Google 서비스는 쿠키, 온라인 식별자, 기기·브라우저 정보, 방문 및 상호작용 정보 등을 처리할 수 있습니다.</li>
@@ -51,9 +51,9 @@ export default function Privacy() {
 
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">5. 운영 및 개인정보 문의</h2>
-        <p>사이트명: PackeTracing · 운영 도메인: <a className="text-primary underline underline-offset-2" href="https://4d4cat.com/">4d4cat.com</a></p>
+        <p>사이트명: PackeTracing · 운영 도메인: <a className="text-primary underline underline-offset-2" href="https://packetracing.4d4cat.com/">packetracing.4d4cat.com</a></p>
         <p>운영·개인정보 보호 관련 문의: <a className="text-primary underline underline-offset-2" href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a></p>
-        <p>문의 이메일에는 요청 처리에 꼭 필요한 정보만 포함해 주세요. 민감한 정보, 비밀번호 또는 불필요한 신분증 사본은 보내지 마세요. 기술 설명 오류·개선 제안은 <Link href="/contact" className="text-primary underline underline-offset-2">문의 및 오류 제보 안내</Link>를 참고해 주세요. 공개 GitHub Issues에는 개인정보를 게시하지 마세요.</p>
+        <p>문의 이메일에는 요청 처리에 꼭 필요한 정보만 포함해 주세요. 민감한 정보, 비밀번호 또는 불필요한 신분증 사본은 보내지 마세요. 기술 설명 오류·개선 제안은 <Link href="/contact" className="text-primary underline underline-offset-2">문의 및 오류 제보 안내</Link>를 참고해 주세요. 공개 GitHub Issues 및 Discussions에는 개인정보를 게시하지 마세요.</p>
       </section>
 
       <section className="space-y-2">
