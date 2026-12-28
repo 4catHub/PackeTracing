@@ -23,6 +23,9 @@ for (const route of routes) {
     if (!html.includes('data-testid="description-section"') || !html.includes('data-testid="visualization-panel"') || !html.includes('data-testid="reference-section"')) {
       throw new Error(`Detail body missing: ${route}`);
     }
+    if (html.split('data-testid="comments-section"').length !== 2) {
+      throw new Error(`Detail page must render exactly one comments section: ${route}`);
+    }
     const removedHeading = /<h[1-6]\b[^>]*>(?:학습 확인|학습 목표|자주 하는 오해|자주 묻는 질문|FAQ|문제 풀이)<\/h[1-6]>/i;
     if (html.includes('data-testid="learning-check"') || removedHeading.test(html)) {
       throw new Error(`Unexpected quiz or FAQ section: ${route}`);
@@ -30,6 +33,8 @@ for (const route of routes) {
     if (route.startsWith(`/${CONTENT_CATEGORIES.architecture.path}/`) && !html.includes('data-testid="adoption-section"')) {
       throw new Error(`Architecture adoption cases missing: ${route}`);
     }
+  } else if (html.includes('data-testid="comments-section"')) {
+    throw new Error(`Comments section must only appear on detail pages: ${route}`);
   }
   count++;
 }
@@ -68,6 +73,9 @@ const hasStylesheet = Array.from(notFound.matchAll(/<link\b[^>]*>/g)).some(([lin
 );
 if (!hasStylesheet) {
   throw new Error("404 must link to the built stylesheet");
+}
+if (notFound.includes('data-testid="comments-section"')) {
+  throw new Error("404 must omit the comments section");
 }
 if (notFound.includes("adsbygoogle") || notFound.includes("googletagmanager")) {
   throw new Error("404 must omit AdSense and Analytics");
