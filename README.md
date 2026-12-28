@@ -42,3 +42,7 @@ sequenceDiagram
     Host->>Model: 답변에 사용할 도구 결과 전달
     Model-->>Host: 최종 답변 반환
 ```
+
+## 운영 설정
+
+- [GitHub Discussions 댓글 기능 설정](docs/GISCUS_SETUP.md)

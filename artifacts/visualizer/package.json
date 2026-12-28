@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
     "prebuild": "tsx scripts/generate-sitemap.ts",
-    "build": "tsx scripts/audit-content.ts && vite build --config vite.config.ts && tsx scripts/prerender.ts && tsx scripts/check-prerender.ts",
+    "build": "tsx scripts/check-giscus-config.ts && tsx scripts/audit-content.ts && vite build --config vite.config.ts && tsx scripts/prerender.ts && tsx scripts/check-prerender.ts",
     "check:ssg": "tsx scripts/check-prerender.ts",
     "audit:quality": "tsx scripts/report-content-quality.ts",
     "predev": "tsx scripts/generate-sitemap.ts",
@@ -80,6 +80,7 @@
     "zod": "catalog:"
   },
   "dependencies": {
+    "@giscus/react": "^3.1.0",
     "gsap": "^3.15.0",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"

@@ -18,6 +18,7 @@ function escapeHtml(value: string): string {
 const vite = await createServer({
   configFile: path.join(rootDir, "vite.config.ts"),
   root: rootDir,
+  mode: "production",
   server: { middlewareMode: true, hmr: false },
   appType: "custom",
 });

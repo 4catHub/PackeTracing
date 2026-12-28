@@ -1,9 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
+import { loadEnv } from "vite";
+import { resolveGiscusConfig } from "../src/lib/giscus";
 import { allPublicPaths, getSeo, SITE_ORIGIN } from "../src/lib/seo";
 import { CONTENT_CATEGORIES } from "../src/data/content/categories";
 
-const dir = path.resolve(import.meta.dirname, "../dist/public");
+const rootDir = path.resolve(import.meta.dirname, "..");
+const dir = path.join(rootDir, "dist/public");
+const commentsEnabled = resolveGiscusConfig(loadEnv("production", rootDir, "VITE_")) !== null;
 const routes = allPublicPaths();
 let count = 0;
 for (const route of routes) {
@@ -23,6 +27,16 @@ for (const route of routes) {
     if (!html.includes('data-testid="description-section"') || !html.includes('data-testid="visualization-panel"') || !html.includes('data-testid="reference-section"')) {
       throw new Error(`Detail body missing: ${route}`);
     }
+    const commentsCount = html.split('data-testid="comments-section"').length - 1;
+    if (commentsCount !== (commentsEnabled ? 1 : 0)) {
+      throw new Error(`Unexpected comments section count: ${route}`);
+    }
+    if (commentsEnabled && !html.includes(`data-giscus-term="${route.slice(1)}"`)) {
+      throw new Error(`Incorrect article discussion mapping: ${route}`);
+    }
+    if (html.includes("<giscus-widget")) {
+      throw new Error(`The comment widget must mount client-side only: ${route}`);
+    }
     const removedHeading = /<h[1-6]\b[^>]*>(?:학습 확인|학습 목표|자주 하는 오해|자주 묻는 질문|FAQ|문제 풀이)<\/h[1-6]>/i;
     if (html.includes('data-testid="learning-check"') || removedHeading.test(html)) {
       throw new Error(`Unexpected quiz or FAQ section: ${route}`);
@@ -30,6 +44,8 @@ for (const route of routes) {
     if (route.startsWith(`/${CONTENT_CATEGORIES.architecture.path}/`) && !html.includes('data-testid="adoption-section"')) {
       throw new Error(`Architecture adoption cases missing: ${route}`);
     }
+  } else if (html.includes('data-testid="comments-section"')) {
+    throw new Error(`Comments section must only appear on detail pages: ${route}`);
   }
   count++;
 }
@@ -68,6 +84,9 @@ const hasStylesheet = Array.from(notFound.matchAll(/<link\b[^>]*>/g)).some(([lin
 );
 if (!hasStylesheet) {
   throw new Error("404 must link to the built stylesheet");
+}
+if (notFound.includes('data-testid="comments-section"')) {
+  throw new Error("404 must omit the comments section");
 }
 if (notFound.includes("adsbygoogle") || notFound.includes("googletagmanager")) {
   throw new Error("404 must omit AdSense and Analytics");
