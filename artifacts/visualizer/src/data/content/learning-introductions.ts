@@ -1,5 +1,6 @@
 // One reader-facing introduction per topic. Keep it plain text and useful before the visualization.
 const introductions: Record<string, string> = {
+  "runtime-language-benchmark": "같은 기능을 프레임워크 없이 구현하면 어디에 시간이 들까요? 견적 CLI, 매출 집계, 재고 예약 API, 작업 큐를 따라가며 구현 시간과 실행 시간의 실측값을 비교합니다.",
   artex: "ARTEX는 보안 점검 목표를 여러 에이전트의 작업으로 나누는 프레임워크입니다. 플래너와 워커가 작업 그래프와 수집한 정보를 어떻게 공유하는지 살펴봅니다.",
   "creator-support-payments": "후원 결제의 승인, 후원 기록 생성, 크리에이터에게 지급하는 과정은 서로 다른 상태로 관리됩니다. 국내 PG와 해외 수납 방식에서 각 역할이 어떻게 달라지는지 비교합니다.",
   "rust-migration": "서비스 일부를 Rust로 전환할 때는 기존 언어의 실행 모델과 병목부터 파악해야 합니다. 어떤 경계에서 교체하고 기존 구성은 어떻게 유지하는지 살펴봅니다.",
