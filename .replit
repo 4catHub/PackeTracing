@@ -1,5 +1,9 @@
 modules = ["nodejs-24"]
 
+# The Nix Chromium launcher supplies its own matching system libraries.
+[nix]
+packages = ["chromium"]
+
 [deployment]
 router = "application"
 deploymentTarget = "autoscale"

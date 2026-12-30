@@ -47,6 +47,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
+      - name: Test OG browser selection and deployment failure handling
+        run: pnpm --filter @workspace/visualizer test:share-browser
+
       - name: Typecheck and build workspace
         run: pnpm run build
 
@@ -88,4 +91,6 @@ jobs:
         env:
           # Enable the Replit-specific Vite plugins without using a real Repl ID.
           REPL_ID: github-actions
+          # Exercise the installed-browser path rather than the Lambda binary.
+          SHARE_BROWSER: system
         run: pnpm run build

@@ -2,8 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
-import chromium from "@sparticuz/chromium";
-import { chromium as playwright, type Page } from "playwright-core";
+import type { Page } from "playwright-core";
+import { launchShareBrowser } from "./share-browser";
 import { allPublicPaths, getSeo, SHARE_WIDTH, SHARE_HEIGHT, SITE_NAME } from "../src/lib/seo";
 
 const dir = path.resolve(import.meta.dirname, "../dist/public");
@@ -127,11 +127,7 @@ async function capture(page: Page, route: string) {
 const routes = allPublicPaths().filter((route) => getSeo(route).ogType === "article");
 let browser;
 try {
-  // Replit and CI are Linux x64; the packaged browser avoids a separate
-  // download or a system Chromium requirement. Other environments can point
-  // at an installed Chromium using CHROMIUM_PATH.
-  const executablePath = process.env.CHROMIUM_PATH || await chromium.executablePath();
-  browser = await playwright.launch({ executablePath, args: chromium.args, headless: true });
+  browser = await launchShareBrowser();
   const context = await browser.newContext({
     viewport: { width: 1280, height: 1100 },
     deviceScaleFactor: 1,

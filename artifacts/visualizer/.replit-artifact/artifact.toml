@@ -29,3 +29,5 @@ serve = "static"
 [services.env]
 PORT = "20016"
 BASE_PATH = "/"
+# Use Nix-managed Chromium for build-time OG rendering in Replit.
+SHARE_BROWSER = "system"
