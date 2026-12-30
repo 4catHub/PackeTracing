@@ -1,8 +1,8 @@
 modules = ["nodejs-24"]
 
-# The Nix Chromium launcher supplies its own matching system libraries.
+# Browser and libraries come from the version-pinned npm archive; only tar is needed.
 [nix]
-packages = ["chromium"]
+packages = ["gnutar"]
 
 [deployment]
 router = "application"
