@@ -521,9 +521,10 @@ function SpecError({ spec, issues }: { spec: WorkflowVisualizationSpec; issues: 
   );
 }
 
-export default function WorkflowFocusedViz({ spec, TopologyCanvas }: {
+export default function WorkflowFocusedViz({ spec, TopologyCanvas, ExecutionTrace }: {
   spec: WorkflowVisualizationSpec;
   TopologyCanvas?: ComponentType<WorkflowTopologyCanvasProps>;
+  ExecutionTrace?: ComponentType<WorkflowTopologyCanvasProps>;
 }) {
   const reducedMotion = useReducedMotion() ?? false;
   const issues = useMemo(() => validateWorkflowSpec(spec), [spec]);
@@ -585,7 +586,9 @@ export default function WorkflowFocusedViz({ spec, TopologyCanvas }: {
           setFrame(index === null ? 0 : index + 1);
         }}
       />
-      {stepIndex === null ? <TopologyOverviewTrace spec={spec} /> : <Waterfall spec={spec} stepIndex={stepIndex} />}
+      {ExecutionTrace ? (
+        <ExecutionTrace spec={spec} stepIndex={stepIndex} playing={playing} selectFrame={index => selectFrame(index === null ? 0 : index + 1)} />
+      ) : stepIndex === null ? <TopologyOverviewTrace spec={spec} /> : <Waterfall spec={spec} stepIndex={stepIndex} />}
     </div>
   );
 }

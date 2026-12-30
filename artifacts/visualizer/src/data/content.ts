@@ -1,3 +1,4 @@
+import { runtimeLanguageBenchmarkContent } from "./content/workflows/runtime-language-benchmark";
 import { artexArchitectureContent } from "./content/architectures/artex";
 import { creatorSupportPaymentsContent } from "./content/workflows/creator-support-payments";
 import { rustMigrationContent } from "./content/architectures/rust-migration";
@@ -79,6 +80,7 @@ export type {
 } from "./content/content-types";
 
 export const contentData: ContentItem[] = [
+  runtimeLanguageBenchmarkContent,
   artexArchitectureContent,
   creatorSupportPaymentsContent,
   rustMigrationContent,

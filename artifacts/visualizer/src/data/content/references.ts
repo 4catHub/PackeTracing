@@ -8,6 +8,15 @@ export interface ContentReference {
 
 // Curated background reading, not a claim that each visualization reproduces the linked implementation.
 export const CONTENT_REFERENCES: Record<string, readonly ContentReference[]> = {
+  "workflow:runtime-language-benchmark": [
+    { title: "Python · http.server", url: "https://docs.python.org/3.12/library/http.server.html" },
+    { title: "Oracle · JDK 21 HttpServer", url: "https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html" },
+    { title: "Node.js · HTTP", url: "https://nodejs.org/docs/latest-v24.x/api/http.html" },
+    { title: "Node.js · Running TypeScript Natively", url: "https://nodejs.org/learn/typescript/run-natively" },
+    { title: "Rust · TcpListener", url: "https://doc.rust-lang.org/std/net/struct.TcpListener.html" },
+    { title: "PHP · stream_socket_server", url: "https://www.php.net/stream_socket_server" },
+    { title: "Go · net/http", url: "https://pkg.go.dev/net/http" },
+  ],
   "architecture:artex": artexReferences,
   "architecture:rust-migration": [
     {
