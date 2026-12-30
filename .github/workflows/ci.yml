@@ -91,6 +91,15 @@ jobs:
         env:
           # Enable the Replit-specific Vite plugins without using a real Repl ID.
           REPL_ID: github-actions
-          # Exercise the installed-browser path rather than the Lambda binary.
-          SHARE_BROWSER: system
+          # Match the actual Replit artifact, not the runner's preinstalled browser.
+          SHARE_BROWSER: packaged
         run: pnpm run build
+
+      - name: Verify real article rendering in minimal Linux without host browser dependencies
+        run: |
+          docker run --rm --network none \
+            -v "$PWD:/workspace:ro" \
+            -w /workspace/artifacts/visualizer \
+            -e REPL_ID=github-actions -e SHARE_BROWSER=packaged \
+            node:24-bookworm-slim \
+            node --import tsx scripts/generate-share-images.ts --smoke

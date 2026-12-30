@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
-    "prebuild": "node --import tsx scripts/generate-catalog.ts && node --import tsx scripts/generate-sitemap.ts",
+    "prebuild": "node --import tsx scripts/check-share-browser.ts && node --import tsx scripts/generate-catalog.ts && node --import tsx scripts/generate-sitemap.ts",
     "build": "node --import tsx scripts/audit-content.ts && vite build --config vite.config.ts && node --import tsx scripts/check-bundle.ts && node --import tsx scripts/prerender.ts && node --import tsx scripts/generate-share-images.ts && node --import tsx scripts/check-prerender.ts && node --import tsx scripts/check-share-http.ts",
     "check:ssg": "node --import tsx scripts/check-prerender.ts && node --import tsx scripts/check-share-http.ts",
     "audit:quality": "tsx scripts/report-content-quality.ts",
@@ -13,7 +13,8 @@
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:bundle": "node --import tsx scripts/check-bundle.ts",
-    "test:share-browser": "node --import tsx --test scripts/share-browser.test.ts"
+    "test:share-browser": "node --import tsx --test scripts/share-browser.test.ts",
+    "check:share-browser": "node --import tsx scripts/check-share-browser.ts"
   },
   "devDependencies": {
     "@fontsource/noto-sans-kr": "5.2.9",

@@ -42,7 +42,39 @@ const address = server.address();
 if (!address || typeof address === "string") throw new Error("Could not start preview server");
 const origin = `http://127.0.0.1:${address.port}`;
 
+const smoke = process.argv.includes("--smoke");
+
 async function capture(page: Page, route: string) {
+  const pageErrors: string[] = [];
+  const failedAssets: string[] = [];
+  const onPageError = (error: Error) => pageErrors.push(error.message.slice(0, 500));
+  const onResponse = (response: import("playwright-core").Response) => {
+    if (response.url().startsWith(origin + "/") && response.status() >= 400) failedAssets.push(`${response.status()} ${new URL(response.url()).pathname}`);
+  };
+  const onRequestFailed = (request: import("playwright-core").Request) => {
+    if (request.url().startsWith(origin + "/")) failedAssets.push(`${request.failure()?.errorText ?? "failed"} ${new URL(request.url()).pathname}`);
+  };
+  page.on("pageerror", onPageError);
+  page.on("response", onResponse);
+  page.on("requestfailed", onRequestFailed);
+  try {
+    await captureVisualization(page, route, !smoke);
+  } catch (cause) {
+    const diagnostics = await page.evaluate(() => ({
+      title: document.title, readyState: document.readyState,
+      heading: document.querySelector("h1")?.textContent?.slice(0, 120),
+      panel: !!document.querySelector('[data-testid="visualization-panel"]'),
+      visualizationReady: !!document.querySelector('[data-testid="visualization-ready"]'),
+    })).catch(() => ({ unavailable: true }));
+    throw new Error(`Share image failed for ${route}; DOM=${JSON.stringify(diagnostics)}; page errors=${JSON.stringify(pageErrors.slice(0, 8))}; failed local assets=${JSON.stringify(failedAssets.slice(0, 8))}`, { cause });
+  } finally {
+    page.off("pageerror", onPageError);
+    page.off("response", onResponse);
+    page.off("requestfailed", onRequestFailed);
+  }
+}
+
+async function captureVisualization(page: Page, route: string, writeImage: boolean) {
   const seo = getSeo(route);
   const response = await page.goto(origin + route, { waitUntil: "domcontentloaded" });
   if (!response?.ok()) throw new Error(`Cannot load ${route}`);
@@ -53,7 +85,8 @@ async function capture(page: Page, route: string) {
     #root > div > header { position: static !important; visibility: hidden !important; }
   ` });
   const panel = page.getByTestId("visualization-panel");
-  await panel.scrollIntoViewIfNeeded();
+  await panel.waitFor({ state: "attached", timeout: 10000 });
+  await panel.scrollIntoViewIfNeeded({ timeout: 10000 });
   await panel.getByTestId("visualization-ready").waitFor({ state: "visible", timeout: 20000 });
   const representativeFrame = panel.locator("[data-og-frame]");
   if (await representativeFrame.count()) await representativeFrame.click({ timeout: 10000 });
@@ -118,17 +151,26 @@ async function capture(page: Page, route: string) {
     ctx.drawImage(img, 0, 0, img.width, cropHeight, (width - w) / 2, 92 + (availableH - h) / 2, w, h);
     return canvas.toDataURL("image/png").split(",")[1];
   }, { data: full.toString("base64"), title: seo.shareTitle, category: seo.category ?? "", site: SITE_NAME, width: SHARE_WIDTH, height: SHARE_HEIGHT, focus });
-  const filename = path.join(dir, seo.image.path.slice(1));
-  await fs.mkdir(path.dirname(filename), { recursive: true });
-  await fs.writeFile(filename, Buffer.from(bytes, "base64"));
-  console.log(`[OG] ${route}`);
+  const png = Buffer.from(bytes, "base64");
+  if (png.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" || png.readUInt32BE(16) !== SHARE_WIDTH || png.readUInt32BE(20) !== SHARE_HEIGHT) {
+    throw new Error("Rendered OG image is not a valid PNG with the expected dimensions");
+  }
+  if (writeImage) {
+    const filename = path.join(dir, seo.image.path.slice(1));
+    await fs.mkdir(path.dirname(filename), { recursive: true });
+    await fs.writeFile(filename, png);
+  }
+  console.log(`[OG${writeImage ? "" : " smoke"}] ${route}`);
 }
 
-const routes = allPublicPaths().filter((route) => getSeo(route).ogType === "article");
-let browser;
+const articleRoutes = allPublicPaths().filter((route) => getSeo(route).ogType === "article");
+// The first three article routes also exercise the screenshot worker pool in
+// CI's minimal Linux container. Smoke captures are not written to dist.
+const routes = smoke ? articleRoutes.slice(0, 3) : articleRoutes;
+let session: Awaited<ReturnType<typeof launchShareBrowser>> | undefined;
 try {
-  browser = await launchShareBrowser();
-  const context = await browser.newContext({
+  session = await launchShareBrowser();
+  const context = await session.browser.newContext({
     viewport: { width: 1280, height: 1100 },
     deviceScaleFactor: 1,
     colorScheme: "light",
@@ -150,15 +192,15 @@ try {
       for (;;) {
         const route = routes[index++];
         if (!route) break;
-        try { await capture(page, route); }
-        catch (error) { throw new Error(`Share image failed for ${route}`, { cause: error }); }
+        await capture(page, route);
       }
     } finally { await page.close(); }
   }));
   const errors = results.filter((result) => result.status === "rejected");
   if (errors.length) throw new AggregateError(errors.map((result) => result.reason), "Share image generation failed");
-  console.log(`[OG] Generated ${routes.length} ${SHARE_WIDTH}×${SHARE_HEIGHT} visualization snapshots`);
+  console.log(`[OG] ${smoke ? "Checked (without writing)" : "Generated"} ${routes.length} ${SHARE_WIDTH}×${SHARE_HEIGHT} visualization snapshots`);
 } finally {
-  await browser?.close();
-  await new Promise<void>((resolve) => server.close(() => resolve()));
+  try { await session?.close(); } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
 }
