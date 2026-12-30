@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
@@ -81,7 +82,7 @@ const getMetadata = (step: number) => {
 
 export default function CiCdViz() {
   const [activeStep, setActiveStep] = useState(-1);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [isDone, setIsDone] = useState(false);
   // Reset handler
   const reset = useCallback(() => {
@@ -165,7 +166,7 @@ export default function CiCdViz() {
           onClick={handlePrev}
           className="p-1.5 rounded-lg border border-border/80 bg-card hover:bg-muted text-muted-foreground transition-colors"
           data-testid="button-prev"
-          title="이전 단계"
+          aria-label="이전 단계" title="이전 단계"
         >
           <ChevronLeft size={13} />
         </button>
@@ -181,7 +182,7 @@ export default function CiCdViz() {
           onClick={handleNext}
           className="p-1.5 rounded-lg border border-border/80 bg-card hover:bg-muted text-muted-foreground transition-colors"
           data-testid="button-next"
-          title="다음 단계"
+          aria-label="다음 단계" title="다음 단계"
         >
           <ChevronRight size={13} />
         </button>
@@ -203,7 +204,7 @@ export default function CiCdViz() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Left Column: SVG Diagram Area */}
         <div className="relative border border-border/60 rounded-2xl bg-card overflow-hidden">
-          <svg viewBox="0 0 500 370" className="w-full h-auto rounded-xl overflow-hidden">
+          <ReadableDiagram minWidth={620}><svg viewBox="0 0 500 370" className="w-full h-auto rounded-xl overflow-hidden">
             <defs>
               <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
                 <path d="M 20 0 L 0 0 0 20" fill="none" className="stroke-neutral-200/50 dark:stroke-neutral-800/30" strokeWidth="1" />
@@ -645,7 +646,7 @@ export default function CiCdViz() {
                 </g>
               </>
             )}
-          </svg>
+          </svg></ReadableDiagram>
         </div>
 
         {/* Right Column: Deployment Inspector & Variables */}

@@ -161,7 +161,7 @@ function SegmentTree({ step }: { step: Step }) {
 export default function PrefixSumSegmentTreeViz() {
   const [mode, setMode] = useState<Mode>("query");
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const steps = useMemo(() => createSteps(mode), [mode]);
   const step = steps[index];
   const last = index === steps.length - 1;

@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import ReadableDiagram from "@/components/ReadableDiagram";
+import { PausableLoop, loop } from "@/components/PausableLoop";
 
 const COMPARISON = [
   { feature: "프로토콜 계층", rest: "HTTP/1.1 (기본)", grpc: "HTTP/2 (필수)" },
@@ -16,6 +17,8 @@ const COMPARISON = [
 
 export default function RestVsGrpcViz() {
   return (
+    <PausableLoop duration={8}>
+      <p className="mb-3 rounded-lg border border-border p-3 text-sm text-muted-foreground">예시 비교: HTTP/1.1 기반 REST의 개별 호출과 HTTP/2 gRPC의 묶음 호출을 대조합니다. REST도 HTTP/2 및 묶음 API를 사용할 수 있으며 DB 조회 횟수는 서버 구현에 따라 달라집니다.</p>
     <div className="space-y-8">
       {/* Visual Workspace - Grid Layout */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -33,7 +36,7 @@ export default function RestVsGrpcViz() {
 
           {/* 100% SVG Diagram for REST Workflow */}
           <div className="relative border border-border/60 rounded-xl bg-card overflow-hidden">
-            <svg viewBox="0 0 400 800" className="w-full h-auto">
+            <ReadableDiagram minWidth={480}><svg viewBox="0 0 400 800" className="w-full h-auto">
               <defs>
                 <pattern id="grid-rest" width="20" height="20" patternUnits="userSpaceOnUse">
                   <path d="M 20 0 L 0 0 0 20" fill="none" className="stroke-zinc-200/40 dark:stroke-zinc-800/30" strokeWidth="1" />
@@ -56,7 +59,7 @@ export default function RestVsGrpcViz() {
                 <text x="200" y="82" textAnchor="middle" className="text-[11px] font-semibold fill-blue-600 dark:fill-blue-400 font-mono">Serializer: JSON (Heavy Text)</text>
                 
                 {/* Autoplay Serializer Highlight */}
-                <motion.rect
+                <loop.rect
                   x="60" y="60" width="280" height="36" rx="6"
                   className="stroke-blue-500 dark:stroke-blue-400 stroke-2 fill-none"
                   animate={{ opacity: [0, 1, 1, 0] }}
@@ -81,7 +84,7 @@ export default function RestVsGrpcViz() {
                 <text x="200" y="171" textAnchor="middle" className="text-[10px] font-bold fill-red-500 dark:fill-red-400">HOLB Waiting Queue (Request #2 Blocked)</text>
                 
                 {/* Blinking HOLB warning overlay */}
-                <motion.rect
+                <loop.rect
                   x="60" y="155" width="280" height="24" rx="6"
                   className="stroke-red-500 dark:stroke-red-400 stroke-1.5 fill-red-500/10"
                   animate={{ opacity: [0, 1, 0.5, 1, 0.5, 1, 0, 0] }}
@@ -116,7 +119,7 @@ export default function RestVsGrpcViz() {
                 <text x="105" y="522" textAnchor="middle" className="text-[9px] fill-amber-500 font-bold font-mono">SELECT * FROM users</text>
                 
                 {/* Active Highlight for DB 1 */}
-                <motion.rect
+                <loop.rect
                   x="25" y="460" width="160" height="85" rx="10"
                   className="stroke-amber-500 dark:stroke-amber-400 stroke-2 fill-none"
                   animate={{ opacity: [0, 1, 1, 0, 0] }}
@@ -131,11 +134,11 @@ export default function RestVsGrpcViz() {
                 {/* DB 2 Node (Posts) */}
                 <rect x="215" y="460" width="160" height="85" rx="10" className="fill-background stroke-border stroke-1.5" />
                 <text x="295" y="482" textAnchor="middle" className="text-xs font-bold fill-foreground">DB: Posts Table</text>
-                <text x="295" y="502" textAnchor="middle" className="text-[9px] fill-muted-foreground font-mono">Query 2 (N+1 Request)</text>
+                <text x="295" y="502" textAnchor="middle" className="text-[9px] fill-muted-foreground font-mono">Query 2 (separate API)</text>
                 <text x="295" y="522" textAnchor="middle" className="text-[9px] fill-amber-500 font-bold font-mono">SELECT * FROM posts</text>
 
                 {/* Active Highlight for DB 2 */}
-                <motion.rect
+                <loop.rect
                   x="215" y="460" width="160" height="85" rx="10"
                   className="stroke-amber-500 dark:stroke-amber-400 stroke-2 fill-none"
                   animate={{ opacity: [0, 1, 1, 0, 0] }}
@@ -147,7 +150,7 @@ export default function RestVsGrpcViz() {
                   }}
                 />
 
-                <text x="200" y="568" textAnchor="middle" className="text-[11px] font-bold fill-amber-600 dark:fill-amber-400 font-sans">Level 4: N+1 Query (2 sequential DB queries)</text>
+                <text x="200" y="568" textAnchor="middle" className="text-[11px] font-bold fill-amber-600 dark:fill-amber-400 font-sans">Level 4: Example: 2 sequential DB queries</text>
               </g>
 
               {/* LEVEL 5: Response & Client Handling */}
@@ -164,7 +167,7 @@ export default function RestVsGrpcViz() {
                 <text x="200" y="721" textAnchor="middle" className="text-[11px] font-bold fill-red-500 dark:fill-red-400 font-sans">JSON.parse() High CPU Overhead (Slow)</text>
                 
                 {/* Level 5 Node Highlight */}
-                <motion.rect
+                <loop.rect
                   x="25" y="605" width="350" height="155" rx="12"
                   className="stroke-red-500 dark:stroke-red-400 stroke-2 fill-none"
                   animate={{ opacity: [0, 1, 1, 0, 0] }}
@@ -177,7 +180,7 @@ export default function RestVsGrpcViz() {
                 />
 
                 {/* Level 5 Processing Box Highlight */}
-                <motion.rect
+                <loop.rect
                   x="60" y="698" width="280" height="38" rx="6"
                   className="stroke-red-500 dark:stroke-red-400 stroke-2 fill-none"
                   animate={{ opacity: [0, 1, 1, 0, 0] }}
@@ -193,7 +196,7 @@ export default function RestVsGrpcViz() {
               {/* ANIMATION ELEMENTS: Packet Flow (REST Side) */}
               
               {/* Request 1 Packet (Client -> Server -> DB1 -> Server) */}
-              <motion.circle
+              <loop.circle
                 r="6"
                 className="fill-blue-500 dark:fill-blue-400"
                 animate={{
@@ -210,7 +213,7 @@ export default function RestVsGrpcViz() {
               />
 
               {/* Database Query 1 Packet (Server -> DB1 -> Server) */}
-              <motion.circle
+              <loop.circle
                 r="4.5"
                 className="fill-amber-500"
                 animate={{
@@ -227,7 +230,7 @@ export default function RestVsGrpcViz() {
               />
 
               {/* Request 2 Packet (Client -> Queue -> Server -> DB2 -> Server) */}
-              <motion.circle
+              <loop.circle
                 r="6"
                 className="fill-blue-500 dark:fill-blue-400"
                 animate={{
@@ -244,7 +247,7 @@ export default function RestVsGrpcViz() {
               />
 
               {/* Database Query 2 Packet (Server -> DB2 -> Server) */}
-              <motion.circle
+              <loop.circle
                 r="4.5"
                 className="fill-amber-500"
                 animate={{
@@ -261,7 +264,7 @@ export default function RestVsGrpcViz() {
               />
 
               {/* Heavy JSON Response Payload (Server -> Client) */}
-              <motion.g
+              <loop.g
                 animate={{
                   y: [320, 320, 80, 80],
                   opacity: [0, 1, 1, 0]
@@ -275,9 +278,9 @@ export default function RestVsGrpcViz() {
               >
                 <rect x={100} y={-14} width={200} height={28} rx={6} className="fill-blue-500/90 dark:fill-blue-600/90 stroke-blue-400/50 stroke-1 shadow-md shadow-blue-500/10" />
                 <text x={200} y={4} textAnchor="middle" className="text-[10px] fill-white font-bold font-mono">📦 JSON Response (~9.7 KB)</text>
-              </motion.g>
+              </loop.g>
 
-            </svg>
+            </svg></ReadableDiagram>
           </div>
         </div>
 
@@ -294,7 +297,7 @@ export default function RestVsGrpcViz() {
 
           {/* 100% SVG Diagram for gRPC Workflow */}
           <div className="relative border border-border/60 rounded-xl bg-card overflow-hidden">
-            <svg viewBox="0 0 400 800" className="w-full h-auto">
+            <ReadableDiagram minWidth={480}><svg viewBox="0 0 400 800" className="w-full h-auto">
               <defs>
                 <pattern id="grid-grpc" width="20" height="20" patternUnits="userSpaceOnUse">
                   <path d="M 20 0 L 0 0 0 20" fill="none" className="stroke-zinc-200/40 dark:stroke-zinc-800/30" strokeWidth="1" />
@@ -317,7 +320,7 @@ export default function RestVsGrpcViz() {
                 <text x="200" y="82" textAnchor="middle" className="text-[11px] font-semibold fill-violet-600 dark:fill-violet-400 font-mono">Serializer: Protobuf (Binary)</text>
                 
                 {/* Autoplay Serializer Highlight */}
-                <motion.rect
+                <loop.rect
                   x="60" y="60" width="280" height="36" rx="6"
                   className="stroke-violet-500 dark:stroke-violet-400 stroke-2 fill-none"
                   animate={{ opacity: [0, 1, 1, 0] }}
@@ -366,7 +369,7 @@ export default function RestVsGrpcViz() {
                 <text x="200" y="522" textAnchor="middle" className="text-[9px] fill-emerald-500 font-bold font-mono">SELECT * FROM users LEFT JOIN posts ON ...</text>
                 
                 {/* Active Highlight for DB */}
-                <motion.rect
+                <loop.rect
                   x="60" y="460" width="280" height="85" rx="10"
                   className="stroke-emerald-500 dark:stroke-emerald-400 stroke-2 fill-none"
                   animate={{ opacity: [0, 1, 1, 0, 0] }}
@@ -395,7 +398,7 @@ export default function RestVsGrpcViz() {
                 <text x="200" y="721" textAnchor="middle" className="text-[11px] font-bold fill-emerald-600 dark:fill-emerald-400 font-sans">Fast Binary Decoding (Sub-millisecond)</text>
                 
                 {/* Level 5 Node Highlight */}
-                <motion.rect
+                <loop.rect
                   x="25" y="605" width="350" height="155" rx="12"
                   className="stroke-emerald-500 dark:stroke-emerald-400 stroke-2 fill-none"
                   animate={{ opacity: [0, 1, 1, 0, 0] }}
@@ -408,7 +411,7 @@ export default function RestVsGrpcViz() {
                 />
 
                 {/* Level 5 Processing Box Highlight */}
-                <motion.rect
+                <loop.rect
                   x="60" y="698" width="280" height="38" rx="6"
                   className="stroke-emerald-500 dark:stroke-emerald-400 stroke-2 fill-none"
                   animate={{ opacity: [0, 1, 1, 0, 0] }}
@@ -424,7 +427,7 @@ export default function RestVsGrpcViz() {
               {/* ANIMATION ELEMENTS: Packet Flow (gRPC Side - Fast Loop) */}
               
               {/* Stream 1 Packet (Client -> Server) */}
-              <motion.circle
+              <loop.circle
                 r="5"
                 className="fill-violet-500 dark:fill-violet-400"
                 animate={{
@@ -441,7 +444,7 @@ export default function RestVsGrpcViz() {
               />
 
               {/* Stream 2 Packet (Client -> Server - slightly staggered) */}
-              <motion.circle
+              <loop.circle
                 r="5"
                 className="fill-emerald-500 dark:fill-emerald-400"
                 animate={{
@@ -458,7 +461,7 @@ export default function RestVsGrpcViz() {
               />
 
               {/* DB Query Packet (Server -> DB -> Server) */}
-              <motion.circle
+              <loop.circle
                 r="5"
                 className="fill-emerald-500"
                 animate={{
@@ -475,7 +478,7 @@ export default function RestVsGrpcViz() {
               />
 
               {/* Compact Binary Response Payload (Server -> Client) */}
-              <motion.g
+              <loop.g
                 animate={{
                   y: [320, 320, 80, 80],
                   opacity: [0, 1, 1, 0]
@@ -489,9 +492,9 @@ export default function RestVsGrpcViz() {
               >
                 <rect x={100} y={-14} width={200} height={28} rx={6} className="fill-emerald-500/90 dark:fill-emerald-600/90 stroke-emerald-400/50 stroke-1 shadow-md shadow-emerald-500/10" />
                 <text x={200} y={4} textAnchor="middle" className="text-[10px] fill-white font-bold font-mono">⚡ Protobuf Response (~1.4 KB)</text>
-              </motion.g>
+              </loop.g>
 
-            </svg>
+            </svg></ReadableDiagram>
           </div>
         </div>
 
@@ -538,5 +541,6 @@ export default function RestVsGrpcViz() {
         </table>
       </div>
     </div>
+    </PausableLoop>
   );
 }

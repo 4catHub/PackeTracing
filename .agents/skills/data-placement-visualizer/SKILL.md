@@ -74,8 +74,8 @@ Motion should explain copy progress, ownership transfer, lag, or promotion. Ever
 
 ## Playback and theme
 
-- Start playback automatically on mount and loop the deterministic placement snapshots indefinitely.
-- Keep the upper playback UI to one compact pause/resume control by default. Add reset, previous, or next only when manual stepping is essential to the learning task.
+- Autoplay may start when the visualization is reached, with a stable paused snapshot for reduced-motion users; loop only with a working pause control.
+- Keep playback compact with pause/resume; longer sequences must offer manual stage navigation and speed control.
 - Reduced-motion mode still advances through the same snapshots, but uses instant state changes instead of travel or entrance animation.
 - Keep the canvas, panels, cards, inspectors, and control surfaces solid and achromatic in both themes. Do not use gradient backgrounds.
 - Partitions, owner nodes, replica roles, records, and movement paths may use restrained semantic colors to preserve identity or clarify state. Keep their mapping stable across frames and pair color with text, shape, border style, icon, or motion.
@@ -102,3 +102,9 @@ Validate placement data before rendering:
 - legal migration and failover state changes.
 
 Invalid configuration must be visible in development instead of silently producing an incomplete map. Run the visualizer checks from `AGENTS.md`, inspect initial/intermediate/final states in both themes and widths, and exercise autoplay, the loop boundary, pause/resume, and every placement or failure control. Confirm that consecutive beats differ in the placement map itself, not only in supporting text.
+
+
+## Reader-first integration and acceptance
+
+Follow the shared detail composition in `AGENTS.md`: short plain-text overview and key takeaways before the interactive visualization, then detailed explanation and applicable stages/references. Register the introduction in `learning-introductions.ts`. An article example and its visual trace must use matching data and labels, with simulated measurements explicitly identified. On narrow screens use readable responsive sections or an independently scrollable `ReadableDiagram` with fit and pan controls; keep page width stable. Preserve accessible control names, keyboard focus, reduced-motion behavior and light/dark readability. Proofread the visible wording and verify the browser rendering in addition to typecheck/build.
+- **PR visual evidence:** When this skill changes a visible page or interactive state, attach comparable base/head AS-IS and TO-BE browser screenshots in the PR description according to the visual-evidence rules in `AGENTS.md`. Capture representative stages and include the relevant desktop/mobile and theme conditions.

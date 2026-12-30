@@ -1,3 +1,4 @@
+import { ArchitectureSelection, ArchitectureBack } from "@/components/ArchitectureSelection";
 import { useState } from "react";
 import {
   ArrowDown, ArrowDownRight, ArrowDownUp, ArrowLeftRight, ArrowRight, ArrowUpRight,
@@ -123,7 +124,7 @@ export default function ArtexArchitectureViz() {
 
   return (
     <div className="grid gap-6" data-testid="artex-architecture">
-      <figure className="space-y-3" aria-labelledby="artex-map-title">
+      <ArchitectureSelection inspectorId={inspectorId} name={selected.name} role={selected.role[0]} /><figure className="space-y-3" aria-labelledby="artex-map-title">
         <figcaption className="space-y-1">
           <h2 id="artex-map-title" className="text-lg font-bold">ARTEX 구조도</h2>
           <p className="break-keep text-sm leading-relaxed text-muted-foreground">
@@ -163,7 +164,8 @@ export default function ArtexArchitectureViz() {
         </div>
       </section>
 
-      <section id={inspectorId} className="rounded-xl border border-border bg-card p-4 sm:p-5" aria-labelledby="artex-inspector-title">
+      <section id={inspectorId} tabIndex={-1} className="rounded-xl border border-border bg-card p-4 sm:p-5" aria-labelledby="artex-inspector-title">
+        <ArchitectureBack inspectorId={inspectorId} />
         <h2 id="artex-inspector-title" className="text-base font-bold">{selected.name}</h2>
         <p role="status" className="sr-only">{selected.name} 선택됨</p>
         <div className="mt-3 grid gap-x-5 gap-y-4 md:grid-cols-3">

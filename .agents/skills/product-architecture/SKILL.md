@@ -15,7 +15,7 @@ Read the repository root AGENTS.md and the current content schema, registry, rou
 
 ## Visualization layout
 
-Place the complete diagram first, followed by two exploration areas. The shared Detail article starts immediately after the inspector.
+The shared Detail page presents the overview and key takeaways before the complete diagram. Inside the visualization, place the selectable map first, followed by two exploration areas. Detailed explanation follows the inspector. Provide a selected-component role summary near the map, a focusable inspector shortcut, and a return-to-selection action.
 
 ### Architecture Map
 
@@ -61,3 +61,9 @@ Place the complete diagram first, followed by two exploration areas. The shared 
 ## Shopify reference
 
 `/architectures/shopify` maps the buyer surfaces Storefront, Cart, and Checkout to the Catalog, Inventory, and Orders domains, and shows where GraphQL Admin API, Checkout extensions, and Webhooks connect. Select any of the nine map nodes or one of the six core features in the explorer. The shared inspector shows the selection's responsibilities, relationships, API, and constraints in short lists. The shared article explains location-specific inventory and order fulfillment with examples.
+
+
+## Reader-first integration and acceptance
+
+Follow the shared detail composition in `AGENTS.md`: short plain-text overview and key takeaways before the interactive visualization, then detailed explanation and applicable stages/references. Register the introduction in `learning-introductions.ts`. An article example and its visual trace must use matching data and labels, with simulated measurements explicitly identified. On narrow screens use readable responsive sections or an independently scrollable `ReadableDiagram` with fit and pan controls; keep page width stable. Preserve accessible control names, keyboard focus, reduced-motion behavior and light/dark readability. Proofread the visible wording and verify the browser rendering in addition to typecheck/build.
+- **PR visual evidence:** When this skill changes a visible page or interactive state, attach comparable base/head AS-IS and TO-BE browser screenshots in the PR description according to the visual-evidence rules in `AGENTS.md`. Capture representative stages and include the relevant desktop/mobile and theme conditions.

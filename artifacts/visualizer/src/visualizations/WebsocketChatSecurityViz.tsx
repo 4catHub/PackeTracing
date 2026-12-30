@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useId, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import {
@@ -305,7 +306,7 @@ function ChatScene(props: WorkflowTopologyCanvasProps) {
 }
 
 export default function WebsocketChatSecurityViz() {
-  const [mode, setMode] = useState<ChatMode>("normal");
+  const [mode, setMode] = useSceneChoice<ChatMode>("scenario", "normal", Object.keys(SPECS) as ChatMode[]);
   return (
     <div className="space-y-2.5">
       <div
@@ -325,7 +326,7 @@ export default function WebsocketChatSecurityViz() {
           </button>
         ))}
       </div>
-      <WorkflowFocusedViz spec={SPECS[mode]} TopologyCanvas={ChatScene} />
+      <WorkflowFocusedViz key={mode} spec={SPECS[mode]} TopologyCanvas={ChatScene} />
     </div>
   );
 }

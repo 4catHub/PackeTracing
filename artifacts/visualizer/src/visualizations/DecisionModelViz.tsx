@@ -223,7 +223,7 @@ function PolicyGate({
 export default function DecisionModelViz() {
   const [scenarioIndex, setScenarioIndex] = useState(0);
   const [phase, setPhase] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const reducedMotion = useReducedMotion();
   const scenario = scenarios[scenarioIndex];
   const probability = Math.max(...scenario.probabilities);

@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useEffect, useId, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { AppWindow, Globe, Monitor, Network, Server } from "lucide-react";
@@ -300,7 +301,7 @@ function NikkeTopology({ spec, stepIndex, playing, selectFrame }: WorkflowTopolo
 }
 
 export default function NikkeSupplyChainViz() {
-  const [mode, setMode] = useState<Mode>("attack");
+  const [mode, setMode] = useSceneChoice<Mode>("scenario", "attack", Object.keys(workflows) as Mode[]);
 
   return (
     <div className="space-y-3">

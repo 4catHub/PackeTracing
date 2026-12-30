@@ -25,7 +25,7 @@ export const dbIndexingContent: ContentItem = {
 - **리프 노드 (Leaf Node):** 정렬된 키와 행 데이터 또는 행 식별자가 저장되며, 인접한 리프 페이지를 연결하는 구현에서는 범위 검색(Range Scan)을 효율적으로 처리할 수 있습니다.
 
 ### 3. SELECT 쿼리 실행 시 인덱스 탐색 과정
-\`SELECT * FROM users WHERE id = 42\` 실행 시 옵티마이저와 스토리지 엔진의 동작 흐름입니다.
+\`SELECT * FROM users WHERE id = 8\` 실행 시 옵티마이저와 스토리지 엔진의 동작 흐름입니다.
 - **옵티마이저 실행 계획 수립:** 비용 기반(CBO) 분석을 통해 Full Scan보다 인덱스 포인트 룩업(Point Lookup)이 유리하다고 판단합니다.
 - B+ Tree 하향 탐색 (Traversal): 루트 노드에서 키 값을 비교하여 서브 브랜치를 거쳐 최하단 리프 노드로 O(log N) 단계만에 도달합니다.
 - **물리 디스크 직접 점프 (RID Lookup):** 리프 노드에 저장된 ROWID(페이지 번호 + 슬롯 번호)를 건네받아 해당 블록으로 직접 점프(Direct I/O)하여 대상 레코드를 메모리로 로드합니다.

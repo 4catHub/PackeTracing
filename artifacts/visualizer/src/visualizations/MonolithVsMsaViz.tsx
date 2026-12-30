@@ -44,7 +44,7 @@ const STEPS = [
 
 export default function MonolithVsMsaViz() {
   const [activeStep, setActiveStep] = useState(0); // Start at step 1 automatically
-  const [isPlaying, setIsPlaying] = useState(true); // Auto play on mount
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches); // Auto play on mount
   const [speed, setSpeed] = useState(1); // Playback speed multiplier
   const total = STEPS.length;
   const isComplete = activeStep >= total - 1;

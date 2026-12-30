@@ -45,7 +45,7 @@ export const apiGatewayContent: ContentItem = {
 ### 6. 주요 Rate Limiting 알고리즘 비교
 시스템 요구사항과 트래픽 특성에 따라 다양한 속도 제한 알고리즘이 채택됩니다.
 - **Token Bucket:** 고정된 속도로 토큰을 채우고 요청마다 소비하며, 순간적인 버스트(Burst) 트래픽을 유연하게 수용할 수 있어 가장 널리 쓰입니다.
-- **Leaky Bucket:** 큐에 요청을 담고 일정한 속도로 누수(처리)시켜 트래픽을 완벽하게 평활화(Smoothing)합니다.
+- **Leaky Bucket:** 큐에 요청을 담고 일정한 속도로 누수(처리)시켜 설정된 처리 속도에 맞춰 트래픽을 완화합니다.
 - **Fixed Window Counter:** 고정된 시간 단위로 카운터를 증가시키며 단순하지만 경계 지점(Window Boundary)에서 2배 트래픽이 몰리는 한계가 있습니다.
 - **Sliding Window Log/Counter:** 이전 윈도우의 가중치를 계산하여 경계 지점 급증 문제를 해결한 고정밀 알고리즘입니다.`,
   keyTakeaways: ["토큰이 0일 때 거절한 요청은 백엔드까지 전달되지 않으며, 이후 충전과 재시도 정책을 분리해서 다룹니다."],

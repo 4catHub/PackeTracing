@@ -1,3 +1,6 @@
+import { getLearningIntroduction } from "../src/data/content/learning-introductions";
+import { workflowTopic } from "../src/data/content/workflow-topics";
+import { searchCatalog } from "../src/lib/catalog";
 import { contentData } from "../src/data/content";
 import { CONTENT_CATEGORIES, categoryForPath } from "../src/data/content/categories";
 import { VISUALIZER_REGISTRY } from "../src/visualizations/registry";
@@ -10,12 +13,18 @@ for (const item of contentData) {
   const key = `${item.category}:${item.slug}`;
   if (keys.has(key)) errors.push(`Duplicate content: ${key}`);
   keys.add(key);
-  if (!item.title.trim() || !item.description.trim() || !item.examples.length) {
+  if (!item.title.trim() || !item.subtitle.trim() || !item.description.trim() || !item.examples.length) {
     errors.push(`Missing required explanatory content: ${key}`);
   }
   if (!item.keyTakeaways?.length) {
     errors.push(`Missing key takeaways: ${key}`);
   }
+  if (item.category === "workflow" && !workflowTopic(item.slug)) errors.push(`Missing workflow discovery topic: ${key}`);
+  const intro = getLearningIntroduction(item.slug);
+  if (intro.length < 30 || intro.length > 260 || /\*\*|\x60|\n|^#/.test(intro)) errors.push(`Missing or invalid plain introduction: ${key}`);
+  const visibleCopy = [item.title, item.subtitle, intro, item.description, ...item.keyTakeaways, ...(item.steps ?? []), ...item.examples, ...(item.related ?? []).map(related => related.relation)].join("\n");
+  const typo = visibleCopy.match(/매커니즘|컨텐츠|캐쉬|최대값|최소값|데이타|되었읍니다|[�]/u);
+  if (typo) errors.push(`Review spelling or encoding: ${key} -> ${typo[0]}`);
   const references = getContentReferences(item);
   if (item.category === "failure" && (!item.steps?.length || !references.length)) {
     errors.push(`Failure needs stages and references: ${key}`);
@@ -58,6 +67,9 @@ for (const [path, components] of Object.entries(VISUALIZER_REGISTRY)) {
     const category = categoryForPath(path);
     if (!keys.has(`${category}:${slug}`)) errors.push(`Unlinked visualization: ${path}/${slug}`);
   }
+}
+for (const [query, slug] of [["웹소켓", "realtime-protocols"], ["도커", "docker-before-after"], ["가상 스레드", "virtual-threads"], ["인덱스", "db-indexing"], ["버블정렬", "bubble-sort"]]) {
+  if (!searchCatalog(contentData, query).some(item => item.slug === slug)) errors.push(`Search regression: ${query} -> ${slug}`);
 }
 if (errors.length) throw new Error(errors.join("\\n"));
 console.log(`[Content audit] ${contentData.length} content items, ${relatedCount} related links, all registered`);

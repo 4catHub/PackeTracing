@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { Play, Pause, RotateCcw, ChevronRight } from "lucide-react";
+import { Play, Pause, RotateCcw, ChevronRight, ChevronLeft } from "lucide-react";
 import { motion } from "framer-motion";
 
 export interface SortStep {
@@ -25,6 +25,7 @@ interface Props {
   complexity: ComplexityInfo;
   generateSteps: (arr: number[]) => SortStep[];
   pythonCode: string;
+  exampleInput?: number[];
 }
 
 export const DEFAULT_ARRAY = [14, 3, 10, 6, 17, 1, 12, 8, 15, 4, 11, 7, 16, 2, 9, 13, 5];
@@ -35,8 +36,8 @@ function sliderToMs(v: number): number {
   return Math.round(MAX - (v / 100) * (MAX - MIN));
 }
 
-export default function SortViz({ algorithmName, complexity, generateSteps, pythonCode }: Props) {
-  const steps = useMemo(() => generateSteps([...DEFAULT_ARRAY]), [generateSteps]);
+export default function SortViz({ algorithmName, complexity, generateSteps, pythonCode, exampleInput = DEFAULT_ARRAY }: Props) {
+  const steps = useMemo(() => generateSteps([...exampleInput]), [generateSteps, exampleInput]);
 
   const [stepIdx, setStepIdx] = useState(-1);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -46,7 +47,7 @@ export default function SortViz({ algorithmName, complexity, generateSteps, pyth
   const currentStep: SortStep =
     stepIdx >= 0
       ? steps[stepIdx]
-      : { array: [...DEFAULT_ARRAY], comparing: [], swapping: [], sorted: [], label: "시작 전", codeLine: 0, variables: {} };
+      : { array: [...exampleInput], comparing: [], swapping: [], sorted: [], label: "시작 전", codeLine: 0, variables: {} };
 
   const speedMs = sliderToMs(speed);
 
@@ -58,7 +59,7 @@ export default function SortViz({ algorithmName, complexity, generateSteps, pyth
   }, [isPlaying, stepIdx, isDone, speedMs]);
 
   const handlePlay = useCallback(() => {
-    if (isDone) { setStepIdx(-1); setTimeout(() => setIsPlaying(true), 30); }
+    if (isDone) { setStepIdx(-1); setIsPlaying(true); }
     else setIsPlaying((p) => !p);
   }, [isDone]);
 
@@ -72,7 +73,7 @@ export default function SortViz({ algorithmName, complexity, generateSteps, pyth
     setStepIdx(-1);
   }, []);
 
-  const maxVal = Math.max(...DEFAULT_ARRAY);
+  const maxVal = Math.max(...exampleInput);
   const progress = stepIdx < 0 ? 0 : ((stepIdx + 1) / steps.length) * 100;
 
   function getBarClass(i: number) {
@@ -93,7 +94,7 @@ export default function SortViz({ algorithmName, complexity, generateSteps, pyth
             <button
               onClick={handleReset}
               className="p-2.5 rounded-lg border border-card-border bg-card hover:bg-muted text-muted-foreground transition-colors"
-              title="처음으로"
+              title="처음으로" aria-label="처음으로"
               data-testid="button-reset"
             >
               <RotateCcw size={15} />
@@ -106,6 +107,7 @@ export default function SortViz({ algorithmName, complexity, generateSteps, pyth
               {isPlaying ? <Pause size={14} /> : <Play size={14} />}
               {isDone ? "다시 실행" : isPlaying ? "일시정지" : stepIdx < 0 ? "시작" : "계속"}
             </button>
+            <button type="button" aria-label="이전 단계" disabled={stepIdx < 0} onClick={() => { setIsPlaying(false); setStepIdx(i => Math.max(-1, i-1)); }} className="p-2.5 rounded-lg border border-border disabled:opacity-40"><ChevronLeft size={15}/></button>
             <button
               onClick={handleStep}
               disabled={isPlaying || isDone}
@@ -119,7 +121,7 @@ export default function SortViz({ algorithmName, complexity, generateSteps, pyth
           <div className="flex items-center gap-3 border-t border-border/40 pt-3">
             <span className="text-xs sm:text-sm font-semibold text-muted-foreground whitespace-nowrap">재생 속도</span>
             <input
-              type="range"
+              type="range" aria-label="재생 속도"
               min={0}
               max={100}
               value={speed}
@@ -141,6 +143,7 @@ export default function SortViz({ algorithmName, complexity, generateSteps, pyth
               {Math.max(0, stepIdx + 1)} / {steps.length} 단계
             </span>
           </div>
+          <input type="range" aria-label="정렬 단계" min={-1} max={steps.length-1} value={stepIdx} onChange={e => {setIsPlaying(false); setStepIdx(Number(e.target.value));}} className="w-full accent-primary"/>
           <div className="h-2 bg-muted rounded-full overflow-hidden">
             <motion.div
               className="h-full bg-primary rounded-full"
@@ -181,6 +184,10 @@ export default function SortViz({ algorithmName, complexity, generateSteps, pyth
           <span className="text-xs sm:text-sm font-mono font-medium text-foreground">{currentStep.label}</span>
         </div>
 
+        {exampleInput.length <= 8 && <div className="flex flex-wrap items-center justify-between gap-2 text-sm rounded-lg border border-border p-3">
+          <span className="font-mono">[{currentStep.array.join(", ")}]</span>
+          <span>비교 {steps.slice(0, stepIdx + 1).filter(step => step.comparing.length > 0).length}회 · 교환 {steps.slice(0, stepIdx + 1).filter(step => step.swapping.length > 0).length}회</span>
+        </div>}
         {/* Bar chart visualization */}
         <div
           className="flex items-end gap-px h-52 bg-muted/20 rounded-xl px-2 py-3"
@@ -196,7 +203,7 @@ export default function SortViz({ algorithmName, complexity, generateSteps, pyth
                 className={`w-full rounded-t transition-all duration-100 ${getBarClass(i)}`}
                 style={{ height: `${(val / maxVal) * 100}%` }}
                 title={`${val}`}
-              />
+              >{exampleInput.length <= 8 && <span className="block text-center pt-1 text-sm font-bold text-slate-950 dark:text-white">{val}</span>}</div>
             </div>
           ))}
         </div>

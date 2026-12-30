@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import type { WorkflowTopologyCanvasProps } from "./WorkflowFocusedViz";
@@ -204,7 +205,7 @@ export default function RedisSecurity2026Scene({ spec, stepIndex, playing, selec
 
   return (
     <div className="bg-background p-1 sm:p-2">
-      <svg ref={svgRef} viewBox={"0 0 " + layout.width + " " + layout.height}
+      <ReadableDiagram minWidth={640}><svg ref={svgRef} viewBox={"0 0 " + layout.width + " " + layout.height}
         className="block w-full" role="img"
         aria-label={"CVE-2026-" + selected + (mode === "patched" ? " 패치 후 검증" : " 취약 경로") + ": 인증된 사용자, 접근 통제, Redis 명령 처리, 취약 서브시스템, 메모리 상태 및 결과. " +
           (stepIndex === null ? "전체 구조" : spec.steps[stepIndex].title)}>
@@ -251,7 +252,7 @@ export default function RedisSecurity2026Scene({ spec, stepIndex, playing, selec
           mode={mode} phase={stepIndex} active={active("memory")} compact={compact} />
         <RedisCasePanel stage="result" box={box.result} selected={selected}
           mode={mode} phase={stepIndex} active={active("result")} compact={compact} />
-      </svg>
+      </svg></ReadableDiagram>
       <div className="flex flex-wrap gap-3 border-t border-border px-3 py-2 text-[10px] text-muted-foreground"
         aria-label="Redis 공격 흐름 범례">
         <span>각 CVE의 입력·권한·명령 처리·메모리 오류가 다른 도형으로 표시됩니다</span>

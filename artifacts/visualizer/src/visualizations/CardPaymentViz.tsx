@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useState } from "react";
 import CardPaymentScene from "./CardPaymentScene";
 import WorkflowFocusedViz from "./WorkflowFocusedViz";
@@ -583,7 +584,7 @@ export function createCardPaymentSpec(
 }
 
 export default function CardPaymentViz() {
-  const [scenario, setScenario] = useState<Scenario>("success");
+  const [scenario, setScenario] = useSceneChoice<Scenario>("scenario", "success", Object.keys(scenarios) as Scenario[]);
   const spec = createCardPaymentSpec(scenario);
   return (
     <div className="space-y-3">

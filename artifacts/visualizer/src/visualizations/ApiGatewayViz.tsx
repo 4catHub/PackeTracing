@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
@@ -338,7 +339,7 @@ function DesktopEnvironment({ scene, reducedMotion }: { scene: Scene; reducedMot
   const blocked = scene.id === "limit" || scene.id === "rejected";
   const nervous = scene.id === "rising" || scene.id === "limit";
   return (
-    <svg viewBox="0 0 1000 520" className="hidden w-full sm:block" role="img" aria-label={`나이트클럽으로 표현한 API Gateway Rate Limiting: ${scene.title}`}>
+    <ReadableDiagram minWidth={1050}><svg viewBox="0 0 1000 520" className="block w-full" role="img" aria-label={`나이트클럽으로 표현한 API Gateway Rate Limiting: ${scene.title}`}>
       <rect width="1000" height="520" className="fill-background" />
       <rect x="0" y="420" width="1000" height="100" className="fill-muted/45" />
       <path d="M 0 420 H 1000" className="stroke-border" strokeWidth="3" />
@@ -374,7 +375,7 @@ function DesktopEnvironment({ scene, reducedMotion }: { scene: Scene; reducedMot
       {scene.id === "limit" && <BackendThought compact={false} />}
       {scene.sfx && scene.id !== "rejected" && <motion.text key={scene.id} x="270" y="92" fill={toneStyle[scene.tone].hex} fontSize="22" fontWeight="1000" transform="rotate(-6 270 92)" initial={false} animate={{ opacity: 1, scale: 1 }}>{scene.sfx}</motion.text>}
       <text x="26" y="505" className="fill-muted-foreground text-[8px] font-bold tracking-wider">CLIENT SIDEWALK</text><text x="622" y="505" textAnchor="middle" className="fill-muted-foreground text-[8px] font-bold tracking-wider">FRONT DOOR</text><text x="972" y="505" textAnchor="end" className="fill-muted-foreground text-[8px] font-bold tracking-wider">CLUB INTERIOR · BACKEND</text>
-    </svg>
+    </svg></ReadableDiagram>
   );
 }
 
@@ -384,7 +385,7 @@ function CompactEnvironment({ scene, reducedMotion }: { scene: Scene; reducedMot
   const blocked = scene.id === "limit" || scene.id === "rejected";
   const nervous = scene.id === "rising" || scene.id === "limit";
   return (
-    <svg viewBox="0 0 700 840" className="block w-full sm:hidden" role="img" aria-label={`나이트클럽으로 표현한 API Gateway Rate Limiting: ${scene.title}`}>
+    <ReadableDiagram minWidth={730}><svg viewBox="0 0 700 840" className="block w-full" role="img" aria-label={`나이트클럽으로 표현한 API Gateway Rate Limiting: ${scene.title}`}>
       <rect width="700" height="840" className="fill-background" />
       <CounterBoard x={24} y={22} scene={scene} compact />
       <TokenDispenser x={510} y={20} tokens={scene.tokens} compact refill={scene.id === "recovery"} />
@@ -408,7 +409,7 @@ function CompactEnvironment({ scene, reducedMotion }: { scene: Scene; reducedMot
       {scene.id === "rejected" && <><path d="M 298 254 l 18 -8 l -7 18 l 19 4 l -18 9 l 7 18 l -19 -5 l -7 18 l -7 -19 l -19 6 l 8 -19 l -18 -8 l 19 -4 l -7 -18 l 18 8 Z" fill="#fbbf24" /><text x="330" y="250" fill="#f43f5e" fontSize="22" fontWeight="1000">BONK!</text></>}
       {scene.id === "limit" && <BackendThought compact />}
       {scene.sfx && scene.id !== "rejected" && <motion.text key={scene.id} x="450" y="150" fill={toneStyle[scene.tone].hex} fontSize="20" fontWeight="1000" transform="rotate(-5 450 150)" initial={false} animate={{ opacity: 1, scale: 1 }}>{scene.sfx}</motion.text>}
-    </svg>
+    </svg></ReadableDiagram>
   );
 }
 
@@ -463,7 +464,7 @@ function ComicStage({ scene, activeIndex }: { scene: Scene; activeIndex: number 
 
 export default function ApiGatewayViz() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scene = SCENES[activeIndex];
 

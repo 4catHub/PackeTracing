@@ -159,7 +159,7 @@ function RedisContext({ step, mode }: { step: BloomStep; mode: BloomMode }) {
 export default function BloomFilterViz() {
   const [mode, setMode] = useState<BloomMode>("insert");
   const [stepIndex, setStepIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [speed, setSpeed] = useState(45);
   const reduced = useReducedMotion();
   const markerId = useId();

@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useMemo, useState } from "react";
 import WorkflowFocusedViz, {
   type WorkflowTopologyCanvasProps,
@@ -10,7 +11,7 @@ import {
 } from "./translation-model";
 
 export default function NeuralMachineTranslationViz() {
-  const [direction, setDirection] = useState<TranslationDirection>("ko-en");
+  const [direction, setDirection] = useSceneChoice<TranslationDirection>("scenario", "ko-en", ["ko-en","en-ko"]);
   const example = translationExamples[direction];
   const spec = useMemo(() => translationSpec(example), [example]);
   const Canvas = useMemo(

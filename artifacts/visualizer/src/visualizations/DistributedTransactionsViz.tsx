@@ -77,7 +77,7 @@ function SharedTimeRail({ beat, total, failure }: { beat: number; total: number;
 }
 
 export default function DistributedTransactionsViz() {
-  const [scenario, setScenario] = useState<Scenario>("success"); const [beat, setBeat] = useState(0); const [playing, setPlaying] = useState(true); const reducedMotion = useReducedMotion();
+  const [scenario, setScenario] = useState<Scenario>("success"); const [beat, setBeat] = useState(0); const [playing, setPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches); const reducedMotion = useReducedMotion();
   const model = scenarios[scenario]; const frame = model.frames[beat];
   useEffect(() => { if (!playing) return; const timer = window.setTimeout(() => setBeat((value) => (value + 1) % model.frames.length), 3600); return () => window.clearTimeout(timer); }, [beat, model.frames.length, playing]);
   const chooseScenario = (value: Scenario) => { setScenario(value); setBeat(0); setPlaying(true); };

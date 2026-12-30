@@ -55,3 +55,9 @@ Do not force every algorithm into the same two-column layout. Choose space accor
 ## Verify
 
 Run the algorithm on the displayed input or otherwise validate the snapshot sequence, then run the visualizer typecheck. For substantial changes, run the build with `PORT` and `BASE_PATH`; note that prebuild regenerates sitemap files. Inspect initial, intermediate, and final states at wide and narrow widths in both themes. Exercise manual navigation, autoplay if present, speed changes, reset, completion, and mode/input switches.
+
+
+## Reader-first integration and acceptance
+
+Follow the shared detail composition in `AGENTS.md`: short plain-text overview and key takeaways before the interactive visualization, then detailed explanation and applicable stages/references. Register the introduction in `learning-introductions.ts`. An article example and its visual trace must use matching data and labels, with simulated measurements explicitly identified. On narrow screens use readable responsive sections or an independently scrollable `ReadableDiagram` with fit and pan controls; keep page width stable. Preserve accessible control names, keyboard focus, reduced-motion behavior and light/dark readability. Proofread the visible wording and verify the browser rendering in addition to typecheck/build.
+- **PR visual evidence:** When this skill changes a visible page or interactive state, attach comparable base/head AS-IS and TO-BE browser screenshots in the PR description according to the visual-evidence rules in `AGENTS.md`. Capture representative stages and include the relevant desktop/mobile and theme conditions.

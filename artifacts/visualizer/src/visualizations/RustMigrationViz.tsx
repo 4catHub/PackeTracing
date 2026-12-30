@@ -1,3 +1,4 @@
+import { ArchitectureSelection, ArchitectureBack } from "@/components/ArchitectureSelection";
 import { useState, type ReactNode } from "react";
 import { ArrowDown, ArrowRight, Braces, Cpu, Database, FileCode, GitMerge, Layers, ShieldCheck, Workflow, type LucideIcon } from "lucide-react";
 
@@ -71,7 +72,7 @@ export default function RustMigrationViz() {
   };
   return (
     <div className="space-y-5 text-foreground">
-      <figure className="space-y-3 rounded-xl border border-border bg-card p-3 sm:p-5" aria-labelledby="rust-map-title">
+      <ArchitectureSelection inspectorId={inspector} name={selected.label} role={selected.role[0]} /><figure className="space-y-3 rounded-xl border border-border bg-card p-3 sm:p-5" aria-labelledby="rust-map-title">
         <figcaption>
           <p className="text-[11px] font-semibold tracking-widest text-muted-foreground">ARCHITECTURE MAP</p>
           <h2 id="rust-map-title" className="mt-1 text-base font-bold">실행 모델과 부분 전환 구조</h2>
@@ -115,7 +116,8 @@ export default function RustMigrationViz() {
         <div><p className="text-[11px] font-semibold tracking-widest text-muted-foreground">ARCHITECTURE EXPLORER</p><h2 id="rust-explorer-title" className="mt-1 text-base font-bold">핵심 구성과 전환 판단</h2></div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{ids.map(id => node(id, "explorer"))}</div>
       </section>
-      <section id={inspector} aria-labelledby="rust-inspector-title" className="space-y-3 rounded-xl border border-border bg-background p-3 sm:p-5">
+      <section id={inspector} tabIndex={-1} aria-labelledby="rust-inspector-title" className="space-y-3 rounded-xl border border-border bg-background p-3 sm:p-5">
+        <ArchitectureBack inspectorId={inspector} />
         <div><p className="text-[11px] font-semibold tracking-widest text-muted-foreground">COMPONENT INSPECTOR</p><h2 id="rust-inspector-title" className="mt-1 text-base font-bold">구성 상세</h2></div>
         <div aria-live="polite" aria-atomic="true" className="space-y-3">
           <h3 className="flex items-center gap-2 font-bold"><selected.icon size={19} className={tones[selected.tone].split(" bg-")[0]} aria-hidden="true" />{selected.label}</h3>

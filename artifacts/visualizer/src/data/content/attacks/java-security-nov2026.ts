@@ -15,7 +15,7 @@ export const javaSecurityNov2026Content: ContentItem = {
 
 | CVE | 구성요소 / 점수 | Oracle Java SE 영향 빌드 | 공격 조건과 영향 |
 | --- | --- | --- | --- |
-| **CVE-2026-86144** | JavaFX·libxml2 / **7.5** | 8u511b33; 별도 JavaFX 21.0.13, 25.0.5, 27.0.1 | **사용자 상호작용 필요**. Oracle Note 2의 비신뢰 코드·샌드박스 배포에 적용 |
+| **CVE-2026-86144** | JavaFX·libxml2 / **7.5** | 8u511b33; 별도 JavaFX 21.0.13, 25.0.5, 27.0.1 | ** 사용자 상호작용 필요**. Oracle Note 2의 비신뢰 코드·샌드박스 배포에 적용 |
 | **CVE-2026-114938** | Compiler / **8.1** | 8u511b33-perf, 17.0.21.0.3, 21.0.13.0.3, 25.0.5.0.3, 27.0.1.0.3 | 해당 API에 공급되는 데이터; 기밀성·무결성·가용성 영향 높음 |
 | **CVE-2026-114939** | JGSS / **7.4** | 8u511b33, 8u511b33-perf, 11.0.33.0.3, 17.0.21.0.3, 21.0.13.0.3, 25.0.5.0.3, 27.0.1.0.3 | **Note 2**; 정보 노출·변조 |
 | **CVE-2026-114940** | JSSE·TLS / **7.4** | 위 JGSS 행과 동일 | **Note 3**; API 경로 및 비신뢰 코드 배포, 정보 노출·변조 |
@@ -84,7 +84,7 @@ NVD가 Patch로 연결한 **b63cd517afec** 수정은 옵션 전달과 회귀 시
 
 ## JGSS·JSSE · 통신에서 신뢰를 세우는 경계
 
-**CVE-2026-114939** 는 JGSS, **CVE-2026-114940** 은 JSSE에 속합니다. JGSS는 Kerberos 등을 통한 보안 컨텍스트와 메시지 보호에, JSSE는 Java의 TLS 통신에 관여합니다. Oracle은 두 항목의 기밀성·무결성 영향을 공개합니다. **구체적인 취약 함수·토큰·TLS 메시지·우회 방식은 확인한 자료만으로 확정하지 않습니다.** 시각화는 JGSS의 **비신뢰 코드·샌드박스 경계** 와 JSSE의 **통신 상대·TLS 채널·보호 레코드** 를 분리합니다. 구성요소의 역할과 공지된 영향 범위를 보여주는 개념 모델이며, 특정 Kerberos 티켓 위조나 TLS 인증서 우회를 재현하지 않습니다. [JGSS · NVD](https://nvd.nist.gov/vuln/detail/cve-2026-114939) · [JSSE · NVD](https://nvd.nist.gov/vuln/detail/cve-2026-114940) · [JGSS 기능 문서](https://docs.oracle.com/en/java/javase/25/security/java-generic-security-services-java-gss-api1.html) · [JSSE 기능 문서](https://docs.oracle.com/en/java/javase/25/security/java-secure-socket-extension-jsse-reference-guide.html)
+**CVE-2026-114939** 는 JGSS, **CVE-2026-114940** 은 JSSE에 속합니다. JGSS는 Kerberos 등을 통한 보안 컨텍스트와 메시지 보호에, JSSE는 Java의 TLS 통신에 관여합니다. Oracle은 두 항목의 기밀성·무결성 영향을 공개합니다. ** 구체적인 취약 함수·토큰·TLS 메시지·우회 방식은 확인한 자료만으로 확정하지 않습니다.** 시각화는 JGSS의 ** 비신뢰 코드·샌드박스 경계** 와 JSSE의 ** 통신 상대·TLS 채널·보호 레코드** 를 분리합니다. 구성요소의 역할과 공지된 영향 범위를 보여주는 개념 모델이며, 특정 Kerberos 티켓 위조나 TLS 인증서 우회를 재현하지 않습니다. [JGSS · NVD](https://nvd.nist.gov/vuln/detail/cve-2026-114939) · [JSSE · NVD](https://nvd.nist.gov/vuln/detail/cve-2026-114940) · [JGSS 기능 문서](https://docs.oracle.com/en/java/javase/25/security/java-generic-security-services-java-gss-api1.html) · [JSSE 기능 문서](https://docs.oracle.com/en/java/javase/25/security/java-secure-socket-extension-jsse-reference-guide.html)
 
 - **JGSS:** 비신뢰 코드 배포라는 Note 2 조건을 먼저 확인합니다. 일반 서버의 SSO 전체가 이 CVE에 취약하다고 확대하지 않습니다.
 - **JSSE:** TLS가 외부와 만나는 경로와 해당 API 사용 여부를 점검합니다. TLS 종료가 프록시에 있어도 Java의 외부 API 호출 등 별도 TLS 경로가 있는지 확인합니다.
@@ -94,13 +94,13 @@ NVD가 Patch로 연결한 **b63cd517afec** 수정은 옵션 전달과 회귀 시
 
 ## CVE-2026-114941·114942 · API 입력에서 중단·데이터 영향까지
 
-Compiler와 Libraries라는 **서로 다른 구성요소** 에 해당합니다. 첨부 NVD 본문은 **hang 또는 반복 가능한 crash에 의한 전체 서비스 거부** 와 일부 데이터의 **조회·갱신·삽입·삭제** 가능성을 명시합니다. C:L/I:L/A:H에서 L은 영향이 없다는 뜻이 아닙니다. 두 저장본의 CWE 표는 비어 있고 구체적인 취약 메서드, 트리거 입력, 세부 수정 코드는 제시되지 않습니다. 따라서 **114941도 Base64 문제라고 가정하거나, 114942를 역직렬화 취약점이라고 부르지 않습니다.**
+Compiler와 Libraries라는 **서로 다른 구성요소** 에 해당합니다. 첨부 NVD 본문은 **hang 또는 반복 가능한 crash에 의한 전체 서비스 거부** 와 일부 데이터의 ** 조회·갱신·삽입·삭제** 가능성을 명시합니다. C:L/I:L/A:H에서 L은 영향이 없다는 뜻이 아닙니다. 두 저장본의 CWE 표는 비어 있고 구체적인 취약 메서드, 트리거 입력, 세부 수정 코드는 제시되지 않습니다. 따라서 **114941도 Base64 문제라고 가정하거나, 114942를 역직렬화 취약점이라고 부르지 않습니다.**
 
-Compiler는 **컴파일 처리 경로와 실행 상태 계기판**, Libraries는 **공용 API 모듈과 반환 데이터의 조회·변경 갈래** 로 구분합니다. 컴파일 도형은 역할을 설명하는 것으로 특정 컴파일 단계가 결함 위치라고 확정하지 않습니다. 점선과 물음표는 상세 동작을 확정하지 않았다는 표시입니다. 입력 크기 제한·타임아웃·프로세스 격리는 운영상 피해를 줄이는 보조 수단이며, 이 CVE의 취약 경로를 제거했다고 증명하지 않습니다. [Compiler · NVD](https://nvd.nist.gov/vuln/detail/cve-2026-114941) · [Libraries · NVD](https://nvd.nist.gov/vuln/detail/cve-2026-114942)
+Compiler는 **컴파일 처리 경로와 실행 상태 계기판**, Libraries는 ** 공용 API 모듈과 반환 데이터의 조회·변경 갈래** 로 구분합니다. 컴파일 도형은 역할을 설명하는 것으로 특정 컴파일 단계가 결함 위치라고 확정하지 않습니다. 점선과 물음표는 상세 동작을 확정하지 않았다는 표시입니다. 입력 크기 제한·타임아웃·프로세스 격리는 운영상 피해를 줄이는 보조 수단이며, 이 CVE의 취약 경로를 제거했다고 증명하지 않습니다. [Compiler · NVD](https://nvd.nist.gov/vuln/detail/cve-2026-114941) · [Libraries · NVD](https://nvd.nist.gov/vuln/detail/cve-2026-114942)
 
 ## 해결 과정 · 임시 완화 → 수정 배포 → 실행 상태 확인
 
-**공급자가 공개한 수정** 과 **운영자가 수행할 검증 절차** 를 구분합니다. 여기서는 특정 서비스에서 실제 침해가 발생하고 복구됐다는 사고 회고를 주장하지 않습니다.
+**공급자가 공개한 수정** 과 ** 운영자가 수행할 검증 절차** 를 구분합니다. 여기서는 특정 서비스에서 실제 침해가 발생하고 복구됐다는 사고 회고를 주장하지 않습니다.
 
 ### 1. 실행 환경과 진입 경로 확인
 
@@ -110,7 +110,7 @@ Compiler는 **컴파일 처리 경로와 실행 상태 계기판**, Libraries는
 
 ### 2. 114938의 임시 완화
 
-Red Hat과 연구진은 해당 HotSpot 환경에서 **-XX:-UseBASE64Intrinsics** 로 Base64 가속 경로를 끄는 방법을 안내합니다. **-XX:UseAVX=2** 는 더 넓게 AVX-512 사용을 제한하는 대안입니다. CPU·JVM 지원 여부와 성능을 사전 확인하고 재시작 후 실제 프로세스에 반영됐는지 점검합니다. UseAVX 옵션을 ARM64에 일괄 적용하지 않습니다. **이 옵션은 다른 다섯 CVE를 해결하지 않습니다.** [완화 안내](https://access.redhat.com/security/vulnerabilities/RHSB-2026-018)
+Red Hat과 연구진은 해당 HotSpot 환경에서 **-XX:-UseBASE64Intrinsics** 로 Base64 가속 경로를 끄는 방법을 안내합니다. **-XX:UseAVX=2** 는 더 넓게 AVX-512 사용을 제한하는 대안입니다. CPU·JVM 지원 여부와 성능을 사전 확인하고 재시작 후 실제 프로세스에 반영됐는지 점검합니다. UseAVX 옵션을 ARM64에 일괄 적용하지 않습니다. ** 이 옵션은 다른 다섯 CVE를 해결하지 않습니다.** [완화 안내](https://access.redhat.com/security/vulnerabilities/RHSB-2026-018)
 
 ### 3. 수정된 런타임·JavaFX로 교체
 

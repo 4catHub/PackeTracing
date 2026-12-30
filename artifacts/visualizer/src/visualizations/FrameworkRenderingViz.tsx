@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { RotateCcw, ChevronLeft, ChevronRight, Clock, Info } from "lucide-react";
@@ -460,14 +461,14 @@ export default function FrameworkRenderingViz() {
             <button
               onClick={handlePrev}
               className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-500 dark:text-zinc-400 transition-colors"
-              title="이전 단계"
+              aria-label="이전 단계" title="이전 단계"
             >
               <ChevronLeft size={14} />
             </button>
             <button
               onClick={handleNext}
               className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-500 dark:text-zinc-400 transition-colors"
-              title="다음 단계"
+              aria-label="다음 단계" title="다음 단계"
             >
               <ChevronRight size={14} />
             </button>
@@ -479,7 +480,7 @@ export default function FrameworkRenderingViz() {
               <Clock size={11} /> 속도: {(playbackSpeed / 1000).toFixed(1)}s
             </span>
             <input
-              type="range"
+              type="range" aria-label="재생 속도"
               min="1000"
               max="3000"
               step="500"
@@ -516,7 +517,7 @@ export default function FrameworkRenderingViz() {
 
         {/* 7개 노드를 일원화하여 세로 레이아웃으로 배치한 SVG 캔버스 (직선으로 변경) */}
         <div className="relative border border-zinc-200 dark:border-zinc-800 rounded-2xl bg-white dark:bg-zinc-950/20 overflow-hidden flex justify-center py-6 shadow-sm">
-          <svg
+          <ReadableDiagram minWidth={1200}><svg
             viewBox="0 0 800 500"
             className="w-full h-auto max-h-[480px] select-none"
             xmlns="http://www.w3.org/2000/svg"
@@ -849,7 +850,7 @@ export default function FrameworkRenderingViz() {
                 </g>
               )}
             </g>
-          </svg>
+          </svg></ReadableDiagram>
         </div>
 
         {/* 현재 단계별 세부 설명 박스 (글자 크기 스케일링 적용) */}

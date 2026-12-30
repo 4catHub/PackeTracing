@@ -27,7 +27,7 @@ Use this vertical order:
 
 The opening frame shows the complete topology without selecting one actor or path. Count it as `전체`, not workflow step 1. The shared Detail page supplies long-form overview, steps, examples, and related content; do not duplicate those sections inside the visualization.
 
-Keep the playback bar limited to reset, previous, play/pause, next, thin progress, and current step/total unless the topic requires another control.
+Keep playback compact: previous, play/pause, next, scrubber and current step/total, plus scene/speed selection for long traces. Shared WorkflowFocusedViz sequences provide a scene URL and persistent playback rate.
 
 ## Topology and focused-path rules
 
@@ -81,3 +81,9 @@ Use a custom renderer only when the causal model cannot be expressed clearly wit
 ## Validation
 
 Run the visualizer typecheck and build commands from `AGENTS.md`. For substantial UI changes, inspect wide and narrow layouts in light and dark themes and exercise reset, previous, play/pause, next, completion, reduced motion, and route unmount.
+
+
+## Reader-first integration and acceptance
+
+Follow the shared detail composition in `AGENTS.md`: short plain-text overview and key takeaways before the interactive visualization, then detailed explanation and applicable stages/references. Register the introduction in `learning-introductions.ts`. An article example and its visual trace must use matching data and labels, with simulated measurements explicitly identified. On narrow screens use readable responsive sections or an independently scrollable `ReadableDiagram` with fit and pan controls; keep page width stable. Preserve accessible control names, keyboard focus, reduced-motion behavior and light/dark readability. Proofread the visible wording and verify the browser rendering in addition to typecheck/build.
+- **PR visual evidence:** When this skill changes a visible page or interactive state, attach comparable base/head AS-IS and TO-BE browser screenshots in the PR description according to the visual-evidence rules in `AGENTS.md`. Capture representative stages and include the relevant desktop/mobile and theme conditions.

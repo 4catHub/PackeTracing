@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import ReadableDiagram from "@/components/ReadableDiagram";
+import { PausableLoop, loop } from "@/components/PausableLoop";
 import { Server, Network, ArrowDown, Shield, Globe, Lock } from "lucide-react";
 
 // Nginx Combined Config Snippets
@@ -66,7 +67,7 @@ const COMPARISON_DATA = [
 
 function UnifiedVerticalSvg() {
   return (
-    <svg
+    <ReadableDiagram minWidth={750}><svg
       viewBox="0 0 600 520"
       className="w-full max-w-[600px] h-auto select-none"
       xmlns="http://www.w3.org/2000/svg"
@@ -176,7 +177,7 @@ function UnifiedVerticalSvg() {
         </g>
 
         {/* Looping Packet Animation: Client -> Forward Proxy -> Target */}
-        <motion.g
+        <loop.g
           key="fp-pkt-loop"
           initial={{ x: 90, y: 135, opacity: 0 }}
           animate={{
@@ -195,7 +196,7 @@ function UnifiedVerticalSvg() {
           <text x="0" y="2.5" textAnchor="middle" className="text-[7.5px] fill-white font-extrabold font-mono">
             REQ
           </text>
-        </motion.g>
+        </loop.g>
 
         {/* Footnote Badge */}
         <rect x="140" y="200" width="320" height="24" rx="5" className="fill-slate-900/90 dark:fill-slate-800/90" />
@@ -340,7 +341,7 @@ function UnifiedVerticalSvg() {
         </g>
 
         {/* Looping Packet Animation: Public Client -> Nginx -> Backend 1 */}
-        <motion.g
+        <loop.g
           key="rp-pkt-loop"
           initial={{ x: 90, y: 395, opacity: 0 }}
           animate={{
@@ -359,7 +360,7 @@ function UnifiedVerticalSvg() {
           <text x="0" y="2.5" textAnchor="middle" className="text-[7.5px] fill-white font-extrabold font-mono">
             GET
           </text>
-        </motion.g>
+        </loop.g>
 
         {/* Footnote Badge */}
         <rect x="130" y="460" width="340" height="24" rx="5" className="fill-slate-900/90 dark:fill-slate-800/90" />
@@ -367,12 +368,13 @@ function UnifiedVerticalSvg() {
           클라이언트는 백엔드 실 주소를 모르며 <tspan className="fill-emerald-300 font-mono font-bold">api.example.com</tspan>만 인지함
         </text>
       </g>
-    </svg>
+    </svg></ReadableDiagram>
   );
 }
 
 export default function ProxyVsReverseProxyViz() {
   return (
+    <PausableLoop duration={4.5}>
     <div className="flex flex-col gap-6 py-2 font-sans">
       {/* 1. Unified Vertical Visual Canvas Box */}
       <div className="border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900 shadow-sm overflow-hidden flex flex-col p-5 sm:p-6 gap-4">
@@ -473,5 +475,6 @@ export default function ProxyVsReverseProxyViz() {
         </div>
       </div>
     </div>
+    </PausableLoop>
   );
 }

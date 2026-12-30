@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useId, useState } from "react";
 import AttackStageIllustration from "./AttackStageIllustration";
 import { ghostLockStages, type GhostLockStageId } from "./GhostLockStages";
@@ -346,7 +347,7 @@ function GhostLockScene({ spec, stepIndex, selectFrame }: WorkflowTopologyCanvas
 }
 
 export default function GhostLockViz() {
-  const [mode, setMode] = useState<Mode>("vulnerable");
+  const [mode, setMode] = useSceneChoice<Mode>("scenario", "vulnerable", ["vulnerable","patched"]);
 
   return (
     <div className="space-y-3">

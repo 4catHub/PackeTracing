@@ -10,7 +10,7 @@ const CAP_ROWS = [
 ];
 
 export default function CapTheoremViz({ activeStep }: { activeStep?: number }) {
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [tick, setTick] = useState(0);
   const [activeRowId, setActiveRowId] = useState<string | null>(null);
 
@@ -44,7 +44,7 @@ export default function CapTheoremViz({ activeStep }: { activeStep?: number }) {
           <button
             onClick={() => setIsPlaying(!isPlaying)}
             className="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-zinc-700 transition-colors"
-            title={isPlaying ? "Pause" : "Play"}
+            title={isPlaying ? "일시정지" : "재생"}
           >
             {isPlaying ? <Pause size={18} className="text-slate-700 dark:text-zinc-200" /> : <Play size={18} className="text-slate-700 dark:text-zinc-200" />}
           </button>

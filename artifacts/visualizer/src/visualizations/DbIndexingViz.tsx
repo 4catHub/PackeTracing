@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -61,7 +62,7 @@ const heapSlots = [
 
 export default function DbIndexingViz() {
   const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [isDone, setIsDone] = useState(false);
 
   // Sub-animation states
@@ -274,7 +275,7 @@ export default function DbIndexingViz() {
           { label: "Full Scan Reads", value: "8 Pages (100% table)", status: "error", desc: "Sequential sweep overhead" },
           { label: "Index Scan Reads", value: "1 Disk + 2 Memory Pages", status: "success", desc: "Direct indexed paths" },
           { label: "I/O Reduction", value: "62.5% decrease", status: "success", desc: "Bypassed 5 unnecessary disk pages" },
-          { label: "Query Latency", value: "0.8 ms vs 12.4 ms", status: "success", desc: "15x performance increase" }
+          { label: "Query Latency", value: "0.8 ms vs 12.4 ms", status: "success", desc: "Illustrative ~15.5× latency ratio" }
         ];
       default:
         return [];
@@ -420,20 +421,21 @@ export default function DbIndexingViz() {
 
   return (
     <div className="space-y-6">
+      <p className="rounded-lg border border-border bg-card p-3 text-sm text-muted-foreground">교육용 고정 예시: id = 8을 조회합니다. 도식의 페이지 수와 실행 시간(12.4ms, 0.8ms)은 실제 벤치마크가 아니며 DB 엔진·캐시·데이터 분포에 따라 달라집니다.</p>
       {/* Playback Controls Panel - Minimalist layout, auto-running by default */}
       <div className="flex items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-900/30 px-3 py-1.5 rounded-xl border border-border/60 text-xs shadow-sm">
         <div className="flex items-center gap-1.5">
           <button
             onClick={reset}
             className="p-1 rounded bg-card hover:bg-muted border border-border/80 text-muted-foreground transition-colors"
-            title="Reset simulation"
+            aria-label="처음으로" title="Reset simulation"
           >
             <RotateCcw size={12} />
           </button>
           <button
             onClick={handlePrev}
             className="p-1 rounded bg-card hover:bg-muted border border-border/80 text-muted-foreground transition-colors"
-            title="Previous step"
+            aria-label="이전 단계" title="Previous step"
           >
             <ChevronLeft size={12} />
           </button>
@@ -442,12 +444,12 @@ export default function DbIndexingViz() {
             className="flex items-center gap-1 px-2.5 py-1 rounded bg-primary text-primary-foreground hover:opacity-90 font-medium text-[10px] transition-opacity"
           >
             {isPlaying ? <Pause size={10} /> : <Play size={10} />}
-            <span>{isPlaying ? "Pause" : "Play"}</span>
+            <span>{isPlaying ? "일시정지" : "재생"}</span>
           </button>
           <button
             onClick={handleNext}
             className="p-1 rounded bg-card hover:bg-muted border border-border/80 text-muted-foreground transition-colors"
-            title="Next step"
+            aria-label="다음 단계" title="Next step"
           >
             <ChevronRight size={12} />
           </button>
@@ -468,7 +470,7 @@ export default function DbIndexingViz() {
 
       {/* Row 1: Standalone visual canvas (full width & enlarged for better readability) */}
       <div className="w-full relative border border-border/65 rounded-2xl bg-card overflow-hidden shadow-sm">
-        <svg viewBox="0 0 620 440" className="w-full h-auto rounded-2xl overflow-hidden bg-slate-50/10 dark:bg-neutral-950/20">
+        <ReadableDiagram minWidth={1000}><svg viewBox="0 0 620 440" className="w-full h-auto rounded-2xl overflow-hidden bg-slate-50/10 dark:bg-neutral-950/20">
               <defs>
                 <pattern id="canvas-grid" width="20" height="20" patternUnits="userSpaceOnUse">
                   <path d="M 20 0 L 0 0 0 20" fill="none" className="stroke-neutral-200/30 dark:stroke-neutral-800/10" strokeWidth="0.5" />
@@ -1114,7 +1116,7 @@ export default function DbIndexingViz() {
                   <text textAnchor="middle" y="8" className="text-[7px] font-mono fill-white dark:fill-black font-semibold">row_8 ($19.99)</text>
                 </motion.g>
               )}
-            </svg>
+            </svg></ReadableDiagram>
         </div>
 
       {/* Row 2: HUD Metrics (5 cols) & Trace Logs (7 cols) side-by-side */}

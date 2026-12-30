@@ -362,7 +362,7 @@ export default function BPlusTreeViz() {
   const [customInput, setCustomInput] = useState("25");
   const [steps, setSteps] = useState<SearchStep[]>(() => generateSteps(25));
   const [activeStep, setActiveStep] = useState(-1);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [speed, setSpeed] = useState(60);
 
   const total = steps.length;
@@ -463,7 +463,7 @@ export default function BPlusTreeViz() {
             <button
               onClick={handleReset}
               className="p-1 rounded bg-card hover:bg-muted border border-border/80 text-muted-foreground transition-colors"
-              title="Reset simulation"
+              aria-label="처음으로" title="Reset simulation"
             >
               <RotateCcw size={12} />
             </button>
@@ -471,7 +471,7 @@ export default function BPlusTreeViz() {
               onClick={handlePrev}
               className="p-1 rounded bg-card hover:bg-muted border border-border/80 text-muted-foreground transition-colors"
               disabled={activeStep < 0}
-              title="Previous step"
+              aria-label="이전 단계" title="Previous step"
             >
               <ChevronLeft size={12} />
             </button>
@@ -480,13 +480,13 @@ export default function BPlusTreeViz() {
               className="flex items-center gap-1 px-2.5 py-1 rounded bg-primary text-primary-foreground hover:opacity-90 font-medium text-[10px] transition-opacity"
             >
               {isPlaying ? <Pause size={10} /> : <Play size={10} />}
-              <span>{isPlaying ? "Pause" : "Play"}</span>
+              <span>{isPlaying ? "일시정지" : "재생"}</span>
             </button>
             <button
               onClick={handleNext}
               className="p-1 rounded bg-card hover:bg-muted border border-border/80 text-muted-foreground transition-colors"
               disabled={isComplete}
-              title="Next step"
+              aria-label="다음 단계" title="Next step"
             >
               <ChevronRight size={12} />
             </button>
@@ -505,7 +505,7 @@ export default function BPlusTreeViz() {
           <div className="flex items-center gap-1.5 flex-shrink-0">
             <span className="text-[9px] text-muted-foreground font-mono">{speedMs}ms</span>
             <input
-              type="range"
+              type="range" aria-label="재생 속도"
               min={0}
               max={100}
               value={speed}

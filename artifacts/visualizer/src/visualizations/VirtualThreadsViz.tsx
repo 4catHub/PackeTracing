@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, Zap, Server, Layers } from "lucide-react";
@@ -7,7 +8,7 @@ const STEPS_COUNT = 4;
 // 동시성 기술 종합 비교 표 데이터 (100% 한글)
 const COMPARISON_DATA = [
   {
-    feature: "동시성 매커니즘",
+    feature: "동시성 메커니즘",
     vt: "JVM 런타임 M:N 경량 스레드 (캐리어 스레드 분리)",
     webflux: "이벤트 루프 기반 논블로킹 I/O (Netty / Reactor)",
     coroutines: "언어 컴파일러 기반 CPS (컨티뉴에이션 전파) 상태머신"
@@ -20,14 +21,14 @@ const COMPARISON_DATA = [
   },
   {
     feature: "블로킹 I/O 처리",
-    vt: "자동 언마운트 (캐리어 스레드 자동 해제 및 즉시 재사용)",
-    webflux: "블로킹 호출 금지 (이벤트 루프 마비 위험, R2DBC 필수)",
+    vt: "지원되는 블로킹 I/O에서 언마운트 및 캐리어 재사용",
+    webflux: "이벤트 루프의 블로킹 금지 (논블로킹 API 또는 별도 스케줄러 사용)",
     coroutines: "Dispatchers.IO 스레드 풀로 명시적 이관 처리"
   },
   {
     feature: "기존 코드 호환성",
-    vt: "100% 완벽 호환 (JPA, JDBC, Spring MVC 등 기존 코드 그대로)",
-    webflux: "낮음 (Reactive 라이브러리로 전체 재작성 필요)",
+    vt: "기존 동기 API 재사용 가능 (라이브러리와 운영 환경 검증 필요)",
+    webflux: "반응형 API 도입 시 코드 변경 필요",
     coroutines: "중간 (Kotlin 전용, Java 연동 시 CompletableFuture 래핑)"
   },
   {
@@ -38,7 +39,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: "주요 제약 및 주의점",
-    vt: "synchronized 블록 / Native 메서드 내 블로킹 시 핀닝(Pinning) 발생",
+    vt: "Java 21 모니터 핀닝 · Java 24 대부분 해소, 네이티브 코드 등 일부 제약 잔존",
     webflux: "높은 학습 곡선, 실수로 블로킹 코드 유입 시 전체 서비스 장애",
     coroutines: "suspend 키워드가 호출 함수 체인 전체로 전파됨"
   }
@@ -47,7 +48,7 @@ const COMPARISON_DATA = [
 export default function VirtualThreadsViz() {
   const [activeTab, setActiveTab] = useState<"before" | "after">("after");
   const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   // 1.5배 느린 4500ms속도 고정
   const speedMs = 4500;
 
@@ -122,7 +123,7 @@ export default function VirtualThreadsViz() {
           <button
             onClick={handlePrev}
             className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-            title="이전 단계"
+            aria-label="이전 단계" title="이전 단계"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
@@ -143,14 +144,14 @@ export default function VirtualThreadsViz() {
           <button
             onClick={handleNext}
             className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-            title="다음 단계"
+            aria-label="다음 단계" title="다음 단계"
           >
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={handleReset}
             className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors ml-0.5"
-            title="처음으로"
+            aria-label="처음으로" title="처음으로"
           >
             <RotateCcw className="w-3 h-3" />
           </button>
@@ -174,7 +175,7 @@ export default function VirtualThreadsViz() {
 
       {/* 시각화 캔버스 (800x400) */}
       <div className="relative border border-border/80 rounded-2xl bg-card overflow-hidden shadow-xs">
-        <div className="p-2.5 bg-muted/20 border-b border-border/60 flex items-center justify-between text-xs">
+        <div className="p-2.5 bg-muted/20 border-b border-border/60 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 font-semibold text-foreground">
             <Server className="w-4 h-4 text-blue-500" />
             <span>
@@ -196,8 +197,12 @@ export default function VirtualThreadsViz() {
           </div>
         </div>
 
-        <div className="w-full aspect-[800/400] relative">
-          <svg viewBox="0 0 800 400" className="w-full h-full">
+        <div className="w-full min-w-0 relative">
+          <div className="sm:hidden grid gap-2 rounded-lg border border-border bg-card p-3 text-sm" aria-live="polite">
+            <span className="font-semibold">{activeStep + 1}단계 · {["요청 할당", "I/O 대기", "캐리어 재사용", "작업 재개"][activeStep]}</span>
+            <div className="rounded border border-border p-2">{activeTab === "before" ? ["요청 → 플랫폼 스레드 할당", "플랫폼 스레드 → 외부 I/O 대기", "대기 중인 스레드는 다른 작업을 처리하지 못함", "I/O 응답 → 기존 스레드에서 실행 재개"][activeStep] : ["요청 → 가상 스레드 → 캐리어 스레드", "지원되는 블로킹 I/O → 가상 스레드 언마운트", "캐리어 → 실행 가능한 다른 가상 스레드", "I/O 응답 → 가상 스레드 재마운트"][activeStep]}</div>
+          </div>
+          <ReadableDiagram minWidth={900}><svg viewBox="0 0 800 400" className="w-full h-auto">
             <defs>
               <pattern id="vt-grid-v-full-clean" width="20" height="20" patternUnits="userSpaceOnUse">
                 <path d="M 20 0 L 0 0 0 20" fill="none" className="stroke-zinc-200/50 dark:stroke-zinc-800/40" strokeWidth="1" />
@@ -403,18 +408,18 @@ export default function VirtualThreadsViz() {
                 transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
               />
             )}
-          </svg>
+          </svg></ReadableDiagram>
         </div>
       </div>
 
       {/* 동시성 기술 종합 비교 표 (Comparison Table) - 시각화 하단 배치 */}
       <div className="space-y-3 pt-2">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm sm:text-base font-semibold text-foreground flex items-center gap-2">
             <Layers className="w-4 h-4 text-blue-500" />
             <span>동시성 기술 종합 비교표 (가상 스레드 vs WebFlux vs 코루틴)</span>
           </h3>
-          <span className="text-xs text-muted-foreground font-sans font-semibold">Java 21 LTS 기준</span>
+          <span className="text-xs text-muted-foreground font-sans font-semibold">Java 21 / 24 기준</span>
         </div>
 
         <div className="overflow-x-auto border border-border/60 rounded-xl bg-card shadow-2xs">

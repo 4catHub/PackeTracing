@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import {
@@ -323,7 +324,7 @@ export default function ReactArchitectureViz() {
           <button
             onClick={handlePrev}
             className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-            title="이전 단계"
+            aria-label="이전 단계" title="이전 단계"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -344,7 +345,7 @@ export default function ReactArchitectureViz() {
           <button
             onClick={handleNext}
             className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-            title="다음 단계"
+            aria-label="다음 단계" title="다음 단계"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -356,7 +357,7 @@ export default function ReactArchitectureViz() {
             <Clock className="w-3.5 h-3.5" /> 속도: {(playbackSpeed / 1000).toFixed(1)}초
           </span>
           <input
-            type="range"
+            type="range" aria-label="재생 속도"
             min="1200"
             max="3600"
             step="400"
@@ -411,7 +412,7 @@ export default function ReactArchitectureViz() {
         {/* 탭 1: 핵심 5단계 렌더 파이프라인 (박스 및 텍스트 튜닝 완료) */}
         {activeTab === "pipeline" && (
           <div className="p-3 sm:p-5 flex justify-center">
-            <svg
+            <ReadableDiagram minWidth={1100}><svg
               viewBox="0 0 940 430"
               className="w-full h-auto max-h-[460px] select-none"
               xmlns="http://www.w3.org/2000/svg"
@@ -692,14 +693,14 @@ export default function ReactArchitectureViz() {
                   useEffect() 비동기 실행
                 </text>
               </g>
-            </svg>
+            </svg></ReadableDiagram>
           </div>
         )}
 
         {/* 탭 2: Fiber 노드 구조 & 더블 버퍼링 상세 */}
         {activeTab === "fiber" && (
           <div className="p-3 sm:p-5 flex justify-center">
-            <svg
+            <ReadableDiagram minWidth={1100}><svg
               viewBox="0 0 940 430"
               className="w-full h-auto max-h-[460px] select-none"
               xmlns="http://www.w3.org/2000/svg"
@@ -807,14 +808,14 @@ export default function ReactArchitectureViz() {
                   더블 버퍼링: 렌더 완료 시 FiberRoot.current가 WIP 트리를 가리키도록 단일 포인터 연산만으로 고속 교체(Double Buffering Swap)
                 </text>
               </g>
-            </svg>
+            </svg></ReadableDiagram>
           </div>
         )}
 
         {/* 탭 3: 모던 동시성 & RSC 아키텍처 (텍스트 초과 완벽 교정) */}
         {activeTab === "concurrent" && (
           <div className="p-3 sm:p-5 flex justify-center">
-            <svg
+            <ReadableDiagram minWidth={1100}><svg
               viewBox="0 0 940 430"
               className="w-full h-auto max-h-[460px] select-none"
               xmlns="http://www.w3.org/2000/svg"
@@ -911,7 +912,7 @@ export default function ReactArchitectureViz() {
                   IdleLane / Offscreen (화면 밖 백그라운드 프리렌더)
                 </text>
               </g>
-            </svg>
+            </svg></ReadableDiagram>
           </div>
         )}
       </div>

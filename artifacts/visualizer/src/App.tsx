@@ -89,14 +89,21 @@ export default function App() {
     getSeo(path).ogType === "article";
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
     applySeoToDocument(location);
+    // Each history entry owns its list scroll position. URL queries preserve filters.
+    const scroll = window.history.state?.catalogScroll;
+    const hash = window.location.hash.slice(1);
+    const frame = requestAnimationFrame(() => {
+      if (hash) document.getElementById(hash)?.scrollIntoView({ block: "start" });
+      else window.scrollTo({ top: typeof scroll === "number" && (location === "/" || location.startsWith("/category/")) ? scroll : 0, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
   }, [location]);
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar />
-      <main ref={mainRef} className="relative flex-1 container mx-auto px-4 py-8">
+      <main ref={mainRef} className="relative flex-1 container mx-auto px-4 py-4 sm:py-8">
         <SideAds enabled={showSideAds} mainRef={mainRef} location={location} />
         <div className={showSideAds ? "max-w-5xl mx-auto" : undefined}>
           <Switch>

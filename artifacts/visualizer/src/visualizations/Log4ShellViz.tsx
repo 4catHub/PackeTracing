@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useState } from "react";
 import WorkflowFocusedViz from "./WorkflowFocusedViz";
 import Log4ShellScene from "./Log4ShellScene";
@@ -93,7 +94,7 @@ function makeSpec(mode: Mode): WorkflowVisualizationSpec {
 export const log4shellSpecs = { vulnerable: makeSpec("vulnerable"), patched: makeSpec("patched") };
 
 export default function Log4ShellViz() {
-  const [mode, setMode] = useState<Mode>("vulnerable");
+  const [mode, setMode] = useSceneChoice<Mode>("scenario", "vulnerable", ["vulnerable","patched"]);
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2" role="group" aria-label="Log4Shell 실행 경로 선택">

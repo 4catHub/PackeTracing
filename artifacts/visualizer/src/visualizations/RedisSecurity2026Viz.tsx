@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useMemo, useState, type ComponentType } from "react";
 import WorkflowFocusedViz, { type WorkflowTopologyCanvasProps } from "./WorkflowFocusedViz";
 import RedisSecurity2026Scene, { type RedisCaseId } from "./RedisSecurity2026Scene";
@@ -208,8 +209,8 @@ const specs: Record<Mode, Record<RedisCaseId, WorkflowVisualizationSpec>> = {
 const order: RedisCaseId[] = ["23479", "25243", "25588", "25589", "23631"];
 
 export default function RedisSecurity2026Viz() {
-  const [selected, setSelected] = useState<RedisCaseId>("23479");
-  const [mode, setMode] = useState<Mode>("vulnerable");
+  const [selected, setSelected] = useSceneChoice<RedisCaseId>("case", "23479", Object.keys(specs.vulnerable) as RedisCaseId[]);
+  const [mode, setMode] = useSceneChoice<Mode>("scenario", "vulnerable", ["vulnerable","patched"]);
   const TopologyCanvas = useMemo<ComponentType<WorkflowTopologyCanvasProps>>(
     () => function RedisScene(props: WorkflowTopologyCanvasProps) {
       return <RedisSecurity2026Scene {...props} selected={selected} mode={mode} />;
