@@ -194,7 +194,7 @@ function sliderToMs(value: number) {
 export default function BinarySearchBoundsViz() {
   const [mode, setMode] = useState<SearchMode>("binary");
   const [stepIndex, setStepIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [speed, setSpeed] = useState(55);
   const prefersReducedMotion = useReducedMotion();
 

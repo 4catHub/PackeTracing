@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useState } from "react";
 import WorkflowFocusedViz from "./WorkflowFocusedViz";
 import { Php2ShellOomScene, Php2ShellUafScene } from "./Php2ShellScene";
@@ -37,7 +38,7 @@ function specFor(variant: Variant): WorkflowVisualizationSpec {
 }
 const specs = { oom: specFor("oom"), uaf: specFor("uaf") };
 export default function Php2ShellViz() {
-  const [variant, setVariant] = useState<Variant>("oom");
+  const [variant, setVariant] = useSceneChoice<Variant>("scenario", "oom", ["oom","uaf"]);
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="취약점 선택">

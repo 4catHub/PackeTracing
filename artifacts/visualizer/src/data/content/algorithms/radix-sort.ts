@@ -4,7 +4,7 @@ export const radixSortContent: ContentItem = {
   slug: "radix-sort",
   category: "algorithm",
   title: "기수 정렬",
-  subtitle: "자릿수별로 안정 정렬을 반복하는 O(d·n) 선형 정렬",
+  subtitle: "자릿수별 안정 정렬을 반복하는 O(d(n+k)) 정렬",
   tags: [
     "Sort",
     "O(dn)",
@@ -25,7 +25,7 @@ export const radixSortContent: ContentItem = {
 LSD 기수 정렬의 예로 [21, 12, 11]을 1의 자리 기준 안정 정렬하면 [21, 11, 12]가 됩니다. 이어서 10의 자리 기준으로 안정 정렬하면 [11, 12, 21]이 됩니다. 두 번째 단계가 안정적이어야 10의 자리가 같은 원소끼리 기존 1의 자리 정렬이 보존됩니다.`,
   keyTakeaways: ["자릿수 d, 입력 길이 n, 자릿수별 값 범위 k인 경우 일반적인 계수 정렬 기반 구현은 O(d(n+k))입니다."],
   steps: [
-    "최대값의 자릿수(d) 파악",
+    "최댓값의 자릿수(d) 파악",
     "1의 자리부터 시작: 해당 자릿수 기준으로 계수 정렬 (안정 정렬 필수)",
     "10의 자리, 100의 자리, ... 순으로 반복",
     "d번의 패스 완료 후 전체 정렬 완료"

@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause } from "lucide-react";
@@ -10,7 +11,7 @@ const STEPS = [
     traditionalTitle: "전통적 패키지 배포",
     traditionalDesc: "서버에 직접 라이브러리 및 런타임을 구성합니다. 다른 앱과의 라이브러리 충돌(예: Python 2.7 vs 3.11)이나 호스트 환경의 불일치로 인해 로컬에서 잘 작동하던 코드가 배포 과정에서 예상치 못한 오류를 일으키는 현상이 빈번합니다.",
     dockerTitle: "Docker 컨테이너 배포",
-    dockerDesc: "애플리케이션 소스코드와 실행에 필요한 모든 의존성을 단일 이미지로 완전히 격리하여 패키징합니다. 운영 환경에서는 오직 docker run 명령어 한 줄만으로 로컬과 100% 일치하는 환경을 즉각 실행합니다.",
+    dockerDesc: "애플리케이션 소스코드와 실행에 필요한 모든 의존성을 단일 이미지로 완전히 격리하여 패키징합니다. 운영 환경에서는 오직 docker run 명령어 한 줄만으로 이미지에 포함된 동일한 앱·의존성을 실행합니다. 호스트 커널, CPU 아키텍처, 설정, 외부 시스템의 차이는 여전히 확인해야 합니다.",
   },
   {
     title: "2. 로그 분석 (Log Analysis)",
@@ -37,7 +38,7 @@ const STEPS = [
 
 export default function DockerViz() {
   const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [elapsed, setElapsed] = useState(0);
 
   // Auto-play cycling logic with 50ms interval for smooth progress bar transition
@@ -61,6 +62,7 @@ export default function DockerViz() {
   const handleSelectPhase = (index: number) => {
     setActiveStep(index);
     setElapsed(0);
+    setIsPlaying(false);
   };
 
   const togglePlay = () => {
@@ -81,7 +83,7 @@ export default function DockerViz() {
             <button
               onClick={togglePlay}
               className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center"
-              aria-label={isPlaying ? "Pause auto-cycle" : "Play auto-cycle"}
+              aria-label={isPlaying ? "일시정지" : "재생"}
             >
               {isPlaying ? (
                 <Pause size={16} className="fill-slate-700 dark:fill-slate-300 stroke-none" />
@@ -123,8 +125,12 @@ export default function DockerViz() {
       </div>
 
       {/* Main Unified Visualization Diagram (Single SVG Canvas) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm overflow-hidden flex items-center justify-center">
-        <svg viewBox="0 0 900 370" className="w-full h-auto max-w-full text-slate-900 dark:text-slate-100">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm overflow-hidden flex flex-col items-stretch gap-4">
+        <div className="grid gap-2 sm:hidden" aria-live="polite">
+          <div className="rounded-lg border border-border p-3"><p className="text-sm font-semibold">{currentStep.traditionalTitle}</p><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{currentStep.traditionalDesc}</p></div>
+          <div className="rounded-lg border border-primary/40 p-3"><p className="text-sm font-semibold">{currentStep.dockerTitle}</p><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{currentStep.dockerDesc}</p></div>
+        </div>
+        <ReadableDiagram minWidth={1180}><svg viewBox="0 0 900 370" className="w-full h-auto text-slate-900 dark:text-slate-100">
           
           {/* Middle Divider */}
           <line
@@ -493,11 +499,11 @@ export default function DockerViz() {
               </g>
             )}
           </AnimatePresence>
-        </svg>
+        </svg></ReadableDiagram>
       </div>
 
       {/* Detailed Description Cards stacked vertically */}
-      <div className="space-y-4">
+      <div className="hidden space-y-4 sm:block">
         
         {/* Traditional Infrastructure Card */}
         <div className="bg-rose-50/30 dark:bg-rose-950/10 border border-rose-100 dark:border-rose-900/30 rounded-xl p-5 shadow-sm transition-all duration-300">

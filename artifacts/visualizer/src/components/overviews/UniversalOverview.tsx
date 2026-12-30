@@ -1,6 +1,8 @@
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { ContentItem } from "@/data/content/content-types";
 
 interface Section {
@@ -110,7 +112,7 @@ const markdownComponents = {
   p: ({ children }: any) => {
     const formatted = formatColonNodes(children);
     return (
-      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed my-2 first:mt-0 last:mb-0">
+      <p className="text-sm sm:text-base text-muted-foreground leading-relaxed my-2 first:mt-0 last:mb-0">
         {formatted}
       </p>
     );
@@ -128,9 +130,9 @@ const markdownComponents = {
   li: ({ children }: any) => {
     const formatted = formatColonNodes(children);
     return (
-      <li className="flex items-start gap-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+      <li className="flex items-start gap-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed">
         <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/70 shrink-0 mt-2" />
-        <div className="flex-1">{formatted}</div>
+        <div className="min-w-0 flex-1 break-words">{formatted}</div>
       </li>
     );
   },
@@ -140,7 +142,7 @@ const markdownComponents = {
     </strong>
   ),
   code: ({ children }: any) => (
-    <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-xs text-foreground border border-border/50">
+    <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-xs text-foreground border border-border/50 break-all">
       {children}
     </code>
   ),
@@ -210,7 +212,7 @@ export function UniversalOverview({ item }: UniversalOverviewProps) {
                 </span>
               </div>
               <div className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                <ReactMarkdown components={markdownComponents} remarkPlugins={[remarkGfm]}>{sec.content}</ReactMarkdown>
+                <ReactMarkdown components={markdownComponents} remarkPlugins={(item.category === "algorithm" || item.slug === "cap-theorem" ? [remarkGfm, remarkMath] : [remarkGfm])} rehypePlugins={[rehypeKatex]}>{sec.content}</ReactMarkdown>
               </div>
             </div>
           );
@@ -243,7 +245,7 @@ export function UniversalOverview({ item }: UniversalOverviewProps) {
               <div className="space-y-2">
                 <ReactMarkdown
                   components={markdownComponents}
-                  remarkPlugins={[remarkGfm]}
+                  remarkPlugins={(item.category === "algorithm" || item.slug === "cap-theorem" ? [remarkGfm, remarkMath] : [remarkGfm])} rehypePlugins={[rehypeKatex]}
                 >
                   {sec.content}
                 </ReactMarkdown>

@@ -207,7 +207,7 @@ export default function SieveViz() {
               <button
                 onClick={reset}
                 className="p-2.5 rounded-lg border border-card-border bg-card hover:bg-muted text-muted-foreground transition-colors"
-                data-testid="button-reset"
+                data-testid="button-reset" aria-label="처음으로"
               >
                 <RotateCcw size={15} />
               </button>

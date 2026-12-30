@@ -255,7 +255,7 @@ class Trie:
 export default function TrieViz() {
   const [selectedScenario, setSelectedScenario] = useState<"INSERT" | "SEARCH" | "PREFIX">("PREFIX");
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [speed, setSpeed] = useState(1500);
 
   const steps = useMemo(() => {
@@ -387,7 +387,7 @@ export default function TrieViz() {
               <div className="flex items-center gap-2">
                 <span className="text-xs text-muted-foreground font-medium">속도</span>
                 <input
-                  type="range"
+                  type="range" aria-label="재생 속도"
                   min="500"
                   max="2500"
                   step="250"

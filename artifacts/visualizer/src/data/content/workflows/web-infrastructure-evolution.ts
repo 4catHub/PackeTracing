@@ -120,9 +120,9 @@ export const webInfrastructureEvolutionContent: ContentItem = {
 | --- | --- | --- |
 | **배포와 보안** | 반복 배포, 공격성 요청, 접근 정책 필요. 소규모 서비스도 **CI/CD·WAF·백업** 적용 가능 | 08–09 |
 | **전달과 읽기** | 정적 파일의 전송 비용 또는 반복 조회 증가. **CDN과 캐시** 각각 도입 가능 | 04 |
-| **백그라운드 작업** | 이메일, 알림, 영상 변환 등 **즉시 완료가 필요 없는 작업** | 05 |
-| **데이터 배치** | 읽기·쓰기·저장 용량 병목을 각각 측정해 **복제·파티셔닝·샤딩** 선택 | 06, 11 |
-| **지역과 복구** | 데이터 거주 요건, 먼 지역의 지연, **리전 장애 시 복구 목표** | 10 |
+| **백그라운드 작업** | 이메일, 알림, 영상 변환 등 ** 즉시 완료가 필요 없는 작업** | 05 |
+| **데이터 배치** | 읽기·쓰기·저장 용량 병목을 각각 측정해 ** 복제·파티셔닝·샤딩** 선택 | 06, 11 |
+| **지역과 복구** | 데이터 거주 요건, 먼 지역의 지연, ** 리전 장애 시 복구 목표** | 10 |
 
 ### 실제 서비스의 공개 사례
 
@@ -130,18 +130,18 @@ export const webInfrastructureEvolutionContent: ContentItem = {
 
 | 서비스 · 관련 단계 | 확장 문제와 대응 | 공개 자료 |
 | --- | --- | --- |
-| **YouTube** · 04, 06, 11 | **영상 처리·전송** · 전용 VCU와 엣지 캐시 활용. MySQL은 Vitess로 샤딩 | [VCU · 2021-04-21](https://blog.youtube/inside-youtube/new-era-video-infrastructure/) / [GGC · 게시일 미표기](https://peering.google.com/static/js/site/modules/pages/infrastructure.html) / [Vitess · 2018-02-05](https://www.cncf.io/blog/2018/02/05/cncf-host-vitess/) |
-| **Instagram** · 06, 11 | **사용자 데이터 증가** · PostgreSQL 수평 분할. 업로드 영상의 기본 인코딩 비용도 절감 | [PostgreSQL · 2013-01-17](https://medium.com/instagram-engineering/handling-growth-with-postgres-5-tips-from-instagram-d5d7e7ffdfcb) / [인코딩 · 2022-11-04](https://engineering.fb.com/2022/11/04/video-engineering/instagram-video-processing-encoding-reduction/) |
-| **Netflix** · 04, 10 | **영상 전송** · Open Connect로 현지화. 고객 대면 서비스는 AWS 멀티 리전에서 운영 | [Open Connect · 2021](https://openconnect.netflix.com/Open-Connect-Briefing-Paper.pdf) / [멀티 리전 · 2016-02-12](https://about.netflix.com/en/news/completing-the-netflix-cloud-migration) |
+| **YouTube** · 04, 06, 11 | ** 영상 처리·전송** · 전용 VCU와 엣지 캐시 활용. MySQL은 Vitess로 샤딩 | [VCU · 2021-04-21](https://blog.youtube/inside-youtube/new-era-video-infrastructure/) / [GGC · 게시일 미표기](https://peering.google.com/static/js/site/modules/pages/infrastructure.html) / [Vitess · 2018-02-05](https://www.cncf.io/blog/2018/02/05/cncf-host-vitess/) |
+| **Instagram** · 06, 11 | ** 사용자 데이터 증가** · PostgreSQL 수평 분할. 업로드 영상의 기본 인코딩 비용도 절감 | [PostgreSQL · 2013-01-17](https://medium.com/instagram-engineering/handling-growth-with-postgres-5-tips-from-instagram-d5d7e7ffdfcb) / [인코딩 · 2022-11-04](https://engineering.fb.com/2022/11/04/video-engineering/instagram-video-processing-encoding-reduction/) |
+| **Netflix** · 04, 10 | ** 영상 전송** · Open Connect로 현지화. 고객 대면 서비스는 AWS 멀티 리전에서 운영 | [Open Connect · 2021](https://openconnect.netflix.com/Open-Connect-Briefing-Paper.pdf) / [멀티 리전 · 2016-02-12](https://about.netflix.com/en/news/completing-the-netflix-cloud-migration) |
 
 ### 초기·중간·대규모 구조 비교
 
 | 구분 | 초기 · 01 | 중간 · 06 | 대규모 · 10–11 |
 | --- | --- | --- | --- |
-| **구성** | 웹·앱·DB를 **한 VM에 배치** | **다중 AZ 앱 복제본**, 캐시, Primary·Replica, 큐 | 지역 API, 도메인 서비스, **리전 간 복제**, 검색·분석 계층 |
-| **네트워크와 데이터** | **호스트 내부** DB 연결 | **LB 인입**, 캐시 미스 시 DB, CDN은 객체 원본 조회 | **DNS로 지역 선택**, API·정적 파일·복제 경로 분리 |
-| **장애 범위** | 호스트 장애 시 **서비스 중단** | **앱 장애 우회**, 공유 DB는 여전히 중요 | **지역·서비스별 격리** 가능, 공통 제어 계층과 복제 의존성 존재 |
-| **운영과 비용** | 한 번 배포, **고정 호스트 비용** | 풀 예산과 백로그 관리, **복제·캐시·전송 비용** | 독립 배포와 복구 훈련, **중복 용량·전송·관측 비용** |
+| **구성** | 웹·앱·DB를 ** 한 VM에 배치** | ** 다중 AZ 앱 복제본**, 캐시, Primary·Replica, 큐 | 지역 API, 도메인 서비스, ** 리전 간 복제**, 검색·분석 계층 |
+| **네트워크와 데이터** | ** 호스트 내부** DB 연결 | **LB 인입**, 캐시 미스 시 DB, CDN은 객체 원본 조회 | **DNS로 지역 선택**, API·정적 파일·복제 경로 분리 |
+| **장애 범위** | 호스트 장애 시 ** 서비스 중단** | ** 앱 장애 우회**, 공유 DB는 여전히 중요 | ** 지역·서비스별 격리** 가능, 공통 제어 계층과 복제 의존성 존재 |
+| **운영과 비용** | 한 번 배포, ** 고정 호스트 비용** | 풀 예산과 백로그 관리, ** 복제·캐시·전송 비용** | 독립 배포와 복구 훈련, ** 중복 용량·전송·관측 비용** |
 
 ### 같은 요청의 경로 비교
 
@@ -149,7 +149,7 @@ export const webInfrastructureEvolutionContent: ContentItem = {
 
 | 구간 | 요청과 응답 |
 | --- | --- |
-| **초기** | Client → Web → Monolith → **같은 VM의 DB**. 조회 결과가 같은 경로를 역순으로 반환 |
+| **초기** | Client → Web → Monolith → ** 같은 VM의 DB**. 조회 결과가 같은 경로를 역순으로 반환 |
 | **중간** | Client → L7 LB → Monolith → **Cache**. 미스면 Monolith → 허용된 DB Replica, Cache 채움 뒤 응답 |
 | **서비스 분리 이후** | Client → WAF → LB → **Gateway → Catalog** → Cache 또는 DB. 게시물 읽기는 브로커 완료를 기다리지 않음 |
 
@@ -158,12 +158,12 @@ export const webInfrastructureEvolutionContent: ContentItem = {
 | 전략 | 해결하는 병목 | 비용 또는 조건 |
 | --- | --- | --- |
 | **Scale-up** | 단일 노드의 **CPU·RAM·디스크 한계** | 구조가 단순하나 상한과 장애 범위 유지 |
-| **Scale-out** | 앱·워커의 **동시 처리량** | 상태 외부화와 공유 계층의 여유 필요 |
-| **Replication** | **읽기 부하** 분산과 장애 복구용 사본 | 복제 지연, 장애 승격과 읽기 일관성 |
-| **Partitioning** | 큰 테이블의 **스캔·보존 관리** | 쿼리에 분할 키가 있어야 가지치기 효과 |
-| **Sharding** | 단일 노드의 **쓰기·저장 한계** | 여러 노드로 분산. 핫 키·재샤딩·교차 샤드 비용 |
-| **Caching** | **반복 조회와 원본 왕복** | TTL·무효화·동시 미스·권한별 캐시 키 관리 |
-| **Async Processing** | 오래 걸리는 작업의 **요청 경로 점유** | 접수와 완료를 구분. 지연·중복·실패를 별도로 추적 |
+| **Scale-out** | 앱·워커의 ** 동시 처리량** | 상태 외부화와 공유 계층의 여유 필요 |
+| **Replication** | ** 읽기 부하** 분산과 장애 복구용 사본 | 복제 지연, 장애 승격과 읽기 일관성 |
+| **Partitioning** | 큰 테이블의 ** 스캔·보존 관리** | 쿼리에 분할 키가 있어야 가지치기 효과 |
+| **Sharding** | 단일 노드의 ** 쓰기·저장 한계** | 여러 노드로 분산. 핫 키·재샤딩·교차 샤드 비용 |
+| **Caching** | ** 반복 조회와 원본 왕복** | TTL·무효화·동시 미스·권한별 캐시 키 관리 |
+| **Async Processing** | 오래 걸리는 작업의 ** 요청 경로 점유** | 접수와 완료를 구분. 지연·중복·실패를 별도로 추적 |
 `,
   steps: infrastructureStages.map(({ title, change }) => `${title} · ${change}`),
   examples: [

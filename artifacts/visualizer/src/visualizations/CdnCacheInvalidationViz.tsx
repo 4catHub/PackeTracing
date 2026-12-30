@@ -410,7 +410,7 @@ const TONES: Record<
 
 export default function CdnCacheInvalidationViz() {
   const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [activeInspectorTab, setActiveInspectorTab] = useState<
     "headers" | "explainer"
   >("headers");

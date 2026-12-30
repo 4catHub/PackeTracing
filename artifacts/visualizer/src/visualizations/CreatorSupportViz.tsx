@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useEffect, useRef, useState } from "react";
 import CreatorSupportScene from "./CreatorSupportScene";
 import WorkflowFocusedViz, {
@@ -183,7 +184,7 @@ function FeeComparison({ domestic }: { domestic: boolean }) {
 }
 
 export default function CreatorSupportViz() {
-  const [mode, setMode] = useState<SupportMode>("domestic");
+  const [mode, setMode] = useSceneChoice<SupportMode>("scenario", "domestic", Object.keys(supportSpecs) as SupportMode[]);
 
   return (
     <div className="space-y-3">

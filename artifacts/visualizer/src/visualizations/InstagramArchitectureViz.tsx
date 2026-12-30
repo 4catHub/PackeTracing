@@ -1,3 +1,4 @@
+import { ArchitectureSelection, ArchitectureBack } from "@/components/ArchitectureSelection";
 import { useState } from "react";
 import {
   AppWindow, ArrowDown, ArrowLeft, ArrowRight, Bell, ChartNoAxesCombined, Check,
@@ -194,7 +195,7 @@ export default function InstagramArchitectureViz() {
 
   return (
     <div className="instagram-architecture grid gap-6" data-testid="instagram-architecture">
-      <figure className="space-y-3" aria-labelledby="instagram-map-title">
+      <ArchitectureSelection inspectorId={inspectorId} name={selected.label} role={selected.role[0]} /><figure className="space-y-3" aria-labelledby="instagram-map-title">
         <figcaption className="space-y-1">
           <p className="text-[11px] font-semibold tracking-widest text-muted-foreground">ARCHITECTURE MAP</p>
           <h2 id="instagram-map-title" className="text-xl font-bold">SNS 기능과 인프라 구조도</h2>
@@ -272,7 +273,8 @@ export default function InstagramArchitectureViz() {
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{explorer.map((id) => node(id, "explorer"))}</div>
       </section>
 
-      <section id={inspectorId} aria-labelledby="instagram-inspector-title" className="space-y-3 rounded-xl border border-border bg-background p-3 sm:p-5">
+      <section id={inspectorId} tabIndex={-1} aria-labelledby="instagram-inspector-title" className="space-y-3 rounded-xl border border-border bg-background p-3 sm:p-5">
+        <ArchitectureBack inspectorId={inspectorId} />
         <div>
           <p className="text-[11px] font-semibold tracking-widest text-muted-foreground">COMPONENT INSPECTOR</p>
           <h2 id="instagram-inspector-title" className="mt-1 text-base font-bold">기능 상세</h2>

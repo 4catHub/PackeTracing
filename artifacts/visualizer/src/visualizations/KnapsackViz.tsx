@@ -302,16 +302,16 @@ export default function KnapsackViz() {
         <div className="bg-muted/20 px-3 py-2 rounded-xl border border-border/40 flex items-center justify-between gap-4">
           <div className="flex items-center gap-1.5 flex-shrink-0">
             <button onClick={handleReset} className="p-1.5 rounded-md bg-card border hover:bg-muted/50 transition-colors" title="초기화"><RotateCcw size={13} /></button>
-            <button onClick={handlePrev} className="p-1.5 rounded-md bg-card border hover:bg-muted/50 transition-colors" disabled={activeStep < 0}><ChevronLeft size={13} /></button>
+            <button onClick={handlePrev} aria-label="이전 단계" className="p-1.5 rounded-md bg-card border hover:bg-muted/50 transition-colors" disabled={activeStep < 0}><ChevronLeft size={13} /></button>
             <button onClick={handlePlay} className="px-3 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/95 transition-colors flex items-center gap-1">
               {isPlaying ? <Pause size={11} /> : <Play size={11} />}
-              {isPlaying ? "Pause" : "Play"}
+              {isPlaying ? "일시정지" : "재생"}
             </button>
-            <button onClick={handleNext} className="p-1.5 rounded-md bg-card border hover:bg-muted/50 transition-colors" disabled={isComplete}><ChevronRight size={13} /></button>
+            <button onClick={handleNext} aria-label="다음 단계" className="p-1.5 rounded-md bg-card border hover:bg-muted/50 transition-colors" disabled={isComplete}><ChevronRight size={13} /></button>
           </div>
           <div className="flex items-center gap-2 flex-grow max-w-[180px]">
             <span className="text-[10px] text-muted-foreground whitespace-nowrap">{speedMs}ms</span>
-            <input type="range" min={0} max={100} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="w-full h-1 bg-muted rounded-lg appearance-none cursor-pointer accent-primary" />
+            <input type="range" aria-label="재생 속도" min={0} max={100} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="w-full h-1 bg-muted rounded-lg appearance-none cursor-pointer accent-primary" />
           </div>
         </div>
 

@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ShieldCheck, Server, Laptop, Award, Key, ArrowRightLeft, Info } from "lucide-react";
@@ -5,6 +6,7 @@ import { ShieldCheck, Server, Laptop, Award, Key, ArrowRightLeft, Info } from "l
 type Phase = "client-hello" | "server-hello" | "key-exchange" | "secure-channel";
 
 export default function HttpsHandshakeViz() {
+  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [phase, setPhase] = useState<Phase>("client-hello");
 
   // GSAP 타임라인 제어용 ref
@@ -167,6 +169,7 @@ export default function HttpsHandshakeViz() {
       duration: 0.6
     });
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) tl.pause();
     return () => {
       if (timelineRef.current) {
         timelineRef.current.kill();
@@ -184,7 +187,8 @@ export default function HttpsHandshakeViz() {
           </span>
         </div>
         
-        <div className="grid grid-cols-4 gap-2 text-center text-xs">
+        <button type="button" className="rounded-lg bg-primary text-primary-foreground text-sm px-3 py-2" onClick={() => { if (playing) timelineRef.current?.pause(); else timelineRef.current?.resume(); setPlaying(!playing); }}>{playing ? "일시정지" : "재생"}</button>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
           <div className={`p-2.5 rounded-lg transition-all duration-300 ${phase === "client-hello" ? "bg-blue-50 text-blue-700 font-bold border border-blue-200" : "text-slate-400 font-medium"}`}>
             1. Client Hello
           </div>
@@ -202,7 +206,7 @@ export default function HttpsHandshakeViz() {
 
       {/* SVG 다이어그램 패널 */}
       <div className="relative w-full max-w-[640px] mx-auto border border-slate-200 rounded-2xl bg-slate-50/50 shadow-inner overflow-hidden">
-        <svg viewBox="0 0 600 380" className="w-full h-auto block select-none bg-white">
+        <ReadableDiagram minWidth={620}><svg viewBox="0 0 600 380" className="w-full h-auto block select-none bg-white">
           <defs>
             {/* SVG 그림자 필터 (표준 feDropShadow 명세 준수) */}
             <filter id="node-shadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -408,7 +412,7 @@ export default function HttpsHandshakeViz() {
               • 디지털 신뢰 체인 형성
             </text>
           </g>
-        </svg>
+        </svg></ReadableDiagram>
       </div>
 
       {/* 하단 정보성 가이드 보드 */}

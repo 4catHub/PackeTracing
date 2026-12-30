@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -338,7 +339,7 @@ const EDGES: Record<EdgeId, { from: NodeId; to: NodeId; label: string }> = {
 
 export default function AndroidLocalFirstFinanceViz() {
   const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const timerRef = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
   const step = STEPS[activeStep];
@@ -420,7 +421,7 @@ export default function AndroidLocalFirstFinanceViz() {
         </div>
 
         <div className="p-2 sm:p-5">
-          <svg
+          <ReadableDiagram minWidth={1400}><svg
             viewBox="0 0 960 450"
             role="img"
             aria-label="구독 모아보기 서비스의 금융 연결, 거래 동기화, 정규화, 구독 탐지와 사용자 확인 흐름"
@@ -533,7 +534,7 @@ export default function AndroidLocalFirstFinanceViz() {
                 priceState={step.priceState}
               />
             ))}
-          </svg>
+          </svg></ReadableDiagram>
         </div>
       </div>
 

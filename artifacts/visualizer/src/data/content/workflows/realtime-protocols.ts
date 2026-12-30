@@ -32,7 +32,7 @@ export const realtimeProtocolsContent: ContentItem = {
 - **운영 복잡도:** 소켓 연결 유지를 위해 하트비트(Ping/Pong) 및 로드 밸런서의 Sticky Session 설정이 요구됩니다.`,
   keyTakeaways: ["알림 피드는 SSE, 양방향 채팅은 WebSocket 등 통신 방향과 운영 복잡도를 기준으로 선택합니다."],
   steps: [
-    "연결 수립: Polling은 매번 단발성 HTTP 연결, SSE는 단방향 스트림 연결 유지, WebSocket은 HTTP에서 소켓 프로토콜로 업그레이드",
+    "연결 수립: Polling은 주기적인 HTTP 요청, SSE는 단방향 스트림 연결 유지, WebSocket은 HTTP에서 소켓 프로토콜로 업그레이드",
     "클라이언트 데이터 송신: Polling과 SSE는 일반 HTTP 요청 사용, WebSocket은 이미 열린 소켓을 통해 가벼운 프레임으로 직접 즉시 송신",
     "서버 데이터 푸시: Polling은 다음 요청 주기까지 대기 후 응답, SSE와 WebSocket은 이벤트 발생 즉시 서버가 클라이언트로 데이터를 즉시 푸시",
     "연결 오버헤드: Polling은 매번 헤더 전송 및 핸드셰이크 발생, SSE/WebSocket은 한 번 맺은 영구 연결을 사용하여 전송 오버헤드가 거의 없음"

@@ -91,7 +91,7 @@ function RecordCopies({ stage, selected }: { stage: StageId; selected: Token }) 
   </div>;
 }
 export default function DbReplicationShardingViz() {
-  const [stageIndex, setStageIndex] = useState(0); const [selectedValue, setSelectedValue] = useState(61); const [playing, setPlaying] = useState(true); const reducedMotion = useReducedMotion();
+  const [stageIndex, setStageIndex] = useState(0); const [selectedValue, setSelectedValue] = useState(61); const [playing, setPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches); const reducedMotion = useReducedMotion();
   const stage = stages[stageIndex]; const selected = useMemo(() => tokens.find((token) => token.value === selectedValue) ?? tokens[2], [selectedValue]);
   useEffect(() => { if (!playing) return; const timer = window.setTimeout(() => setStageIndex((index) => (index + 1) % stages.length), 3200); return () => window.clearTimeout(timer); }, [playing, stageIndex]);
   const hasMigration = stage.id === "copy" || stage.id === "cutover"; const isFailover = stage.id === "failover";

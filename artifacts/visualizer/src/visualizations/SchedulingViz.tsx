@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Pause, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
@@ -100,7 +101,7 @@ const ROW_DEFS = [
 
 export default function SchedulingViz() {
   const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const totalSteps = STEPS.length;
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -139,25 +140,25 @@ export default function SchedulingViz() {
           <button
             onClick={handleReset}
             className="p-1.5 text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
-            title="처음부터"
+            aria-label="처음부터" title="처음부터"
           >
             <RotateCcw size={16} />
           </button>
           <button
-            onClick={handlePrev}
+            onClick={handlePrev} aria-label="이전 단계"
             disabled={activeStep === 0}
             className="p-1.5 text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-100 disabled:opacity-30 transition-colors"
           >
             <SkipBack size={16} />
           </button>
           <button
-            onClick={() => setIsPlaying(!isPlaying)}
+            onClick={() => setIsPlaying(!isPlaying)} aria-label={isPlaying ? "일시정지" : "재생"}
             className="p-1.5 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
           >
             {isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
           </button>
           <button
-            onClick={handleNext}
+            onClick={handleNext} aria-label="다음 단계"
             disabled={activeStep === totalSteps - 1}
             className="p-1.5 text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-100 disabled:opacity-30 transition-colors"
           >
@@ -188,7 +189,7 @@ export default function SchedulingViz() {
 
       {/* Visualization Canvas */}
       <div className="w-full overflow-hidden rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 shadow-inner flex items-center justify-center">
-        <svg viewBox="0 0 800 460" className="w-full h-auto drop-shadow-sm">
+        <ReadableDiagram minWidth={1180}><svg viewBox="0 0 800 460" className="w-full h-auto drop-shadow-sm">
           <defs>
             <marker id="arrowhead" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto">
               <polygon points="0 0, 6 2, 0 4" fill="currentColor" />
@@ -323,7 +324,7 @@ export default function SchedulingViz() {
               </g>
             );
           })}
-        </svg>
+        </svg></ReadableDiagram>
       </div>
 
     </div>

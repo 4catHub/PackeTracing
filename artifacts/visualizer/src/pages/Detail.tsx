@@ -1,6 +1,6 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useLocation, Link } from "wouter";
-import { ChevronRight, Home, Loader2, ArrowRight, Link2 } from "lucide-react";
+import { ChevronRight, Home, Loader2, ArrowRight, Link2, Bookmark } from "lucide-react";
 import { contentData } from "@/data/content";
 import { categoryForPath, CONTENT_CATEGORIES, contentPath, type CategoryPath } from "@/data/content/categories";
 import ReactMarkdown from "react-markdown";
@@ -9,6 +9,8 @@ import { ReactArchitectureOverview } from "@/components/overviews/ReactArchitect
 import { UniversalOverview } from "@/components/overviews/UniversalOverview";
 import Comments from "@/components/Comments";
 import NotFound from "./not-found";
+import { getLearningIntroduction } from "@/data/content/learning-introductions";
+import { useLibraryPreferences } from "@/hooks/use-library-preferences";
 import { getContentReferences } from "@/data/content/references";
 
 function VizFallback() {
@@ -26,8 +28,21 @@ function ClientVisualization({ categoryPath, slug, animateEntry }: {
   animateEntry: boolean;
 }) {
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return <VizFallback />;
+  const sentinel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!sentinel.current || mounted) return;
+    if (!("IntersectionObserver" in window)) { setMounted(true); return; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setMounted(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(sentinel.current);
+    return () => observer.disconnect();
+  }, [mounted]);
+
+  if (!mounted) return <div ref={sentinel}><VizFallback /></div>;
 
   const Component = VISUALIZER_REGISTRY[categoryPath]?.[slug];
 
@@ -59,6 +74,8 @@ export default function Detail() {
 
   const item = contentData.find((d) => d.category === category && d.slug === slug);
 
+  const { favorites, toggleFavorite, remember } = useLibraryPreferences();
+  useEffect(() => { if (item) remember(item.slug); }, [item?.slug]);
   if (!item) return <NotFound />;
 
   const categoryMeta = CONTENT_CATEGORIES[item.category];
@@ -68,10 +85,16 @@ export default function Detail() {
   const animateEntry = item.category === "workflow" || item.category === "attack" || item.category === "failure" || item.category === "architecture";
   const entryKey = animateEntry ? location : undefined;
 
+  const sections = [
+    ["overview", "개요"], ["takeaways", "핵심 정리"], ["visualization", "시각화"],
+    ["details", "상세 설명"], ...(item.steps?.length && item.category !== "architecture" ? [["steps", "핵심 단계"]] : []),
+    ...(item.adoptionCases?.length ? [["adoption", "활용 사례"]] : []),
+    ["examples", "실무 사례"], ["references", "참고 자료"],
+  ];
   return (
-    <div className="max-w-5xl mx-auto space-y-10">
+    <div className="detail-content max-w-5xl mx-auto space-y-5 sm:space-y-8">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-1.5 text-sm text-muted-foreground" data-testid="breadcrumb">
+      <nav aria-label="현재 위치" className="flex items-center gap-1.5 text-sm text-muted-foreground min-w-0" data-testid="breadcrumb">
         <Link href="/" className="hover:text-foreground transition-colors flex items-center gap-1">
           <Home size={13} />
           홈
@@ -81,7 +104,7 @@ export default function Detail() {
           {categoryMeta.label}
         </Link>
         <ChevronRight size={13} />
-        <span className="text-foreground font-medium truncate max-w-[200px] sm:max-w-none">
+        <span aria-current="page" className="text-foreground font-medium truncate min-w-0 max-w-[200px] sm:max-w-none">
           {item.title}
         </span>
       </nav>
@@ -105,23 +128,39 @@ export default function Detail() {
             </span>
           ))}
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-foreground leading-snug">
-          {item.title}
-        </h1>
+        <div className="flex items-start justify-between gap-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground leading-snug">{item.title}</h1>
+          <button type="button" aria-label="즐겨찾기" aria-pressed={favorites.includes(item.slug)} onClick={() => toggleFavorite(item.slug)}
+            className="shrink-0 rounded-lg border border-border p-2.5 hover:bg-muted aria-pressed:text-primary"><Bookmark size={20} fill={favorites.includes(item.slug) ? "currentColor" : "none"}/></button>
+        </div>
         <p className="text-muted-foreground text-sm">{item.subtitle}</p>
       </header>
 
+      <nav aria-label="이 글의 바로가기" className="flex flex-wrap gap-1.5 rounded-xl border border-border p-2 bg-card">
+        {sections.map(([id, title]) => <a key={id} href={`#${id}`} className="rounded-md px-2 py-2 text-xs sm:text-sm text-muted-foreground hover:bg-muted hover:text-foreground">{title}</a>)}
+      </nav>
+      <section id="overview" data-testid="intro-section" className="space-y-2">
+        <h2 className="text-lg font-semibold">개요</h2>
+        <p className="text-sm sm:text-base leading-relaxed text-foreground">{getLearningIntroduction(item.slug)}</p>
+      </section>
+      {item.keyTakeaways?.length ? <section id="takeaways" data-testid="takeaways-section" className="rounded-xl border border-border bg-card p-4 sm:p-5 space-y-2">
+        <h2 className="text-base font-semibold">핵심 정리</h2>
+        <ul className="list-disc pl-5 text-sm leading-relaxed text-foreground space-y-1">{item.keyTakeaways.slice(0, 4).map((takeaway,i) => <li key={i}>{takeaway}</li>)}</ul>
+        {item.keyTakeaways.length > 4 && <details className="text-sm"><summary className="cursor-pointer text-primary">추가 핵심 정리</summary><ul className="list-disc pl-5 space-y-1 mt-2">{item.keyTakeaways.slice(4).map((takeaway,i) => <li key={i}>{takeaway}</li>)}</ul></details>}
+      </section> : null}
+
       {/* Visualization — full width */}
+      <h2 id="visualization" className="text-lg font-semibold">시각화</h2>
       <section
         className={isMessengerFileTransfer ? "p-0" : "bg-card border border-card-border rounded-2xl p-4 sm:p-6"}
         data-side-ad-anchor
         data-testid="visualization-panel"
       >
-        <ClientVisualization key={entryKey} categoryPath={categoryMeta.path} slug={slug} animateEntry={animateEntry} />
+        <ClientVisualization key={item.slug} categoryPath={categoryMeta.path} slug={slug} animateEntry={animateEntry} />
       </section>
 
       {/* Overview — detailed description */}
-      <section className="space-y-6" data-testid="description-section">
+      <section id="details" className="space-y-6" data-testid="description-section">
         {item.complexity && (
           <div className="space-y-3 pb-2">
             <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">알고리즘 복잡도</h2>
@@ -152,7 +191,7 @@ export default function Detail() {
           </div>
         )}
 
-        <h2 className="text-xl font-semibold text-foreground border-b border-border pb-2">개요</h2>
+        <h2 className="text-xl font-semibold text-foreground border-b border-border pb-2">상세 기술 설명</h2>
         {item.slug === "react-architecture" ? (
           <ReactArchitectureOverview />
         ) : (
@@ -182,10 +221,10 @@ export default function Detail() {
                 <tbody className="divide-y divide-border/40 font-sans text-muted-foreground">
                   {[
                     { label: "주요 패러다임", vanilla: "Imperative (명령형)", react: "Declarative (선언형)", vue: "Declarative (선언형)", svelte: "Declarative (선언형)" },
-                    { label: "DOM 갱신 매커니즘", vanilla: "수동 직접 조작", react: "가상 DOM 비교 (Fiber)", vue: "reactive 컴포넌트 패치", svelte: "컴파일 정적 DOM 매핑" },
+                    { label: "DOM 갱신 메커니즘", vanilla: "수동 직접 조작", react: "가상 DOM 비교 (Fiber)", vue: "reactive 컴포넌트 패치", svelte: "컴파일 정적 DOM 매핑" },
                     { label: "데이터 감지 방식", vanilla: "수동 이벤트 리스너", react: "useState / 얕은 비교", vue: "ES6 Proxy 반응형", svelte: "컴파일 타임 할당문 감지" },
                     { label: "런타임 VDOM 오버헤드", vanilla: "없음", react: "존재 (Fiber Diffing)", vue: "존재 (Component-level)", svelte: "없음 (No VDOM)" },
-                    { label: "성능적 주요 강점", vanilla: "단순 UI 최고 속도", react: "대규모 일괄 최적화", vue: "효율적 국소 갱신", svelte: "가벼운 번들 및 초고속 런타임" },
+                    { label: "성능적 주요 강점", vanilla: "단순 UI의 직접 갱신", react: "대규모 일괄 최적화", vue: "효율적 국소 갱신", svelte: "컴파일 기반 갱신 최적화" },
                   ].map((row, idx) => (
                     <tr key={idx} className="hover:bg-muted/10">
                       <td className="py-2.5 px-3 text-foreground font-semibold bg-muted/10">{row.label}</td>
@@ -242,7 +281,7 @@ export default function Detail() {
         )}
 
         {item.category !== "architecture" && item.steps && item.steps.length > 0 && (
-          <div className="mt-8 space-y-3">
+          <div id="steps" className="mt-8 space-y-3">
             <h3 className="text-base font-bold text-foreground flex items-center gap-2">
               <span className="w-1.5 h-4 rounded-full bg-primary" />
               {item.category === "failure" ? "장애 발생 흐름" : "핵심 단계"}
@@ -253,21 +292,27 @@ export default function Detail() {
                   <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center mt-0.5 shadow-xs">
                     {i + 1}
                   </span>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{step}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm text-muted-foreground leading-relaxed">{step}</p>
+                    {item.slug === "mcp-tool-call" && <a className="mt-2 inline-block text-xs text-primary underline underline-offset-2" href={`?scene=${[1,2,5,7,9,10,13,14][i]}#visualization`} onClick={event => {
+                      event.preventDefault();
+                      const frame = [1,2,5,7,9,10,13,14][i];
+                      const url = new URL(window.location.href);
+                      url.searchParams.set("scene", String(frame));
+                      url.hash = "visualization";
+                      window.history.replaceState(window.history.state, "", url);
+                      window.dispatchEvent(new CustomEvent("packetracing-select-frame", { detail: frame }));
+                      document.getElementById("visualization")?.scrollIntoView({ block: "start" });
+                    }}>해당 장면 보기</a>}
+                  </div>
                 </li>
               ))}
             </ol>
           </div>
         )}
 
-        {item.keyTakeaways && item.keyTakeaways.length > 0 && (
-          <section className="rounded-xl border border-border bg-card p-5 space-y-2">
-            <h2 className="text-lg font-semibold">핵심 정리</h2>
-            <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">{item.keyTakeaways.map((takeaway) => <li key={takeaway}>{takeaway}</li>)}</ul>
-          </section>
-        )}
         {item.category === "architecture" && item.adoptionCases && item.adoptionCases.length > 0 && (
-          <section className="mt-8 space-y-3" data-testid="adoption-section" aria-labelledby="adoption-title">
+          <section id="adoption" className="mt-8 space-y-3" data-testid="adoption-section" aria-labelledby="adoption-title">
             <h3 id="adoption-title" className="text-base font-bold text-foreground flex items-center gap-2">
               <span className="w-1.5 h-4 rounded-full bg-sky-600" />
               {item.adoptionCasesKind === "observed-abuse" ? "국내·해외 악용 관측 사례" : "국내·해외 활용 사례"}
@@ -292,7 +337,7 @@ export default function Detail() {
         )}
 
         {item.examples && item.examples.length > 0 && (
-          <div className="mt-8 space-y-3">
+          <div id="examples" className="mt-8 space-y-3">
             <h3 className="text-base font-bold text-foreground flex items-center gap-2">
               <span className="w-1.5 h-4 rounded-full bg-emerald-500" />
               {item.category === "failure" ? "발생 상황 예시" : "핵심 개념 및 실무 적용 분야"}
@@ -312,7 +357,7 @@ export default function Detail() {
         )}
 
         {references.length > 0 && (
-          <section className="mt-8 rounded-xl border border-border bg-card p-5 space-y-3" data-testid="reference-section" aria-label="참고 자료">
+          <section id="references" className="mt-8 rounded-xl border border-border bg-card p-5 space-y-3" data-testid="reference-section" aria-label="참고 자료">
             <h2 className="text-lg font-semibold">참고 자료</h2>
             <p className="text-xs text-muted-foreground">개념과 기술 규격을 추가로 확인할 수 있는 외부 자료입니다.{" "}
               {item.category === "architecture"
@@ -367,7 +412,7 @@ export default function Detail() {
                         {relItem.title}
                       </h4>
                       <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                        {relItem.subtitle}
+                        {rel.relation ?? relItem.subtitle}
                       </p>
                     </div>
                   </Link>
@@ -378,6 +423,7 @@ export default function Detail() {
         )}
       </section>
 
+      <a href="#visualization" className="inline-flex text-sm text-primary underline underline-offset-2">시각화로 돌아가기</a>
       <Comments term={`${categoryMeta.path}/${item.slug}`} />
     </div>
   );

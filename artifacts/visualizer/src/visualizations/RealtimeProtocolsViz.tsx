@@ -50,7 +50,7 @@ const PROTOCOL_STEPS = [
 
 export default function RealtimeProtocolsViz() {
   const [activeStep, setActiveStep] = useState(-1);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   
   const total = PROTOCOL_STEPS.length;
   const isComplete = activeStep >= total - 1;
@@ -118,7 +118,7 @@ export default function RealtimeProtocolsViz() {
           disabled={activeStep < 0}
           className="p-1.5 rounded-lg border border-card-border bg-card hover:bg-muted text-muted-foreground disabled:opacity-40 transition-colors"
           data-testid="button-prev"
-          title="이전 단계"
+          aria-label="이전 단계" title="이전 단계"
         >
           <ChevronLeft size={13} />
         </button>
@@ -134,7 +134,7 @@ export default function RealtimeProtocolsViz() {
           onClick={handleNext}
           className="p-1.5 rounded-lg border border-card-border bg-card hover:bg-muted text-muted-foreground transition-colors"
           data-testid="button-next"
-          title="다음 단계"
+          aria-label="다음 단계" title="다음 단계"
         >
           <ChevronRight size={13} />
         </button>

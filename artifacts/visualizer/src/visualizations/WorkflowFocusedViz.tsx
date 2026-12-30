@@ -1,6 +1,8 @@
+import { usePlaybackRate } from "@/hooks/use-playback-speed";
+import { readSceneFrame, sceneLink } from "@/lib/scene-state";
 import { useEffect, useId, useMemo, useRef, useState, type ComponentType } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, ChevronLeft, ChevronRight, Link2 } from "lucide-react";
 import {
   clampWorkflowSpan,
   resolveWorkflowMotionTone,
@@ -59,57 +61,36 @@ const spanStatusLabel = {
 
 const accentOf = (actor: WorkflowActor): WorkflowAccent => actor.accent ?? "blue";
 
-interface ControlsProps {
-  frame: number;
-  totalSteps: number;
-  playing: boolean;
-  reducedMotion: boolean;
-  onToggle: () => void;
-}
-
-function Controls({
-  frame,
-  totalSteps,
-  playing,
-  reducedMotion,
-  onToggle,
-}: ControlsProps) {
-  const progress = totalSteps === 0 ? 0 : (frame / totalSteps) * 100;
-  const frameLabel = frame === 0 ? "전체" : `${frame}/${totalSteps}`;
-
-  return (
-    <div className="flex h-11 items-center gap-3 rounded-xl border border-border bg-card px-3 shadow-sm">
-      <div className="flex items-center gap-0.5">
-        <button
-          type="button"
-          onClick={onToggle}
-          title={playing ? "일시정지" : "재생"}
-          aria-label={playing ? "일시정지" : "재생"}
-          className="rounded-md p-1.5 text-primary transition-colors hover:bg-muted"
-        >
-          {playing ? <Pause size={17} fill="currentColor" aria-hidden="true" /> : <Play size={17} fill="currentColor" aria-hidden="true" />}
-        </button>
-      </div>
-
-      <div
-        className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-muted"
-        role="progressbar"
-        aria-label="워크플로우 진행률"
-        aria-valuemin={0}
-        aria-valuemax={totalSteps}
-        aria-valuenow={frame}
-      >
-        <motion.div
-          className="absolute inset-y-0 left-0 rounded-full bg-primary"
-          animate={{ width: `${progress}%` }}
-          transition={{ duration: reducedMotion ? 0 : 0.22 }}
-        />
-      </div>
-      <span className="min-w-[46px] text-right text-[11px] font-semibold text-muted-foreground">
-        {frameLabel}
-      </span>
+function Controls({ frame, spec, playing, onToggle, onSelect, rate, setRate }: {
+  frame: number; spec: WorkflowVisualizationSpec; playing: boolean;
+  onToggle: () => void; onSelect: (frame: number) => void; rate: number; setRate: (value: number) => void;
+}) {
+  const [share, setShare] = useState("");
+  const total = spec.steps.length;
+  const labels = ["전체 구조", ...spec.steps.map(step => step.title)];
+  const control = "min-h-10 rounded-md border border-border px-2 text-primary hover:bg-muted disabled:opacity-40";
+  return <div className="rounded-xl border border-border bg-card p-2.5 space-y-2">
+    <div className="flex items-center gap-1.5">
+      <button type="button" className={control} aria-label="이전 단계" disabled={frame === 0} onClick={() => onSelect(frame - 1)}><ChevronLeft size={17}/></button>
+      <button type="button" className={`${control} bg-primary text-primary-foreground border-primary`} onClick={onToggle} aria-label={playing ? "일시정지" : "재생"}>{playing ? <Pause size={17}/> : <Play size={17}/>}</button>
+      <button type="button" className={control} aria-label="다음 단계" disabled={frame === total} onClick={() => onSelect(frame + 1)}><ChevronRight size={17}/></button>
+      <input aria-label="워크플로우 진행률" type="range" min={0} max={total} value={frame} onChange={e => onSelect(Number(e.target.value))} className="flex-1 min-w-0 accent-primary"/>
+      <span className="text-xs font-semibold tabular-nums">{frame}/{total}</span>
     </div>
-  );
+    <div className="flex flex-wrap items-center gap-2">
+      <select aria-label="장면 선택" value={frame} onChange={e => onSelect(Number(e.target.value))} className="min-w-0 flex-1 rounded-md border border-border bg-background p-2 text-xs sm:text-sm">
+        {labels.map((title,index) => <option key={index} value={index}>{index === 0 ? "" : index + " · "}{title}</option>)}
+      </select>
+      <select aria-label="재생 속도" value={rate} onChange={e => setRate(Number(e.target.value))} className="rounded-md border border-border bg-background p-2 text-xs">
+        {[0.5,1,1.5,2].map(value => <option key={value} value={value}>{value}×</option>)}
+      </select>
+      <button type="button" aria-label="이 장면 공유" className={control} onClick={() => setShare(sceneLink(frame))}><Link2 size={16}/></button>
+    </div>
+    {share && <div className="flex flex-wrap gap-1.5 items-center text-xs">
+      <label className="flex flex-1 min-w-0 gap-1 items-center">장면 링크<input className="min-w-0 flex-1 rounded border border-border p-2 bg-background" readOnly value={share} onFocus={e => e.target.select()}/></label>
+      <button type="button" className="rounded border border-border p-2" onClick={() => setShare("")}>닫기</button>
+    </div>}
+  </div>;
 }
 
 function PacketMarker({ transition, color }: { transition: WorkflowTransition; color: string }) {
@@ -547,8 +528,18 @@ export default function WorkflowFocusedViz({ spec, TopologyCanvas }: {
   const reducedMotion = useReducedMotion() ?? false;
   const issues = useMemo(() => validateWorkflowSpec(spec), [spec]);
   const totalSteps = spec.steps.length;
-  const [frame, setFrame] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [frame, setFrame] = useState(() => readSceneFrame(totalSteps) ?? 0);
+  const [playing, setPlaying] = useState(() => readSceneFrame(totalSteps) === null && !reducedMotion);
+  const [rate, setRate] = usePlaybackRate();
+  const selectFrame = (value: number) => { setPlaying(false); setFrame(Math.max(0, Math.min(totalSteps, value))); };
+  useEffect(() => {
+    const onSelect = (event: Event) => {
+      const value = (event as CustomEvent<number>).detail;
+      if (Number.isInteger(value)) { setFrame(Math.max(0, Math.min(totalSteps, value))); setPlaying(false); }
+    };
+    window.addEventListener("packetracing-select-frame", onSelect);
+    return () => window.removeEventListener("packetracing-select-frame", onSelect);
+  }, [totalSteps]);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -560,13 +551,13 @@ export default function WorkflowFocusedViz({ spec, TopologyCanvas }: {
       : spec.autoplayMs ?? 3600;
     timer.current = setTimeout(
       () => setFrame((current) => (current >= totalSteps ? 0 : current + 1)),
-      delay,
+      delay / rate,
     );
 
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
-  }, [frame, issues.length, playing, reducedMotion, spec.autoplayMs, spec.overviewMs, totalSteps]);
+  }, [frame, issues.length, playing, reducedMotion, spec.autoplayMs, spec.overviewMs, totalSteps, rate]);
 
   if (issues.length > 0) return <SpecError spec={spec} issues={issues} />;
 
@@ -577,10 +568,12 @@ export default function WorkflowFocusedViz({ spec, TopologyCanvas }: {
     <div className="flex w-full flex-col gap-3">
       <Controls
         frame={safeFrame}
-        totalSteps={totalSteps}
+        spec={spec}
         playing={playing}
-        reducedMotion={reducedMotion}
         onToggle={() => setPlaying((value) => !value)}
+        onSelect={selectFrame}
+        rate={rate}
+        setRate={setRate}
       />
       <TopologyScene
         spec={spec}

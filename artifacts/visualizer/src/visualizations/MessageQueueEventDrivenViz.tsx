@@ -269,7 +269,7 @@ function Packet({
 
 export default function MessageQueueEventDrivenViz() {
   const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const reduceMotion = useReducedMotion();
   const stage = STAGES[activeStep];
   const tone = TONES[stage.tone];

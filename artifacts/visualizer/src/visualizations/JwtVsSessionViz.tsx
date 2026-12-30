@@ -116,7 +116,7 @@ export default function JwtVsSessionViz() {
   const reducedMotion = useReducedMotion() ?? false;
   const [scenarioId, setScenarioId] = useState<ScenarioId>("pure");
   const [beat, setBeat] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const scenario = scenarios[scenarioId];
   const frame = scenario.frames[beat];
   useEffect(() => { if (!playing) return; const timer = window.setTimeout(() => setBeat((current) => (current + 1) % scenario.frames.length), 3400); return () => window.clearTimeout(timer); }, [beat, playing, scenario.frames.length]);

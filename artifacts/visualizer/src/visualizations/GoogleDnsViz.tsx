@@ -598,7 +598,7 @@ function ActiveScene({ phase }: { phase: PhaseId }) {
 export default function GoogleDnsViz() {
   const reducedMotion = useReducedMotion() ?? false;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const activePhase = phases[activeIndex];
 
   useEffect(() => {

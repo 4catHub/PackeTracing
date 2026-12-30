@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, Activity } from "lucide-react";
@@ -34,7 +35,7 @@ interface NodeMetric {
 
 export default function K8sViz() {
   const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [subStep, setSubStep] = useState(0);
 
   // Sync with steps from content.ts
@@ -341,7 +342,7 @@ export default function K8sViz() {
             onClick={handlePrev}
             disabled={activeStep <= 0}
             className="p-1.5 rounded-lg border border-border bg-card hover:bg-muted text-muted-foreground disabled:opacity-40 disabled:hover:bg-card transition-colors"
-            title="이전 단계"
+            aria-label="이전 단계" title="이전 단계"
           >
             <ChevronLeft size={13} />
           </button>
@@ -379,7 +380,7 @@ export default function K8sViz() {
 
       {/* SVG Visualization Canvas - Scaled down Y axis by 20% */}
       <div className="relative">
-        <svg viewBox="0 0 600 270" className="w-full h-auto rounded-xl border border-border/50 bg-card overflow-hidden">
+        <ReadableDiagram minWidth={800}><svg viewBox="0 0 600 270" className="w-full h-auto rounded-xl border border-border/50 bg-card overflow-hidden">
           <defs>
             {/* Grid pattern */}
             <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -781,7 +782,7 @@ export default function K8sViz() {
               />
             </g>
           )}
-        </svg>
+        </svg></ReadableDiagram>
       </div>
 
       {/* HUD Monitor Panel */}

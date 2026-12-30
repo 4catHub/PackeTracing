@@ -1,3 +1,4 @@
+@import "katex/dist/katex.min.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -244,3 +245,13 @@
   from { transform: perspective(1200px) translateY(9px) rotateX(-1.2deg) scale(0.99); }
   to { transform: none; }
 }
+
+/* Shared detail navigation must clear the sticky two-row mobile header. */
+.detail-content [id] { scroll-margin-top: 7rem; }
+.detail-content .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.detail-content :focus-visible, [aria-label="콘텐츠 목록"] :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.detail-content [data-testid="visualization-panel"] { min-width: 0; }
+@media (min-width: 640px) { .detail-content [id] { scroll-margin-top: 5.5rem; } }
+
+/* Avoid max-height shrinking a diagram back below its readable width. */
+.readable-diagram[data-reading-size="true"] .readable-diagram-inner > svg { width: 100%; height: auto; max-height: none; }

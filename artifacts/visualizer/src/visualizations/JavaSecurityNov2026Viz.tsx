@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import WorkflowFocusedViz from "./WorkflowFocusedViz";
@@ -445,8 +446,8 @@ export function makeJavaSpec(v: Vulnerability, mode: Mode): JavaSpec {
 }
 
 export default function JavaSecurityNov2026Viz() {
-  const [selected, setSelected] = useState("114938");
-  const [mode, setMode] = useState<Mode>("attack");
+  const [selected, setSelected] = useSceneChoice("case", "114938", javaVulnerabilities.map(item => item.id));
+  const [mode, setMode] = useSceneChoice<Mode>("scenario", "attack", ["attack","patch"]);
   const v = javaVulnerabilities.find((v) => v.id === selected)!;
   return (
     <div className="space-y-3" data-testid="java-security-viz">

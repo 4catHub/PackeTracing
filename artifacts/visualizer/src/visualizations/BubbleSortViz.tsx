@@ -1,4 +1,5 @@
-import SortViz, { SortStep, ComplexityInfo } from "./SortViz";
+import { useState } from "react";
+import SortViz, { SortStep, ComplexityInfo, DEFAULT_ARRAY } from "./SortViz";
 
 const PYTHON_CODE = `def bubble_sort(arr):
   n = len(arr)
@@ -81,7 +82,16 @@ const complexity: ComplexityInfo = {
   stable: true,
 };
 
+const EXAMPLE = [3, 1, 2];
+
 export default function BubbleSortViz() {
-  return <SortViz algorithmName="버블 정렬" complexity={complexity} generateSteps={generateSteps} pythonCode={PYTHON_CODE} />;
+  const [mode, setMode] = useState<"example" | "long">("example");
+  return <div className="space-y-4">
+    <div className="flex flex-wrap gap-2" role="group" aria-label="정렬 예제">
+      <button type="button" aria-pressed={mode === "example"} onClick={() => setMode("example")} className="rounded-md border border-border px-3 py-2 text-sm aria-pressed:bg-primary aria-pressed:text-primary-foreground">본문 예제 [3, 1, 2]</button>
+      <button type="button" aria-pressed={mode === "long"} onClick={() => setMode("long")} className="rounded-md border border-border px-3 py-2 text-sm aria-pressed:bg-primary aria-pressed:text-primary-foreground">긴 배열 · 17개</button>
+    </div>
+    <SortViz key={mode} exampleInput={mode === "example" ? EXAMPLE : DEFAULT_ARRAY} algorithmName="버블 정렬" complexity={complexity} generateSteps={generateSteps} pythonCode={PYTHON_CODE} />
+  </div>;
 }
 

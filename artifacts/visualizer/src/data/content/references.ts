@@ -308,7 +308,7 @@ export const CONTENT_REFERENCES: Record<string, readonly ContentReference[]> = {
   ],
   "workflow:db-indexing": [{ title: "PostgreSQL 인덱스 개요", url: "https://www.postgresql.org/docs/current/indexes.html" }],
   "workflow:proxy-vs-reverse-proxy": [{ title: "MDN 프록시 서버와 터널링", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling" }],
-  "workflow:virtual-threads": [{ title: "Oracle Java 가상 스레드", url: "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html" }],
+  "workflow:virtual-threads": [{ title: "Oracle Java 가상 스레드", url: "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html" }, { title: "JEP 491: Synchronize Virtual Threads without Pinning", url: "https://openjdk.org/jeps/491" }],
   "workflow:messenger-file-transfer": [{ title: "Amazon S3 멀티파트 업로드", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html" }],
   "workflow:react-architecture": [{ title: "React 렌더링과 커밋 과정", url: "https://react.dev/learn/render-and-commit" }],
   "workflow:load-balancing-consistent-hashing": [{ title: "Consistent hashing 개념", url: "https://en.wikipedia.org/wiki/Consistent_hashing" }],

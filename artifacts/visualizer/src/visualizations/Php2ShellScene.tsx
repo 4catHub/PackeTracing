@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import type { WorkflowTopologyCanvasProps } from "./WorkflowFocusedViz";
@@ -341,7 +342,7 @@ function Scene({ spec, stepIndex, playing, variant }: WorkflowTopologyCanvasProp
 
   return (
     <div className="bg-background p-1 sm:p-2">
-      <svg ref={svgRef} viewBox={"0 0 " + layout.width + " " + layout.height}
+      <ReadableDiagram minWidth={540}><svg ref={svgRef} viewBox={"0 0 " + layout.width + " " + layout.height}
         className="block w-full" role="img"
         aria-label={"PHP2Shell " + (variant === "oom" ? "메모리 부족 처리 오류" : "해제 후 사용") +
           " 도형 시각화. " + (beat === null ? "전체 시스템 구조" : spec.steps[beat].title) +
@@ -391,7 +392,7 @@ function Scene({ spec, stepIndex, playing, variant }: WorkflowTopologyCanvasProp
         </Frame>
         <MemoryDetail box={r.detail} variant={variant} beat={beat} compact={compact} />
         <Outcome box={r.result} beat={beat} compact={compact} />
-      </svg>
+      </svg></ReadableDiagram>
       <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border px-3 py-2 text-[11px] text-muted-foreground"
         aria-label="시각화 범례">
         <span>요청서: 외부 입력</span>

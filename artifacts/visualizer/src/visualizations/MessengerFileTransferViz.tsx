@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -45,15 +46,17 @@ const PARTS: Record<PacketPart, { short: string; color: string; width: number }>
 
 export default function MessengerFileTransferViz() {
   const [activeStep, setActiveStep] = useState(0);
+  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const step = FLOW[activeStep];
   const activeLayer = useMemo(() => LAYERS.find((layer) => layer.id === step.layer), [step.layer]);
   const isReceiving = step.side === "receiver";
 
   useEffect(() => {
+    if (!playing) return;
     const delay = activeStep === FLOW.length - 1 ? 3000 : 2200;
     const timer = window.setTimeout(() => setActiveStep((current) => (current + 1) % FLOW.length), delay);
     return () => window.clearTimeout(timer);
-  }, [activeStep]);
+  }, [activeStep, playing]);
 
   return (
     <section className="relative left-1/2 w-[calc(100vw-2rem)] max-w-[1180px] -translate-x-1/2 overflow-hidden rounded-2xl border border-border bg-card shadow-sm" data-testid="messenger-file-transfer-viz">
@@ -61,8 +64,13 @@ export default function MessengerFileTransferViz() {
         <span className="inline-flex h-2 w-2 rounded-full bg-primary" /> OSI 7계층 ↔ TCP/IP 4계층 · 메신저 파일 전송
       </div>
 
-      <div className="p-3 sm:p-7">
-        <svg viewBox="0 0 960 520" role="img" aria-label="발신자와 수신자의 TCP IP 계층을 통과하는 사내 메신저 파일 전송 과정" className="block w-full select-none overflow-visible">
+      <div className="p-3 sm:p-7 space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" className="rounded-md bg-primary text-primary-foreground px-3 py-2 text-sm" onClick={() => setPlaying(!playing)}>{playing ? "일시정지" : "재생"}</button>
+          <label className="flex items-center gap-2 text-xs">단계 <select aria-label="파일 전송 단계" className="rounded border border-border bg-background p-2" value={activeStep} onChange={e => { setPlaying(false); setActiveStep(Number(e.target.value)); }}>{FLOW.map((item,i) => <option key={i} value={i}>{i+1} · {item.unit}</option>)}</select></label>
+        </div>
+        <p className="rounded-lg bg-muted p-3 text-sm"><strong>{activeStep + 1}/{FLOW.length} · {step.side === "sender" ? "발신" : "수신"}</strong>　{step.status}</p>
+        <ReadableDiagram minWidth={1150}><svg viewBox="0 0 960 520" role="img" aria-label="발신자와 수신자의 TCP IP 계층을 통과하는 사내 메신저 파일 전송 과정" className="block w-full select-none overflow-visible">
           <defs>
             <filter id="packet-shadow" x="-50%" y="-80%" width="200%" height="260%">
               <feDropShadow dx="0" dy="3" stdDeviation="4" floodColor="#0f172a" floodOpacity="0.2" />
@@ -86,7 +94,7 @@ export default function MessengerFileTransferViz() {
           <motion.g initial={false} animate={{ x: step.point.x, y: step.point.y }} transition={{ type: "spring", stiffness: 56, damping: 16 }}>
             <Packet parts={step.packet} />
           </motion.g>
-        </svg>
+        </svg></ReadableDiagram>
       </div>
     </section>
   );

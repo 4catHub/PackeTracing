@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import type { WorkflowTopologyCanvasProps } from "./WorkflowFocusedViz";
@@ -839,7 +840,7 @@ export function SearchSceneFrame({
     );
   };
   return (
-    <svg
+    <ReadableDiagram minWidth={590}><svg
       viewBox={compact ? "0 0 540 890" : "0 0 970 615"}
       className="block w-full"
       role="img"
@@ -900,7 +901,7 @@ export function SearchSceneFrame({
         transfer("index", "search", phase(p, 0, 0.5), "본문", true)}
       {step === 11 &&
         transfer("search", "user", phase(p, 0, 0.5), "결과", true)}
-    </svg>
+    </svg></ReadableDiagram>
   );
 }
 

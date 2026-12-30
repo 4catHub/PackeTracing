@@ -151,7 +151,7 @@ export default function HuffmanCodingViz() {
   const reduced = useReducedMotion();
   const [input, setInput] = useState(presets[0].value),
     [index, setIndex] = useState(0),
-    [playing, setPlaying] = useState(true),
+    [playing, setPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches),
     [speed, setSpeed] = useState(45);
   const steps = useMemo(() => makeSteps(input), [input]),
     model = useMemo(() => buildHuffman(input), [input]);

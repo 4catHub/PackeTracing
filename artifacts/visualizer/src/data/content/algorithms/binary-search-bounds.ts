@@ -24,7 +24,7 @@ export const binarySearchBoundsContent: ContentItem = {
 - **중복 개수:** 정렬 배열에서 목표값의 개수는 \`upperBound(target) - lowerBound(target)\`입니다.
 
 ### 4. 값이 없거나 배열 끝에 있는 경계
-Lower Bound와 Upper Bound는 목표값이 없어도 **삽입 위치**를 반환합니다. 모든 원소가 조건을 만족하지 않으면 배열 길이 \`n\`을 반환할 수 있으므로, 시각화의 \`high\`와 결과 포인터는 마지막 원소 다음 칸까지 이동합니다.
+Lower Bound와 Upper Bound는 목표값이 없어도 **삽입 위치** 를 반환합니다. 모든 원소가 조건을 만족하지 않으면 배열 길이 \`n\`을 반환할 수 있으므로, 시각화의 \`high\`와 결과 포인터는 마지막 원소 다음 칸까지 이동합니다.
 
 ### 실행 예제로 확인하기
 정렬된 배열 [1, 2, 2, 2, 4]에서 target=2라면 lower bound는 인덱스 1, upper bound는 인덱스 4입니다. 따라서 등장 횟수는 4-1=3개입니다. target=5라면 두 경계 모두 배열의 길이 5를 반환합니다.`,

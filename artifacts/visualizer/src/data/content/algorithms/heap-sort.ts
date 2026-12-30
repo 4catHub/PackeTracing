@@ -26,7 +26,7 @@ export const heapSortContent: ContentItem = {
   keyTakeaways: ["최대 힙 구축은 O(n), 각 추출 후 sift-down은 O(log n)입니다."],
   steps: [
     "Build Max-Heap: 배열 중간부터 역순으로 Heapify 적용 (O(n))",
-    "루트(최대값)를 배열의 마지막 원소와 교환",
+    "루트(최댓값)를 배열의 마지막 원소와 교환",
     "힙 크기를 1 감소 후 루트에서 Heapify 재적용",
     "2~3단계를 힙 크기가 1이 될 때까지 반복",
     "배열이 오름차순으로 정렬 완료"

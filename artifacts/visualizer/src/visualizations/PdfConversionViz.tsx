@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useMemo, useState } from "react";
 import WorkflowFocusedViz, {
   type WorkflowTopologyCanvasProps,
@@ -6,9 +7,13 @@ import PdfConversionScene from "./PdfConversionScene";
 import { pdfConversionSpec, type PdfSource } from "./pdf-conversion-model";
 
 export default function PdfConversionViz() {
-  const [source, setSource] = useState<PdfSource>("document");
-  const [ocr, setOcr] = useState(false);
-  const [signed, setSigned] = useState(false);
+  const [source, setSource] = useSceneChoice<PdfSource>("scenario", "document", ["document","image"]);
+  const [ocrValue, setOcrValue] = useSceneChoice("ocr", "0", ["0", "1"]);
+  const ocr = ocrValue === "1";
+  const setOcr = (value: boolean) => setOcrValue(value ? "1" : "0");
+  const [signedValue, setSignedValue] = useSceneChoice("signed", "0", ["0", "1"]);
+  const signed = signedValue === "1";
+  const setSigned = (value: boolean) => setSignedValue(value ? "1" : "0");
   const effectiveOcr = source === "image" && ocr;
   const spec = useMemo(
     () => pdfConversionSpec(source, effectiveOcr, signed),

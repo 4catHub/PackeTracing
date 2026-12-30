@@ -788,7 +788,7 @@ function OwnershipBuckets({
 export default function LoadBalancingConsistentHashingViz() {
   const [scene, setScene] = useState<Scene>("scheduling");
   const [step, setStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const prefersReducedMotion = useReducedMotion();
   const reduceMotion = Boolean(prefersReducedMotion);
   const maxStep =

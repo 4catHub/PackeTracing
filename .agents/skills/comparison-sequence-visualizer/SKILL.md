@@ -28,7 +28,7 @@ Use one shared scenario whenever possible. If the failure mechanisms cannot be a
 
 ## Default composition
 
-1. minimal autoplay status with one pause/resume control and optional scenario control;
+1. compact playback status with pause/resume, stage navigation for long sequences, and scenario control if needed;
 2. full-width sequence panels stacked as separate rows on a shared top-to-bottom time axis;
 3. a concise comparison outcome row for the active beat.
 
@@ -58,10 +58,10 @@ The active beat should answer: **Which messages have completed, what state is ea
 
 ## Playback and theme
 
-- Start the aligned comparison automatically and loop the active scenario indefinitely.
-- Keep the upper playback UI to one compact pause/resume control by default. Do not expose reset, previous, or next unless precise manual stepping is essential to the comparison.
-- Scenario changes restart that scenario at its first frame and continue autoplay. The loop boundary must preserve the shared time-anchor model.
-- Reduced-motion mode still advances frames automatically, but replaces message travel and entrance animation with instant deterministic snapshots.
+- Autoplay may begin when the visualization is reached; any continuous animation must be pausable.
+- Keep a compact playback UI with pause/resume and precise step navigation for long comparisons.
+- Scenario changes restart the selected scenario at its first frame; an explicitly shared scene must open at its specified frame. The loop boundary must preserve the shared time-anchor model.
+- Reduced-motion mode starts paused where autoplay is used; manual steps replace travel and entrance animation with instant deterministic snapshots.
 - Keep the shared canvas, both sequence panels, outcome cards, and controls solid and achromatic in both themes. Do not use gradient backgrounds.
 - Lifelines, message arrows, state chips, locks, failures, and compensations may use restrained semantic colors when they improve comparison. Use the same mapping on both sides and pair color with solid/dashed lines, arrowheads, glyphs, labels, opacity, or fill pattern.
 
@@ -89,3 +89,9 @@ Configuration errors must be visible during development. Clean up timers on paus
 ## Validation
 
 Run the visualizer checks from `AGENTS.md`. Inspect happy path and failure path at wide and narrow widths in both themes. Exercise autoplay, the loop boundary, pause/resume, scenario switching, reduced motion, and route unmount. Verify the two panels remain semantically aligned rather than merely visually symmetric.
+
+
+## Reader-first integration and acceptance
+
+Follow the shared detail composition in `AGENTS.md`: short plain-text overview and key takeaways before the interactive visualization, then detailed explanation and applicable stages/references. Register the introduction in `learning-introductions.ts`. An article example and its visual trace must use matching data and labels, with simulated measurements explicitly identified. On narrow screens use readable responsive sections or an independently scrollable `ReadableDiagram` with fit and pan controls; keep page width stable. Preserve accessible control names, keyboard focus, reduced-motion behavior and light/dark readability. Proofread the visible wording and verify the browser rendering in addition to typecheck/build.
+- **PR visual evidence:** When this skill changes a visible page or interactive state, attach comparable base/head AS-IS and TO-BE browser screenshots in the PR description according to the visual-evidence rules in `AGENTS.md`. Capture representative stages and include the relevant desktop/mobile and theme conditions.

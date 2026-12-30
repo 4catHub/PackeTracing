@@ -1,3 +1,4 @@
+import ReadableDiagram from "@/components/ReadableDiagram";
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -74,7 +75,7 @@ const ROW_DEFS = [
 
 export default function CacheReplacementViz() {
   const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const totalSteps = STEPS.length;
   
   useEffect(() => {
@@ -115,7 +116,7 @@ export default function CacheReplacementViz() {
       </div>
 
       <div className="w-full max-w-[800px] overflow-hidden">
-        <svg viewBox="0 0 800 480" className="w-full h-auto">
+        <ReadableDiagram minWidth={850}><svg viewBox="0 0 800 480" className="w-full h-auto">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
               <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
@@ -261,7 +262,7 @@ export default function CacheReplacementViz() {
               </g>
             );
           })}
-        </svg>
+        </svg></ReadableDiagram>
       </div>
     </div>
   );

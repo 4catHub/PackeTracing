@@ -23,6 +23,8 @@ for (const route of routes) {
     if (!html.includes('data-testid="description-section"') || !html.includes('data-testid="visualization-panel"') || !html.includes('data-testid="reference-section"')) {
       throw new Error(`Detail body missing: ${route}`);
     }
+    const sections = ["intro-section", "takeaways-section", "visualization-panel", "description-section", "reference-section"].map(id => html.indexOf(`data-testid="${id}"`));
+    if (sections.some((position, i) => position < 0 || (i > 0 && position <= sections[i-1]))) throw new Error(`Reader-first section order mismatch: ${route}`);
     if (html.split('data-testid="comments-section"').length !== 2) {
       throw new Error(`Detail page must render exactly one comments section: ${route}`);
     }

@@ -1,3 +1,4 @@
+import { useSceneChoice } from "@/lib/scene-state";
 import { useState } from "react";
 import RansomwareScene, { type RansomwareFrame } from "./RansomwareScene";
 import WorkflowFocusedViz, { type WorkflowTopologyCanvasProps } from "./WorkflowFocusedViz";
@@ -215,7 +216,7 @@ function RansomwareCanvas({ spec, stepIndex, playing, selectFrame }: WorkflowTop
 }
 
 export default function RansomwareViz() {
-  const [mode, setMode] = useState<(typeof modes)[number]["id"]>("attack");
+  const [mode, setMode] = useSceneChoice<(typeof modes)[number]["id"]>("scenario", "attack", modes.map(mode => mode.id));
   const scene = mode === "attack" ? attack : recovery;
 
   return (

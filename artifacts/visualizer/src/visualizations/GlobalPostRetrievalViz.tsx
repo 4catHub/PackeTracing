@@ -71,7 +71,7 @@ const layouts = {
 function usePlayback() {
   const [mode, setMode] = useState<CacheMode>("miss");
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [snapshot, setSnapshot] = useState(false);
   const timing = useRef({ mode, index, remaining: phaseDuration });
   const sequence: readonly Phase[] = retrievalPhaseOrder[mode];

@@ -60,3 +60,9 @@ Keep the visualization's state labels aligned with the `ContentItem` explanation
 ## Verify
 
 Run the visualizer typecheck. For a substantial implementation, run its build with the required `PORT` and `BASE_PATH`, remembering that prebuild regenerates sitemap files. Inspect the affected route at wide and narrow widths and in both themes when browser tooling is available. Exercise play, pause, reset, completion/looping, mode changes, and route unmount.
+
+
+## Reader-first integration and acceptance
+
+Follow the shared detail composition in `AGENTS.md`: short plain-text overview and key takeaways before the interactive visualization, then detailed explanation and applicable stages/references. Register the introduction in `learning-introductions.ts`. An article example and its visual trace must use matching data and labels, with simulated measurements explicitly identified. On narrow screens use readable responsive sections or an independently scrollable `ReadableDiagram` with fit and pan controls; keep page width stable. Preserve accessible control names, keyboard focus, reduced-motion behavior and light/dark readability. Proofread the visible wording and verify the browser rendering in addition to typecheck/build.
+- **PR visual evidence:** When this skill changes a visible page or interactive state, attach comparable base/head AS-IS and TO-BE browser screenshots in the PR description according to the visual-evidence rules in `AGENTS.md`. Capture representative stages and include the relevant desktop/mobile and theme conditions.
