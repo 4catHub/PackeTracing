@@ -282,6 +282,7 @@ function Comparison({
     <section
       className="rounded-xl border border-border bg-card"
       aria-label="언어별 실측 비교"
+      data-og-focus
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-3 sm:px-4">
         <h3 className="text-sm font-bold">

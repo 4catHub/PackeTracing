@@ -2,7 +2,7 @@ import ReadableDiagram from "@/components/ReadableDiagram";
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, Activity } from "lucide-react";
-import { contentData } from "@/data/content";
+import { k8sBeforeAfterContent as k8sContent } from "@/data/content/workflows/k8s-before-after";
 
 // TAB labels for user to switch scenarios directly
 const TAB_LABELS = [
@@ -39,7 +39,6 @@ export default function K8sViz() {
   const [subStep, setSubStep] = useState(0);
 
   // Sync with steps from content.ts
-  const k8sContent = contentData.find((item) => item.slug === "k8s-before-after");
   const steps = k8sContent?.steps ?? [];
   const total = steps.length;
 

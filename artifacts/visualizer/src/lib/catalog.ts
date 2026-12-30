@@ -25,7 +25,7 @@ function variants(term: string) {
   return groups.find(group => group.includes(term)) ?? [term];
 }
 
-export function searchCatalog(items: ContentItem[], query: string, category: Category | "all" = "all") {
+export function searchCatalog<T extends Pick<ContentItem, "category" | "slug" | "title" | "subtitle" | "tags">>(items: T[], query: string, category: Category | "all" = "all") {
   const whole = normalize(query);
   const terms = query.trim().split(/\s+/).map(normalize).filter(Boolean);
   return items.flatMap((item, index) => {

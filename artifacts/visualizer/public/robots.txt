@@ -1,3 +1,5 @@
+# Public learning content, including search and answer-engine crawlers.
+# The existing unrestricted policy is preserved (including OAI-SearchBot).
 User-agent: *
 Allow: /
 

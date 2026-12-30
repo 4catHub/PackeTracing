@@ -1,10 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
-import { contentData } from "@/data/content";
+import { realtimeProtocolsContent as slugData } from "@/data/content/workflows/realtime-protocols";
 
 // content.ts에서 'realtime-protocols' 데이터 로드 및 steps 추출
-const slugData = contentData.find((d) => d.slug === "realtime-protocols");
 const SYSTEM_STEPS = slugData?.steps || [];
 
 const PROTOCOL_STEPS = [

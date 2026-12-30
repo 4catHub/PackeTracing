@@ -176,7 +176,7 @@ function TopologyScene({
     : { x: (actor.x / 100) * width, y: (actor.y / 100) * height };
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+    <section data-og-topology className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       <div className="border-b border-border px-4 py-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>

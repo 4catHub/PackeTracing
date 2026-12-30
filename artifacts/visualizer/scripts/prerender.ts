@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createServer } from "vite";
-import { SITE_ORIGIN } from "../src/lib/seo";
+import { getMetaTags, type SeoInfo } from "../src/lib/seo";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 const outputDir = path.join(rootDir, "dist/public");
@@ -24,11 +24,11 @@ const vite = await createServer({
 
 try {
   const { renderPage } = await vite.ssrLoadModule("/src/entry-server.tsx") as {
-    renderPage: (path: string) => string;
+    renderPage: (path: string) => Promise<string>;
   };
   const { allPublicPaths, getSeo, getStructuredData } = await vite.ssrLoadModule("/src/lib/seo.ts") as {
     allPublicPaths: () => string[];
-    getSeo: (path: string) => { title: string; description: string; robots: string; canonical?: string; ogType: string };
+    getSeo: (path: string) => SeoInfo;
     getStructuredData: (path: string) => unknown[];
   };
 
@@ -36,27 +36,20 @@ try {
     const seo = getSeo(urlPath);
     const content = [
       `<title>${escapeHtml(seo.title)}</title>`,
-      `<meta name="description" content="${escapeHtml(seo.description)}" />`,
-      `<meta name="robots" content="${escapeHtml(seo.robots)}" />`,
-      `<meta property="og:title" content="${escapeHtml(seo.title)}" />`,
-      `<meta property="og:description" content="${escapeHtml(seo.description)}" />`,
-      `<meta property="og:type" content="${escapeHtml(seo.ogType)}" />`,
-      `<meta property="og:image" content="${SITE_ORIGIN}/logo.png" />`,
-      `<meta name="twitter:card" content="summary" />`,
-      `<meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
-      `<meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
+      ...getMetaTags(seo).flatMap(([key, name, value]) => value === undefined ? [] : [
+        `<meta ${key}="${name}" content="${escapeHtml(value)}" />`,
+      ]),
     ];
     if (seo.canonical) {
       content.push(`<link rel="canonical" href="${escapeHtml(seo.canonical)}" />`);
-      content.push(`<meta property="og:url" content="${escapeHtml(seo.canonical)}" />`);
     }
     const json = getStructuredData(urlPath);
     if (json.length) content.push(`<script type="application/ld+json" data-packetracing-jsonld="true">${JSON.stringify(json).replace(/</g, "\\u003c")}</script>`);
     return content.join("\n    ");
   }
 
-  function renderDocument(route: string, documentTemplate: string): string {
-    const rendered = renderPage(route);
+  async function renderDocument(route: string, documentTemplate: string): Promise<string> {
+    const rendered = await renderPage(route);
     if (!rendered.includes("<h1") || !rendered.includes("</h1>")) {
       throw new Error(`SSG rendered no page heading for ${route}`);
     }
@@ -76,10 +69,14 @@ try {
     const destination = route === "/" ? path.join(outputDir, "index.html")
       : path.join(outputDir, route.slice(1), "index.html");
     fs.mkdirSync(path.dirname(destination), { recursive: true });
-    fs.writeFileSync(destination, renderDocument(route, template), "utf8");
+    const html = await renderDocument(route, template);
+    fs.writeFileSync(destination, html, "utf8");
+    // Directory-index hosts and clean-URL (.html) hosts resolve routes differently.
+    // Both representations have the same canonical URL and identical content.
+    if (route !== "/") fs.writeFileSync(path.join(outputDir, route.slice(1) + ".html"), html, "utf8");
   }
   const errorTemplate = template.replace(/<!--tracking-start-->[\s\S]*?<!--tracking-end-->/, "");
-  fs.writeFileSync(path.join(outputDir, "404.html"), renderDocument("/404.html", errorTemplate), "utf8");
+  fs.writeFileSync(path.join(outputDir, "404.html"), await renderDocument("/404.html", errorTemplate), "utf8");
   console.log(`[SSG] Generated ${pages.length} pages plus 404.html`);
 } finally {
   await vite.close();

@@ -15,10 +15,9 @@ import {
   HardDrive,
   Layers
 } from "lucide-react";
-import { contentData } from "../data/content";
+import { dbIndexingContent } from "../data/content/workflows/db-indexing";
 
 // Retrieve slug data
-const dbIndexingContent = contentData.find((item) => item.slug === "db-indexing");
 const rawSteps = dbIndexingContent?.steps || [];
 
 const steps = rawSteps.map((stepText, idx) => {

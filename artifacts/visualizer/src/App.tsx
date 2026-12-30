@@ -1,9 +1,9 @@
-import { useState, useEffect, useRef } from "react";
+import { Suspense, useState, useEffect, useRef } from "react";
 import { Link, Route, Switch, useLocation } from "wouter";
 import { Moon, Sun } from "lucide-react";
 import Home from "./pages/Home";
 import Category from "./pages/Category";
-import Detail from "./pages/Detail";
+import { articlePageFor } from "./data/article-pages";
 import NotFound from "./pages/not-found";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
@@ -80,6 +80,17 @@ function LegacyMessageDeliveryRedirect() {
   return <p className="text-sm text-muted-foreground">아키텍처 페이지로 이동 중...</p>;
 }
 
+function ArticleRoute() {
+  const [location] = useLocation();
+  const Page = articlePageFor(location);
+  if (!Page) return <NotFound />;
+  return (
+    <Suspense fallback={<p role="status" className="py-8 text-center text-sm text-muted-foreground">콘텐츠 로드 중...</p>}>
+      <Page />
+    </Suspense>
+  );
+}
+
 export default function App() {
   const [location] = useLocation();
   const mainRef = useRef<HTMLElement>(null);
@@ -111,7 +122,7 @@ export default function App() {
             <Route path="/category/:cat" component={Category} />
             <Route path="/workflows/sms-alimtalk-delivery" component={LegacyMessageDeliveryRedirect} />
             {CATEGORIES.map((category) => (
-              <Route key={category} path={`/${CONTENT_CATEGORIES[category].path}/:slug`} component={Detail} />
+              <Route key={category} path={`/${CONTENT_CATEGORIES[category].path}/:slug`} component={ArticleRoute} />
             ))}
             <Route path="/about" component={About} />
             <Route path="/contact" component={Contact} />

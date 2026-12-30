@@ -1,14 +1,13 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useLocation, Link } from "wouter";
 import { ChevronRight, Home, Loader2, ArrowRight, Link2, Bookmark } from "lucide-react";
-import { contentData } from "@/data/content";
-import { categoryForPath, CONTENT_CATEGORIES, contentPath, type CategoryPath } from "@/data/content/categories";
-import ReactMarkdown from "react-markdown";
+import { contentCatalog } from "@/data/catalog";
+import type { ContentItem } from "@/data/content/content-types";
+import { CONTENT_CATEGORIES, contentPath, type CategoryPath } from "@/data/content/categories";
 import { VISUALIZER_REGISTRY } from "@/visualizations/registry";
 import { ReactArchitectureOverview } from "@/components/overviews/ReactArchitectureOverview";
 import { UniversalOverview } from "@/components/overviews/UniversalOverview";
 import Comments from "@/components/Comments";
-import NotFound from "./not-found";
 import { getLearningIntroduction } from "@/data/content/learning-introductions";
 import { useLibraryPreferences } from "@/hooks/use-library-preferences";
 import { getContentReferences } from "@/data/content/references";
@@ -56,27 +55,29 @@ function ClientVisualization({ categoryPath, slug, animateEntry }: {
 
   return (
     <Suspense fallback={<VizFallback />}>
-      {animateEntry ? (
-        <div className="workflow-entry-panel"><Component /></div>
-      ) : (
+      <div data-testid="visualization-ready" className={animateEntry ? "workflow-entry-panel" : undefined}>
         <Component />
-      )}
+      </div>
     </Suspense>
   );
 }
 
-export default function Detail() {
+export default function Detail({ item }: { item: ContentItem }) {
   const [location] = useLocation();
-  const parts = location.split("/").filter(Boolean);
-  const categoryPath = parts[0] ?? "";
-  const slug = parts[1] ?? "";
-  const category = categoryForPath(categoryPath);
-
-  const item = contentData.find((d) => d.category === category && d.slug === slug);
+  const categoryPath = CONTENT_CATEGORIES[item.category].path;
+  const slug = item.slug;
 
   const { favorites, toggleFavorite, remember } = useLibraryPreferences();
-  useEffect(() => { if (item) remember(item.slug); }, [item?.slug]);
-  if (!item) return <NotFound />;
+  useEffect(() => { remember(item.slug); }, [item.slug]);
+  // A hash target may not have existed when a lazy SPA transition began.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      const frame = requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: "start" }));
+      return () => cancelAnimationFrame(frame);
+    }
+    return undefined;
+  }, [item.slug]);
 
   const categoryMeta = CONTENT_CATEGORIES[item.category];
   const references = getContentReferences(item);
@@ -92,7 +93,7 @@ export default function Detail() {
     ["examples", "실무 사례"], ["references", "참고 자료"],
   ];
   return (
-    <div className="detail-content max-w-5xl mx-auto space-y-5 sm:space-y-8">
+    <article className="detail-content max-w-5xl mx-auto space-y-5 sm:space-y-8" aria-labelledby="detail-title">
       {/* Breadcrumb */}
       <nav aria-label="현재 위치" className="flex items-center gap-1.5 text-sm text-muted-foreground min-w-0" data-testid="breadcrumb">
         <Link href="/" className="hover:text-foreground transition-colors flex items-center gap-1">
@@ -129,7 +130,7 @@ export default function Detail() {
           ))}
         </div>
         <div className="flex items-start justify-between gap-2">
-          <h1 className="text-2xl sm:text-3xl font-bold text-foreground leading-snug">{item.title}</h1>
+          <h1 id="detail-title" className="text-2xl sm:text-3xl font-bold text-foreground leading-snug">{item.title}</h1>
           <button type="button" aria-label="즐겨찾기" aria-pressed={favorites.includes(item.slug)} onClick={() => toggleFavorite(item.slug)}
             className="shrink-0 rounded-lg border border-border p-2.5 hover:bg-muted aria-pressed:text-primary"><Bookmark size={20} fill={favorites.includes(item.slug) ? "currentColor" : "none"}/></button>
         </div>
@@ -383,7 +384,7 @@ export default function Detail() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {item.related.map((rel) => {
                 const relatedCategory = CONTENT_CATEGORIES[rel.category];
-                const relItem = contentData.find(
+                const relItem = contentCatalog.find(
                   (d) => d.category === rel.category && d.slug === rel.slug
                 );
                 if (!relItem) return null;
@@ -425,6 +426,6 @@ export default function Detail() {
 
       <a href="#visualization" className="inline-flex text-sm text-primary underline underline-offset-2">시각화로 돌아가기</a>
       <Comments term={`${categoryMeta.path}/${item.slug}`} />
-    </div>
+    </article>
   );
 }

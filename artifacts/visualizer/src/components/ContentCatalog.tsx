@@ -1,6 +1,7 @@
 import { Link, useLocation, useSearch } from "wouter";
 import { ArrowRight, Bookmark, Search, History, X } from "lucide-react";
-import { contentData, type Category } from "@/data/content";
+import { contentCatalog } from "@/data/catalog";
+import type { Category } from "@/data/content/content-types";
 import { CATEGORIES, CONTENT_CATEGORIES, contentPath } from "@/data/content/categories";
 import { getLearningIntroduction } from "@/data/content/learning-introductions";
 import { workflowTopic, workflowTopics } from "@/data/content/workflow-topics";
@@ -24,7 +25,7 @@ export default function ContentCatalog({ category }: { category?: Category }) {
     }
     navigate(path + (updated.size ? "?" + updated.toString() : ""), { replace: true, state: window.history.state });
   }
-  const matching = searchCatalog(contentData, query, filter).filter(item => filter !== "workflow" || topic === "all" || workflowTopic(item.slug) === topic);
+  const matching = searchCatalog(contentCatalog, query, filter).filter(item => filter !== "workflow" || topic === "all" || workflowTopic(item.slug) === topic);
   const items = view === "favorites" ? matching.filter(item => favorites.includes(item.slug))
     : view === "recent" ? matching.filter(item => recent.includes(item.slug)).sort((a,b) => recent.indexOf(a.slug) - recent.indexOf(b.slug))
     : matching;

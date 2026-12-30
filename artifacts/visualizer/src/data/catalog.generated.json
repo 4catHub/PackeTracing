@@ -1,0 +1,1027 @@
+[
+  {
+    "category": "attack",
+    "slug": "leaderboardcoup",
+    "title": "LeaderboardCoup · 인기 스킬을 사칭한 공급망 공격",
+    "subtitle": "skills.sh 인기 순위에 노출된 복제본이 코딩 에이전트의 로컬 실행으로 이어진 과정",
+    "tags": [
+      "LeaderboardCoup",
+      "skills.sh",
+      "AI 에이전트",
+      "공급망 공격",
+      "Windows"
+    ],
+    "source": "./content/attacks/leaderboardcoup.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "runtime-language-benchmark",
+    "title": "프레임워크 없이 비교한 언어별 실행 시간",
+    "subtitle": "견적 CLI부터 HTTP 재고 예약과 작업 큐까지, 10개 언어 구현 실측",
+    "tags": [
+      "벤치마크",
+      "런타임",
+      "HTTP",
+      "파일 I/O",
+      "동시성",
+      "Python",
+      "C",
+      "C++",
+      "Java",
+      "Rust",
+      "JavaScript",
+      "TypeScript",
+      "PHP",
+      "Go",
+      "Kotlin"
+    ],
+    "source": "./content/workflows/runtime-language-benchmark.ts"
+  },
+  {
+    "category": "architecture",
+    "slug": "artex",
+    "title": "ARTEX의 멀티 에이전트 아키텍처",
+    "subtitle": "플래너와 워커가 두 그래프로 상태를 공유하는 구조와 국내외 악용 관측 사례",
+    "tags": [
+      "ARTEX",
+      "AI Agent",
+      "Planner–Worker",
+      "이중 그래프",
+      "위협 인텔리전스"
+    ],
+    "source": "./content/architectures/artex.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "creator-support-payments",
+    "title": "크리에이터 후원은 어떻게 결제되고 정산될까?",
+    "subtitle": "국내 PG 지급대행과 해외 직접 수납·플랫폼 수납의 결제, 후원 반영, 계좌 지급 흐름",
+    "tags": [
+      "크리에이터 후원",
+      "PG",
+      "정산",
+      "수수료"
+    ],
+    "source": "./content/workflows/creator-support-payments.ts"
+  },
+  {
+    "category": "architecture",
+    "slug": "rust-migration",
+    "title": "AI 시대의 Rust 전환: 무엇을 바꾸고 무엇을 유지할까?",
+    "subtitle": "Python·Java와 Rust의 실행·메모리 모델부터 성능 병목, 부분 전환 구조, 2026년 실제 사례까지",
+    "tags": [
+      "Rust",
+      "Python",
+      "Java",
+      "Ownership",
+      "Migration",
+      "Performance",
+      "AI Coding"
+    ],
+    "source": "./content/architectures/rust-migration.ts"
+  },
+  {
+    "category": "architecture",
+    "slug": "instagram",
+    "title": "인스타그램으로 보는 SNS 아키텍처",
+    "subtitle": "피드·스토리·릴스·DM이 API, 미디어 전송, 데이터 저장소, 이벤트 처리로 연결되는 구조",
+    "tags": [
+      "Instagram",
+      "SNS",
+      "Feed Ranking",
+      "CDN",
+      "GraphQL",
+      "Event-Driven"
+    ],
+    "source": "./content/architectures/instagram.ts"
+  },
+  {
+    "category": "architecture",
+    "slug": "sms-alimtalk-delivery",
+    "title": "문자·알림톡 발송 솔루션 아키텍처",
+    "subtitle": "운영사의 발송 시스템, 메시징 대행사, 카카오·통신망, 결과 대사·장애 복구의 기능 경계",
+    "tags": [
+      "Messaging Platform",
+      "SMS",
+      "알림톡",
+      "CP",
+      "Outbox",
+      "Webhook",
+      "Fallback",
+      "Architecture"
+    ],
+    "source": "./content/architectures/sms-alimtalk-delivery.ts"
+  },
+  {
+    "category": "attack",
+    "slug": "attack-evolution",
+    "title": "취약점 공격의 진화 · 초기 웹에서 생성형 AI까지",
+    "subtitle": "Buffer Overflow, SQL Injection, Ransomware, BOLA/IDOR와 Prompt Injection을 따라 달라진 공격 표면을 살펴봅니다.",
+    "tags": [
+      "공격 표면",
+      "웹 보안",
+      "클라우드",
+      "AI 보안"
+    ],
+    "source": "./content/attacks/attack-evolution.ts"
+  },
+  {
+    "category": "attack",
+    "slug": "ransomware",
+    "title": "랜섬웨어와 2017년 워너크라이",
+    "subtitle": "WannaCry의 자동 확산과 파일 암호화, 감염 격리부터 데이터 복원까지",
+    "tags": [
+      "랜섬웨어",
+      "WannaCry",
+      "SMBv1",
+      "사고 대응"
+    ],
+    "source": "./content/attacks/ransomware.ts"
+  },
+  {
+    "category": "failure",
+    "slug": "use-after-free",
+    "title": "Use After Free",
+    "subtitle": "해제된 메모리와 남은 참조가 만드는 수명 오류",
+    "tags": [
+      "CWE-416",
+      "C/C++",
+      "메모리 안전성",
+      "AddressSanitizer"
+    ],
+    "source": "./content/failures/use-after-free.ts"
+  },
+  {
+    "category": "attack",
+    "slug": "java-security-nov2026",
+    "title": "Java 보안 업데이트 — XXE·힙 손상·통신 경계",
+    "subtitle": "2026년 11월의 6개 CVE를 공격 조건, 구성요소 내부의 변화, 패치와 운영 확인으로 따라가기",
+    "tags": [
+      "Java",
+      "Java4Shell",
+      "XXE",
+      "SSRF",
+      "JIT",
+      "JGSS",
+      "JSSE"
+    ],
+    "source": "./content/attacks/java-security-nov2026.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "pdf-conversion",
+    "title": "문서와 사진은 어떻게 PDF가 될까?",
+    "subtitle": "원본 해석부터 페이지 배치·객체 구성·저장까지, PDF의 특징과 위변조 검증",
+    "tags": [
+      "PDF",
+      "Document",
+      "Rendering",
+      "OCR",
+      "Digital Signature"
+    ],
+    "source": "./content/workflows/pdf-conversion.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "neural-machine-translation",
+    "title": "번역기는 어떻게 다른 언어를 만들까?",
+    "subtitle": "한영·영한 예제로 보는 토큰화, 문맥 표현, Attention과 다음 토큰 생성",
+    "tags": [
+      "Translation",
+      "Transformer",
+      "Tokenization",
+      "Attention",
+      "LLM"
+    ],
+    "source": "./content/workflows/neural-machine-translation.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "huffman-coding",
+    "title": "허프만 코딩 (Huffman Coding)",
+    "subtitle": "빈도로 트리를 만들고 비트열을 인코딩·복원하는 무손실 부호화",
+    "tags": [
+      "Huffman",
+      "Compression",
+      "Greedy",
+      "Priority Queue",
+      "DEFLATE"
+    ],
+    "source": "./content/algorithms/huffman-coding.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "bloom-filter",
+    "title": "블룸 필터 (Bloom Filter)",
+    "subtitle": "비트와 해시로 존재 여부를 걸러내고, Redis에서 불필요한 DB 조회 줄이기",
+    "tags": [
+      "Bloom Filter",
+      "Redis",
+      "Hash",
+      "Probabilistic",
+      "Cache Penetration"
+    ],
+    "source": "./content/algorithms/bloom-filter.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "search-indexing",
+    "title": "검색엔진의 수집과 색인",
+    "subtitle": "웹 문서 발견부터 역색인 생성, 검색 결과 노출까지",
+    "tags": [
+      "검색엔진",
+      "크롤링",
+      "역색인",
+      "검색"
+    ],
+    "source": "./content/workflows/search-indexing.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "card-payment",
+    "title": "카드 결제 · 승인부터 상품 배송까지",
+    "subtitle": "쇼핑몰 → PG → VAN·카드사, 결제 실패와 불확실한 응답을 복구하는 과정",
+    "tags": [
+      "결제",
+      "PG",
+      "VAN",
+      "카드사",
+      "멱등성",
+      "웹훅",
+      "보안"
+    ],
+    "source": "./content/workflows/card-payment.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "web-infrastructure-evolution",
+    "title": "단일 서버에서 글로벌 서비스까지",
+    "subtitle": "가상 미디어 서비스의 11단계 성장 경로와 YouTube·Instagram·Netflix 공개 사례",
+    "tags": [
+      "인프라",
+      "스케일링",
+      "시스템 디자인",
+      "Multi-Region"
+    ],
+    "source": "./content/workflows/web-infrastructure-evolution.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "discord-voice-chat",
+    "title": "디스코드로 보는 실시간 음성 채팅",
+    "subtitle": "마이크의 소리가 디지털 패킷이 되어 상대방 스피커로 재생되기까지",
+    "tags": [
+      "Discord",
+      "VoIP",
+      "Opus",
+      "RTP",
+      "UDP",
+      "SFU",
+      "DAVE"
+    ],
+    "source": "./content/workflows/discord-voice-chat.ts"
+  },
+  {
+    "category": "architecture",
+    "slug": "shopify",
+    "title": "Shopify 아키텍처",
+    "subtitle": "구매자 접점, 상품·재고·주문 관리, 외부 연동이 연결되는 커머스 플랫폼 구조",
+    "tags": [
+      "Shopify",
+      "SaaS",
+      "Commerce",
+      "GraphQL",
+      "Product",
+      "Inventory",
+      "Checkout"
+    ],
+    "source": "./content/architectures/shopify.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "decision-model",
+    "title": "의사결정 모델과 생성형 AI",
+    "subtitle": "같은 문의에서 답변을 쓰는 흐름과 담당 큐를 고르는 흐름 · Jev와 OpenAI Decisions API",
+    "tags": [
+      "AI",
+      "Decision Model",
+      "Jev",
+      "Decisions API"
+    ],
+    "source": "./content/workflows/decision-model.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "captcha",
+    "title": "CAPTCHA는 어떻게 사람과 봇을 구분할까?",
+    "subtitle": "문제 원본 → 챌린지 생성 → 사용자 응답 → 서버 검증",
+    "tags": [
+      "Security",
+      "CAPTCHA",
+      "Bot Detection",
+      "Web"
+    ],
+    "source": "./content/workflows/captcha.ts"
+  },
+  {
+    "category": "attack",
+    "slug": "cve-2026-43499",
+    "title": "GhostLock (CVE-2026-43499) — 리눅스 커널 취약점",
+    "subtitle": "futex 대기열을 되돌릴 때 잘못된 스레드를 정리해 커널 스택 참조가 남는 과정",
+    "tags": [
+      "Linux",
+      "GhostLock",
+      "futex",
+      "rtmutex",
+      "Stack UAF",
+      "로컬 권한 상승"
+    ],
+    "source": "./content/attacks/cve-2026-43499.ts"
+  },
+  {
+    "category": "attack",
+    "slug": "redis-security-2026",
+    "title": "Redis 2026 보안 권고 — 메모리 손상과 조건부 RCE",
+    "subtitle": "2026년 5월 5일 Redis 공식 권고 · 5개 CVE의 공격 원리와 해결 과정",
+    "tags": [
+      "Redis",
+      "RESTORE",
+      "Lua",
+      "Use-After-Free",
+      "RCE",
+      "RedisTimeSeries",
+      "RedisBloom",
+      "CVE-2026-23479",
+      "CVE-2026-25243",
+      "CVE-2026-25588",
+      "CVE-2026-25589",
+      "CVE-2026-23631"
+    ],
+    "source": "./content/attacks/redis-security-2026.ts"
+  },
+  {
+    "category": "attack",
+    "slug": "nikke-supply-chain-attack",
+    "title": "공급망 공격 · NIKKE PC 런처",
+    "subtitle": "공식 CDN의 스크립트가 외부 로더를 거쳐 이용자 PC에서 실행되기까지",
+    "tags": [
+      "공급망 공격",
+      "NIKKE",
+      "CDN",
+      "MITRE ATT&CK"
+    ],
+    "source": "./content/attacks/nikke-supply-chain-attack.ts"
+  },
+  {
+    "category": "attack",
+    "slug": "log4shell",
+    "title": "Log4Shell — Log4j의 JNDI 인젝션",
+    "subtitle": "로그에 남긴 외부 입력이 어떻게 원격 코드 실행으로 이어지는가",
+    "tags": [
+      "Log4j",
+      "Log4Shell",
+      "JNDI",
+      "RCE",
+      "CVE-2021-44228",
+      "Java"
+    ],
+    "source": "./content/attacks/log4shell.ts"
+  },
+  {
+    "category": "attack",
+    "slug": "php2shell",
+    "title": "PHP2Shell — PHP 원격 코드 실행 취약점",
+    "subtitle": "2026년 10월 21일 공개 · CVE-2026-109618 / CVE-2026-109619",
+    "tags": [
+      "PHP",
+      "PHP2Shell",
+      "RCE",
+      "CVE-2026-109618",
+      "CVE-2026-109619",
+      "메모리 손상"
+    ],
+    "source": "./content/attacks/php2shell.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "mcp-tool-call",
+    "title": "MCP 연결과 도구 호출",
+    "subtitle": "서버 연결·도구 탐색부터 LLM의 선택, 실행, 결과 기반 답변까지",
+    "tags": [
+      "MCP",
+      "AI",
+      "Tool Calling",
+      "JSON-RPC"
+    ],
+    "source": "./content/workflows/mcp-tool-call.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "android-local-first-finance",
+    "title": "구독 모아보기 서비스 아키텍처",
+    "subtitle": "금융계좌 연결부터 거래 동기화, 구독 탐지·확정, 가격 변동 감지까지 이어지는 Android Local-first 서비스의 전체 데이터 흐름",
+    "tags": [
+      "Subscription",
+      "Android",
+      "Local-first",
+      "Financial Data",
+      "Room",
+      "BFF",
+      "Recurring Payment"
+    ],
+    "source": "./content/workflows/android-local-first-finance.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "react-architecture",
+    "title": "React 아키텍처 및 내부 원리",
+    "subtitle": "가상 DOM, Fiber 재조정자, 렌더/커밋 파이프라인과 모던 리액트의 진화",
+    "tags": [
+      "React",
+      "Architecture",
+      "Virtual DOM",
+      "Fiber",
+      "Reconciliation",
+      "Concurrent",
+      "RSC",
+      "Hooks"
+    ],
+    "source": "./content/workflows/react-architecture.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "messenger-file-transfer",
+    "title": "OSI 7계층과 TCP/IP 4계층: 데이터 단위 캡슐화",
+    "subtitle": "osi-7-tcpip-4-layers.pdf가 이동하며 TCP/IP 4계층 안에서 OSI 7계층의 역할을 추적합니다.",
+    "tags": [
+      "TCP/IP",
+      "OSI 7 Layers",
+      "TCP",
+      "TLS",
+      "Network"
+    ],
+    "source": "./content/workflows/messenger-file-transfer.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "virtual-threads",
+    "title": "Java Virtual Threads",
+    "subtitle": "Java 21 경량 가상 스레드의 동작 원리, I/O 동시성과 버전별 제약",
+    "tags": [
+      "Java",
+      "VirtualThreads",
+      "Concurrency",
+      "JVM"
+    ],
+    "source": "./content/workflows/virtual-threads.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "framework-rendering",
+    "title": "프론트엔드 프레임워크 렌더링",
+    "subtitle": "Vanilla JS vs React vs Vue vs Svelte 렌더링 파이프라인 비교",
+    "tags": [
+      "Frontend",
+      "Rendering",
+      "React",
+      "Vue",
+      "Svelte",
+      "DOM"
+    ],
+    "source": "./content/workflows/framework-rendering.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "google-dns",
+    "title": "주소 입력부터 페이지 렌더링까지의 전체 흐름",
+    "subtitle": "Browser → DNS → TCP → HTTP → Render",
+    "tags": [
+      "Networking",
+      "DNS",
+      "HTTP",
+      "Browser"
+    ],
+    "source": "./content/workflows/google-dns.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "rest-vs-grpc",
+    "title": "REST vs gRPC",
+    "subtitle": "자원 중심 HTTP API와 HTTP/2·Protobuf 기반 RPC 통신 비교",
+    "tags": [
+      "API",
+      "Architecture",
+      "Microservices",
+      "Protocols"
+    ],
+    "source": "./content/workflows/rest-vs-grpc.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "cicd",
+    "title": "CI/CD 파이프라인",
+    "subtitle": "Code Push → Build → Test → Deploy 자동화 흐름",
+    "tags": [
+      "DevOps",
+      "CI/CD",
+      "Automation",
+      "Pipeline"
+    ],
+    "source": "./content/workflows/cicd.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "docker-before-after",
+    "title": "Docker 적용 전/후 차이",
+    "subtitle": "배포 방식 및 유지보수(로그, 헬스체크, 볼륨) 차이 비교",
+    "tags": [
+      "Docker",
+      "Container",
+      "DevOps",
+      "Isolation",
+      "Maintenance"
+    ],
+    "source": "./content/workflows/docker-before-after.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "k8s-before-after",
+    "title": "Kubernetes 적용 전/후 차이",
+    "subtitle": "단일 서버 장애 vs 자동 복구·스케일링 클러스터 비교",
+    "tags": [
+      "Kubernetes",
+      "k8s",
+      "DevOps",
+      "Orchestration"
+    ],
+    "source": "./content/workflows/k8s-before-after.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "oauth-flow",
+    "title": "OAuth 2.0과 OIDC 소셜 로그인",
+    "subtitle": "Authorization Code + PKCE · 브라우저 리다이렉트부터 서비스 세션까지",
+    "tags": [
+      "Security",
+      "OAuth2",
+      "OIDC",
+      "PKCE"
+    ],
+    "source": "./content/workflows/oauth-flow.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "jwt-vs-session",
+    "title": "로그인 및 로그아웃 (Session vs JWT)",
+    "subtitle": "콘서트 입장권 비유로 이해하는 상태유지(Stateful) vs 무상태(Stateless) 인증 아키텍처",
+    "tags": [
+      "Security",
+      "Authentication",
+      "JWT",
+      "Session"
+    ],
+    "source": "./content/workflows/jwt-vs-session.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "realtime-protocols",
+    "title": "실시간 통신 프로토콜 비교",
+    "subtitle": "WebSocket vs SSE (Server-Sent Events) vs Polling",
+    "tags": [
+      "Networking",
+      "Real-time",
+      "WebSocket",
+      "SSE",
+      "HTTP"
+    ],
+    "source": "./content/workflows/realtime-protocols.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "websocket-chat-security",
+    "title": "WebSocket 실시간 채팅과 보안",
+    "subtitle": "연결과 방 입장부터 메시지 저장·수신·재접속까지 따라가며 서버의 검증 지점을 확인합니다",
+    "tags": [
+      "WebSocket",
+      "Realtime Chat",
+      "Authorization",
+      "CSWSH",
+      "XSS"
+    ],
+    "source": "./content/workflows/websocket-chat-security.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "https-handshake",
+    "title": "HTTPS (SSL/TLS 1.3) Handshake",
+    "subtitle": "공개키 암호화와 디피-헬만 알고리즘을 통한 보안 세션 키 합의 과정",
+    "tags": [
+      "Security",
+      "HTTPS",
+      "TLS1.3",
+      "Cryptography"
+    ],
+    "source": "./content/workflows/https-handshake.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "api-gateway",
+    "title": "API Gateway Rate Limiting",
+    "subtitle": "빨간 후드 요청의 클럽 입장기로 이해하는 Token Bucket과 HTTP 429",
+    "tags": [
+      "Gateway",
+      "Rate Limiting",
+      "Networking",
+      "Security"
+    ],
+    "source": "./content/workflows/api-gateway.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "load-balancing-consistent-hashing",
+    "title": "로드 밸런싱과 Consistent Hashing",
+    "subtitle": "Round Robin, Least Connections, 해시 링과 서버 추가 시 재분배",
+    "tags": [
+      "Load Balancing",
+      "Consistent Hashing",
+      "Round Robin",
+      "Least Connections",
+      "Distributed Systems"
+    ],
+    "source": "./content/workflows/load-balancing-consistent-hashing.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "db-replication-sharding",
+    "title": "DB Replication과 Sharding",
+    "subtitle": "같은 데이터를 복제하는 방법과 서로 다른 데이터를 분할하는 방법",
+    "tags": [
+      "Database",
+      "Replication",
+      "Sharding",
+      "High Availability",
+      "Horizontal Scaling"
+    ],
+    "source": "./content/workflows/db-replication-sharding.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "distributed-transactions-2pc-saga",
+    "title": "분산 트랜잭션: 2PC vs Saga",
+    "subtitle": "Prepare/Commit의 강한 원자성과 로컬 트랜잭션·보상의 장기 흐름 비교",
+    "tags": [
+      "Distributed Transaction",
+      "Two-Phase Commit",
+      "Saga Pattern",
+      "Consistency",
+      "Microservices"
+    ],
+    "source": "./content/workflows/distributed-transactions-2pc-saga.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "message-queue-event-driven",
+    "title": "메시지 큐와 이벤트 기반 아키텍처",
+    "subtitle": "Producer, Broker, Consumer Group, Retry, DLQ로 이해하는 비동기 처리 흐름",
+    "tags": [
+      "Message Queue",
+      "Event-Driven",
+      "Kafka",
+      "Consumer Group",
+      "DLQ",
+      "Distributed Systems"
+    ],
+    "source": "./content/workflows/message-queue-event-driven.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "event-driven-vs-polling",
+    "title": "이벤트 기반 vs 폴링: 메시지 처리 방식 비교",
+    "subtitle": "이벤트가 발생하면 바로 처리하는 방식과 일정 주기로 상태를 확인하는 방식의 흐름 비교",
+    "tags": [
+      "Event-Driven",
+      "Polling",
+      "Message Processing",
+      "Async",
+      "Latency",
+      "System Design"
+    ],
+    "source": "./content/workflows/event-driven-vs-polling.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "cdn-cache-invalidation",
+    "title": "CDN과 캐시 무효화 (Cache Invalidation)",
+    "subtitle": "브라우저 캐시, Edge POP, Origin 서버와 TTL·Purge·Stale-While-Revalidate 수명 주기",
+    "tags": [
+      "CDN",
+      "Cache-Control",
+      "Edge POP",
+      "Cache Invalidation",
+      "TTL",
+      "Stale-While-Revalidate",
+      "ETag",
+      "Networking"
+    ],
+    "source": "./content/workflows/cdn-cache-invalidation.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "proxy-vs-reverse-proxy",
+    "title": "Forward Proxy vs Reverse Proxy",
+    "subtitle": "포워드 프록시와 리버스 프록시의 구조적 차이, 장단점, 활용 용도 및 관련 네트워크 장비 비교",
+    "tags": [
+      "Proxy",
+      "Reverse Proxy",
+      "Nginx",
+      "Load Balancer",
+      "API Gateway",
+      "Caching"
+    ],
+    "source": "./content/workflows/proxy-vs-reverse-proxy.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "monolith-vs-msa",
+    "title": "모놀리식 vs 마이크로서비스 아키텍처(MSA)",
+    "subtitle": "단일 서버 내부 호출 vs 분산 서비스 간 네트워크 통신 흐름 비교",
+    "tags": [
+      "Architecture",
+      "System Design",
+      "Microservices",
+      "Monolith"
+    ],
+    "source": "./content/workflows/monolith-vs-msa.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "cap-theorem",
+    "title": "분산 시스템을 위한 CAP 정리",
+    "subtitle": "Consistency, Availability, Partition Tolerance와 CP / AP 트레이드오프 시각화",
+    "tags": [
+      "Distributed Systems",
+      "CAP Theorem",
+      "Consistency",
+      "Availability",
+      "Partition Tolerance",
+      "Database Architecture"
+    ],
+    "source": "./content/workflows/cap-theorem.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "sieve-of-eratosthenes",
+    "title": "에라토스테네스의 체",
+    "subtitle": "범위 내 모든 소수를 O(N log log N)에 찾는 고대 알고리즘",
+    "tags": [
+      "Math",
+      "Primes",
+      "Optimization"
+    ],
+    "source": "./content/algorithms/sieve-of-eratosthenes.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "bubble-sort",
+    "title": "버블 정렬",
+    "subtitle": "인접한 두 원소를 반복 비교·교환하는 기초 정렬",
+    "tags": [
+      "Sort",
+      "O(n²)",
+      "Comparison"
+    ],
+    "source": "./content/algorithms/bubble-sort.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "selection-sort",
+    "title": "선택 정렬",
+    "subtitle": "매 패스마다 최솟값을 찾아 앞으로 가져오는 정렬",
+    "tags": [
+      "Sort",
+      "O(n²)",
+      "Comparison"
+    ],
+    "source": "./content/algorithms/selection-sort.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "insertion-sort",
+    "title": "삽입 정렬",
+    "subtitle": "카드 패 정리하듯 원소를 적절한 위치에 삽입하는 정렬",
+    "tags": [
+      "Sort",
+      "O(n²)",
+      "Adaptive"
+    ],
+    "source": "./content/algorithms/insertion-sort.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "merge-sort",
+    "title": "병합 정렬",
+    "subtitle": "분할 정복으로 O(n log n)을 보장하는 안정 정렬",
+    "tags": [
+      "Sort",
+      "O(n log n)",
+      "Divide & Conquer"
+    ],
+    "source": "./content/algorithms/merge-sort.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "quick-sort",
+    "title": "퀵 정렬",
+    "subtitle": "피벗을 기준으로 분할하는 평균 O(n log n) 정렬",
+    "tags": [
+      "Sort",
+      "O(n log n)",
+      "Divide & Conquer"
+    ],
+    "source": "./content/algorithms/quick-sort.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "heap-sort",
+    "title": "힙 정렬",
+    "subtitle": "최대 힙을 활용하여 O(n log n)을 보장하는 제자리 정렬",
+    "tags": [
+      "Sort",
+      "O(n log n)",
+      "Heap"
+    ],
+    "source": "./content/algorithms/heap-sort.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "counting-sort",
+    "title": "계수 정렬",
+    "subtitle": "비교 없이 O(n+k)에 정렬하는 비교 기반 하한 극복 알고리즘",
+    "tags": [
+      "Sort",
+      "O(n+k)",
+      "Non-comparison"
+    ],
+    "source": "./content/algorithms/counting-sort.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "radix-sort",
+    "title": "기수 정렬",
+    "subtitle": "자릿수별 안정 정렬을 반복하는 O(d(n+k)) 정렬",
+    "tags": [
+      "Sort",
+      "O(dn)",
+      "Non-comparison"
+    ],
+    "source": "./content/algorithms/radix-sort.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "binary-search-lower-upper-bound",
+    "title": "이진 탐색과 Lower/Upper Bound",
+    "subtitle": "정렬된 배열의 탐색 구간을 절반씩 줄여 값과 중복 구간의 경계를 찾는 방법",
+    "tags": [
+      "Algorithm",
+      "Binary Search",
+      "Lower Bound",
+      "Upper Bound",
+      "Array"
+    ],
+    "source": "./content/algorithms/binary-search-bounds.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "prefix-sum-segment-tree",
+    "title": "누적합과 세그먼트 트리",
+    "subtitle": "같은 배열에서 구간 합을 구하고 값 하나를 바꿨을 때 다시 계산하는 범위를 비교합니다",
+    "tags": [
+      "Prefix Sum",
+      "Segment Tree",
+      "Range Query",
+      "Array"
+    ],
+    "source": "./content/algorithms/prefix-sum-segment-tree.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "dfs-vs-bfs",
+    "title": "DFS vs BFS 그래프 탐색",
+    "subtitle": "깊이 우선 탐색(Stack) vs 너비 우선 탐색(Queue)의 탐색 방식 비교",
+    "tags": [
+      "Algorithm",
+      "Graph",
+      "DFS",
+      "BFS",
+      "Traversal"
+    ],
+    "source": "./content/algorithms/dfs-vs-bfs.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "dijkstra",
+    "title": "다익스트라 최단 경로",
+    "subtitle": "단일 출발지에서 다른 모든 노드로 가는 최단 경로 탐색",
+    "tags": [
+      "Algorithm",
+      "Graph",
+      "Dijkstra",
+      "Shortest Path",
+      "Greedy"
+    ],
+    "source": "./content/algorithms/dijkstra.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "knapsack",
+    "title": "냅색 (Knapsack)",
+    "subtitle": "한정된 용량의 배낭에 담을 수 있는 물건들의 최대 가치 결정",
+    "tags": [
+      "Algorithm",
+      "Dynamic Programming",
+      "Knapsack",
+      "Optimization"
+    ],
+    "source": "./content/algorithms/knapsack.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "global-post-retrieval",
+    "title": "글로벌 게시글 조회와 캐시 지연",
+    "subtitle": "엣지 HIT와 MISS에서 첫 바이트, 본문과 이미지가 도착하기까지 걸리는 시간",
+    "tags": [
+      "Networking",
+      "CDN",
+      "HTTP Caching",
+      "Latency"
+    ],
+    "source": "./content/workflows/global-post-retrieval.ts"
+  },
+  {
+    "category": "workflow",
+    "slug": "db-indexing",
+    "title": "데이터베이스 인덱싱 처리 과정",
+    "subtitle": "B+ Tree 인덱스를 활용한 데이터 탐색 및 삽입 성능 비교 시각화",
+    "tags": [
+      "Database",
+      "Indexing",
+      "B+ Tree",
+      "Performance",
+      "Query Optimization"
+    ],
+    "source": "./content/workflows/db-indexing.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "b-plus-tree",
+    "title": "B+ 트리 탐색",
+    "subtitle": "데이터베이스와 파일 시스템의 기초가 되는 다방 자가 균형 탐색 트리",
+    "tags": [
+      "Tree",
+      "Database",
+      "Index",
+      "Search",
+      "O(log n)"
+    ],
+    "source": "./content/algorithms/b-plus-tree.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "cache-replacement",
+    "title": "캐시 교체 알고리즘 (Cache Replacement)",
+    "subtitle": "한정된 메모리 슬롯에서 효율적으로 데이터를 교체하는 5가지 알고리즘 실시간 대조",
+    "tags": [
+      "Cache",
+      "Memory",
+      "OS"
+    ],
+    "source": "./content/algorithms/cache-replacement.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "scheduling",
+    "title": "스케줄링 알고리즘 (Scheduling)",
+    "subtitle": "CPU 자원을 최적으로 할당하기 위해 경쟁하는 5가지 핵심 프로세스 스케줄러 비교",
+    "tags": [
+      "OS",
+      "CPU",
+      "Scheduling"
+    ],
+    "source": "./content/algorithms/scheduling.ts"
+  },
+  {
+    "category": "algorithm",
+    "slug": "trie",
+    "title": "트라이 (Trie)",
+    "subtitle": "문자열 검색 및 접두사 자동완성에 최적화된 트리 자료구조",
+    "tags": [
+      "Algorithm",
+      "Data Structure",
+      "Trie",
+      "String",
+      "Prefix Tree",
+      "Autocomplete"
+    ],
+    "source": "./content/algorithms/trie.ts"
+  }
+]
