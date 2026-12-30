@@ -1,4 +1,4 @@
-import { artexReferences } from "./architectures/artex";
+import { artexReferences } from "./artex-references";
 import type { ContentItem } from "./content-types";
 
 export interface ContentReference {

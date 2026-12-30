@@ -116,19 +116,43 @@ PORT=5000 BASE_PATH=/ pnpm --filter @workspace/visualizer build
 pnpm run typecheck
 ```
 
-The visualizer build runs the sitemap generator first and rewrites `public/sitemap.xml` and `public/robots.txt`. Review those generated changes rather than overwriting unrelated user edits. For UI work, also inspect the affected route at desktop and narrow widths in both themes when browser tooling is available.
+The visualizer build runs the sitemap generator first and rewrites `public/sitemap.xml`; the robots policy is maintained in `public/robots.txt`. Review those generated changes rather than overwriting unrelated user edits. For UI work, also inspect the affected route at desktop and narrow widths in both themes when browser tooling is available.
 
-## Pull request visual evidence (AS-IS / TO-BE)
+## Pull request screen comparison (AS-IS / TO-BE)
 
-- Every PR that changes a user-visible screen (layout, styling, typography, responsive behavior, navigation, visualization, or visible interaction state) must include actual browser screenshots of the before and after states in its PR description before requesting review. A textual description alone is not sufficient.
-- Capture AS-IS from the PR base revision and TO-BE from the verified PR head revision. Use the same route, viewport, theme, sample data, scroll target and interaction/frame when applicable. Label the route, viewport size, theme, visible state, and relevant difference. If the old version cannot represent the new interaction, show its closest comparable state and say why. Do not fabricate a before image for a new page; mark it as new.
-- For shared components or broad changes, select representative routes covering each material visual change; include narrow and desktop captures and both themes when responsive/theming changes are relevant. For interactive changes, capture the user-facing state that demonstrates the improvement, not merely an initial screen. More screenshots or a short recording may supplement the evidence when motion cannot be conveyed by one frame.
-- Confirm the images are readable, contain no private/sensitive information, and load in the actual PR. Prefer durable PR image attachments when available; otherwise commit reasonably sized screenshots under `docs/pr-evidence/<pr-number-or-slug>/` and embed immutable revision links in the PR description. Do not store screenshots in the deployed app's public assets.
-- Refresh the TO-BE captures and description after any later visual modification before updating the PR. If screenshots cannot be captured, report the actual blocker in the PR and do not mark the visual evidence check as passed. Non-visual changes may mark the section N/A with a reason.
-- Keep one change unit in one commit: amend the existing change commit when adding PR evidence, preserve unrelated work, and do not merge without explicit user approval. If updating an already-pushed branch, verify its current head and use a lease/expected-SHA guard.
+- For PRs changing user-visible layout, styling, responsive structure, navigation, visualization or interactions, explain the material change with concise plain-text diagrams in fenced `text` blocks (ASCII or box-drawing characters), not screen captures. Label the comparable route, viewport, theme, sample data and interaction/frame as applicable. Select the comparison format by what changed; do not reduce a visualization change to a page-layout wireframe. Combine formats only where they communicate different material changes.
+
+  | Change type | AS-IS / TO-BE format |
+  | --- | --- |
+  | Layout, responsive structure, shared UI | Region-level wireframes showing order, placement, and changes in visibility or hierarchy |
+  | Workflow, topology, attack/failure flow | Actor/node and edge diagrams with role-specific shapes (using a small legend if necessary), direction, payload, decision/fallback and boundaries where relevant |
+  | Architecture | Component/layer/dependency diagrams showing groups, responsibilities, interfaces and links |
+  | Algorithm, data placement | Matched input and representative step-by-step data states, highlighting the active operation, indices/values or placement |
+  | Motion, interaction | Comparable state/frame sequences showing the persistent elements, moving data/actors, direction, highlighted state and trigger/result or fallback; include both before and after |
+  | Color, shape, typography, spacing, styling | Before/after attribute table showing actual values or meaningful roles; diagram only if the structure also changes |
+  | Performance, loading, other measurable nonvisual changes | Before/after measured values with units and conditions; optional loading/dependency flow |
+
+- For workflow or visualization changes, name the route and actual scenario/stage being compared. Use compact legend text when a character cannot represent a visual shape, color or motion; keep labels aligned and show unchanged context needed to understand the changed element. A motion or algorithm diagram must not imply frames, transitions, actors, data or measurements that the implementation does not contain. Omit unaffected stages and redundant screenshots.
+- Base the AS-IS and TO-BE descriptions on the real base and verified head. Keep matching conditions and representative routes for shared changes, and use “new” or explain why an equivalent before state does not exist. Do not invent a visual state.
+- Browser-based validation still applies: inspect the actual behavior and design at desktop/narrow widths and in light/dark themes where relevant. Use DOM/layout/interaction checks and report the tested conditions. A text wireframe communicates structure, not pixel fidelity, motion quality or proof of browser verification. Note any unverified item or environment constraint explicitly.
+- Do not capture, upload, commit or embed AS-IS/TO-BE screenshots for routine PR evidence; use images only when the user explicitly requests them. This rule is about PR documentation, not product-generated graphics or OG visualization snapshots. Non-visual changes may mark screen comparison N/A with a reason; use a measured before/after table or textual flow if useful.
+- Refresh the diagram and validation summary after any material screen change. Keep one change unit in one commit: amend the existing change commit, preserve unrelated work, and do not merge without explicit user approval. If updating an already-pushed branch, verify its current head and use a lease/expected-SHA guard.
 
 ## Repository hygiene
 
 - Preserve unrelated changes in this frequently dirty worktree.
 - Do not edit generated `dist/`, `tsconfig.tsbuildinfo`, or dependencies under `node_modules/`.
 - `attached_assets/Visualization-Workflow-Architecture.md` is a forward-looking scene-system proposal, not a description of the current implementation. Adopt it only when the user asks for that refactor.
+
+## Sharing and search visibility
+
+- Derive article Open Graph/X titles and descriptions from the actual content title and reader-facing introduction; keep the prerendered HTML and client navigation metadata in sync through `src/lib/seo.ts`. Use canonical absolute URLs without scene/query parameters.
+- The production build must generate a 1200×630 PNG from each actual client-rendered visualization; no hand-maintained list of thumbnails or generic logo fallback for detail routes. The capture runs on loopback, blocks external requests, and does not require a separate browser download in the Linux x64 build. `CHROMIUM_PATH` can point to local Chromium for an alternate environment.
+- Keep the overview, takeaways, technical explanation, practical cases, and references in initial HTML. Use Article/TechArticle, BreadcrumbList and WebSite/CollectionPage structured data only for the corresponding visible content; do not invent authors, dates, ratings or FAQs. Preserve crawl permissions and noindex on errors.
+- `check:ssg` verifies the generated metadata, schema, canonical URLs and actual image dimensions for every indexed route. A missing visualization snapshot or mismatched clean-URL HTML alias must fail the build. Do not claim ranking or AI citation is guaranteed.
+
+## Browser bundle budgets
+
+- Keep the complete `contentData` registry available for build and content audits only. Browser catalog/search/SEO use the generated lightweight `src/data/catalog.generated.json`; regenerate it before development and production builds from the authoritative registry and preserve its ordering. New articles must export their registered item from the category module (normally named by slug).
+- Load the detail renderer and individual article data on demand; preload the matching article before SSR and direct hydration so initial HTML still contains all readable content. Keep visualizations independently lazy-loaded and avoid importing the entire content registry from a visualization.
+- Do not hide Vite size warnings by raising `chunkSizeWarningLimit`. The production bundle check enforces 500 kB per JS chunk and a 450 kB initial static JS budget, following manifest imports rather than counting only the entry file. It also verifies lazy article entries. Run `pnpm --filter @workspace/visualizer check:bundle` after a client build.

@@ -266,6 +266,7 @@ export default function HuffmanCodingViz() {
                 disabled={first < 0}
                 onClick={() => seek(first)}
                 aria-current={currentStage === i ? "step" : undefined}
+                data-og-frame={stage.label === "코드 생성" ? true : undefined}
                 className={`min-w-0 border-b-2 px-1 py-3 text-center disabled:opacity-35 sm:px-3 ${currentStage === i ? "border-primary bg-primary/5 font-semibold text-primary" : "border-transparent text-muted-foreground hover:bg-muted"}`}
               >
                 <span className="block text-xs tabular-nums opacity-70">

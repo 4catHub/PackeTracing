@@ -22,7 +22,8 @@ build = [ "pnpm", "--filter", "@workspace/visualizer", "run", "build" ]
 publicDir = "artifacts/visualizer/dist/public"
 serve = "static"
 
-# Static per-route HTML is generated at build time. No wildcard SPA rewrite.
+# Static per-route index.html and .html aliases are generated at build time.
+# Both forms have the extensionless canonical URL; no wildcard SPA rewrite.
 # Replit's actual 404 status handling must be confirmed after deployment.
 
 [services.env]

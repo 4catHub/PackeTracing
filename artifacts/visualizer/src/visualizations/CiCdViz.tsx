@@ -2,10 +2,9 @@ import ReadableDiagram from "@/components/ReadableDiagram";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
-import { contentData } from "../data/content";
+import { cicdContent } from "../data/content/workflows/cicd";
 
 // 1. contentData에서 'cicd' 데이터 디커플링 및 파싱
-const cicdContent = contentData.find((item) => item.slug === "cicd");
 const rawSteps = cicdContent?.steps || [];
 
 const steps = rawSteps.map((stepText, idx) => {

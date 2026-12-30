@@ -1,15 +1,58 @@
 import fs from "node:fs";
 import path from "node:path";
-import { allPublicPaths, getSeo, SITE_ORIGIN } from "../src/lib/seo";
+import { createHash } from "node:crypto";
+import { allPublicPaths, getSeo, getMetaTags, getStructuredData, SITE_ORIGIN } from "../src/lib/seo";
 import { CONTENT_CATEGORIES } from "../src/data/content/categories";
 
 const dir = path.resolve(import.meta.dirname, "../dist/public");
 const routes = allPublicPaths();
 let count = 0;
+const snapshotHashes = new Set<string>();
+
+function escapeHtml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function assertMeta(html: string, route: string) {
+  const seo = getSeo(route);
+  const head = html.split("</head>")[0];
+  for (const [key, name, value] of getMetaTags(seo)) {
+    const marker = `<meta ${key}="${name}"`;
+    const count = head.split(marker + " ").length - 1;
+    if (value === undefined ? count !== 0 : count !== 1 || !head.includes(`${marker} content="${escapeHtml(value)}"`)) {
+      throw new Error(`Missing, duplicate or incorrect metadata ${name}: ${route}`);
+    }
+  }
+  const json = head.match(/<script type="application\/ld\+json" data-packetracing-jsonld="true">([^<]+)<\/script>/)?.[1];
+  if (JSON.stringify(json ? JSON.parse(json) : []) !== JSON.stringify(getStructuredData(route))) {
+    throw new Error(`Invalid structured data: ${route}`);
+  }
+  const image = fs.readFileSync(path.join(dir, seo.image.path.slice(1)));
+  if (image.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" ||
+      image.readUInt32BE(16) !== seo.image.width || image.readUInt32BE(20) !== seo.image.height) {
+    throw new Error(`Missing or invalid OG image dimensions: ${route}`);
+  }
+  if (seo.ogType === "article") {
+    const hash = createHash("sha256").update(image).digest("hex");
+    if (snapshotHashes.has(hash)) throw new Error(`Duplicate visualization snapshot: ${route}`);
+    snapshotHashes.add(hash);
+    const intro = html.match(/<section[^>]*data-testid="intro-section"[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/)?.[1];
+    if (intro !== escapeHtml(seo.description).replace(/'/g, "&#x27;")) {
+      throw new Error(`Share description does not match visible overview: ${route}`);
+    }
+    if (!html.includes('id="detail-title"') || !/<article\b[^>]*\bclass="detail-content\b[^"]*"[^>]*\baria-labelledby="detail-title"/.test(html)) {
+      throw new Error(`Missing semantic article: ${route}`);
+    }
+  }
+}
 for (const route of routes) {
   const seo = getSeo(route);
   const pathname = route === "/" ? "index.html" : `${route.slice(1)}/index.html`;
   const html = fs.readFileSync(path.join(dir, pathname), "utf8");
+  assertMeta(html, route);
+  if (route !== "/" && fs.readFileSync(path.join(dir, route.slice(1) + ".html"), "utf8") !== html) {
+    throw new Error(`Clean-URL HTML alias mismatch: ${route}`);
+  }
   if (!html.includes('lang="ko"') || !html.includes('data-ssg="true"') || !html.includes("<h1")) {
     throw new Error(`SSG markup missing: ${route}`);
   }
@@ -60,6 +103,7 @@ if (sitemapDirectives.length !== 1 || sitemapDirective !== `Sitemap: ${SITE_ORIG
   throw new Error(`robots.txt must point to ${SITE_ORIGIN}/sitemap.xml`);
 }
 const notFound = fs.readFileSync(path.join(dir, "404.html"), "utf8");
+assertMeta(notFound, "/404.html");
 if (!notFound.includes('content="noindex, follow"')) {
   throw new Error("404 must be noindex");
 }
@@ -82,4 +126,4 @@ if (notFound.includes('data-testid="comments-section"')) {
 if (notFound.includes("adsbygoogle") || notFound.includes("googletagmanager")) {
   throw new Error("404 must omit AdSense and Analytics");
 }
-console.log(`[SSG validation] ${count} routes checked`);
+console.log(`[SSG validation] ${count} routes checked, ${snapshotHashes.size} unique visualization snapshots`);

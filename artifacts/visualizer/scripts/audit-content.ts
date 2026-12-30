@@ -2,6 +2,7 @@ import { getLearningIntroduction } from "../src/data/content/learning-introducti
 import { workflowTopic } from "../src/data/content/workflow-topics";
 import { searchCatalog } from "../src/lib/catalog";
 import { contentData } from "../src/data/content";
+import { contentCatalog } from "../src/data/catalog";
 import { CONTENT_CATEGORIES, categoryForPath } from "../src/data/content/categories";
 import { VISUALIZER_REGISTRY } from "../src/visualizations/registry";
 import { getContentReferences } from "../src/data/content/references";
@@ -9,6 +10,10 @@ import { getContentReferences } from "../src/data/content/references";
 const keys = new Set<string>();
 const errors: string[] = [];
 let relatedCount = 0;
+const catalogFields = ({ category, slug, title, subtitle, tags }: (typeof contentCatalog)[number] | (typeof contentData)[number]) => ({ category, slug, title, subtitle, tags });
+if (JSON.stringify(contentCatalog.map(catalogFields)) !== JSON.stringify(contentData.map(catalogFields))) {
+  errors.push("Lightweight catalog is stale; run scripts/generate-catalog.ts");
+}
 for (const item of contentData) {
   const key = `${item.category}:${item.slug}`;
   if (keys.has(key)) errors.push(`Duplicate content: ${key}`);
@@ -69,7 +74,7 @@ for (const [path, components] of Object.entries(VISUALIZER_REGISTRY)) {
   }
 }
 for (const [query, slug] of [["웹소켓", "realtime-protocols"], ["도커", "docker-before-after"], ["가상 스레드", "virtual-threads"], ["인덱스", "db-indexing"], ["버블정렬", "bubble-sort"]]) {
-  if (!searchCatalog(contentData, query).some(item => item.slug === slug)) errors.push(`Search regression: ${query} -> ${slug}`);
+  if (!searchCatalog(contentCatalog, query).some(item => item.slug === slug)) errors.push(`Search regression: ${query} -> ${slug}`);
 }
 if (errors.length) throw new Error(errors.join("\\n"));
 console.log(`[Content audit] ${contentData.length} content items, ${relatedCount} related links, all registered`);
