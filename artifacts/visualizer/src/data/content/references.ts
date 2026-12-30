@@ -346,6 +346,10 @@ export const CONTENT_REFERENCES: Record<string, readonly ContentReference[]> = {
     { title: "USACO Guide 누적합", url: "https://usaco.guide/silver/prefix-sums" },
     { title: "CP-Algorithms 세그먼트 트리", url: "https://cp-algorithms.com/data_structures/segment_tree.html" },
   ],
+  "attack:leaderboardcoup": [
+    { title: "JFrog Security Research · LeaderboardCoup 캠페인 분석과 영향 목록", url: "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" },
+    { title: "Vercel Security · skills.sh 악성 스킬 공지와 대응 안내", url: "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" },
+  ],
   "attack:attack-evolution": [
     { title: "CERT/CC · 2000년 IIS Directory Traversal", url: "https://kb.cert.org/vuls/id/111677" },
     { title: "CAIDA · 2001년 Code Red 관측", url: "https://www.caida.org/archive/code-red/" },

@@ -82,6 +82,7 @@ export const VISUALIZER_REGISTRY: Record<
     "use-after-free": lazy(() => import("@/visualizations/UseAfterFreeViz")),
   },
   attacks: {
+    leaderboardcoup: lazy(() => import("@/visualizations/LeaderboardCoupViz")),
     "attack-evolution": lazy(() => import("@/visualizations/AttackEvolutionViz")),
     ransomware: lazy(() => import("@/visualizations/RansomwareViz")),
     "java-security-nov2026": lazy(() => import("@/visualizations/JavaSecurityNov2026Viz")),

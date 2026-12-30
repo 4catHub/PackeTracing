@@ -1,3 +1,4 @@
+import { leaderboardCoupContent } from "./content/attacks/leaderboardcoup";
 import { runtimeLanguageBenchmarkContent } from "./content/workflows/runtime-language-benchmark";
 import { artexArchitectureContent } from "./content/architectures/artex";
 import { creatorSupportPaymentsContent } from "./content/workflows/creator-support-payments";
@@ -80,6 +81,7 @@ export type {
 } from "./content/content-types";
 
 export const contentData: ContentItem[] = [
+  leaderboardCoupContent,
   runtimeLanguageBenchmarkContent,
   artexArchitectureContent,
   creatorSupportPaymentsContent,
