@@ -1,4 +1,4 @@
-import { ArchitectureSelection, ArchitectureBack } from "@/components/ArchitectureSelection";
+import { ArchitectureSelection } from "@/components/ArchitectureSelection";
 import { useState } from "react";
 import {
   Activity, ArrowDown, ArrowLeft, ArrowRight, Check, Database,
@@ -297,7 +297,8 @@ export default function MessageDeliveryArchitectureViz() {
   const selectedEdges = edges.filter(edge => edge.from === selected || edge.to === selected);
 
   return <div className="space-y-6" data-testid="messaging-architecture">
-    <ArchitectureSelection inspectorId={inspectorId} name={detail.label} role={detail.role[0]} /><figure className="space-y-3" aria-labelledby="message-map-title">
+    <ArchitectureSelection name={detail.label} role={detail.role[0]} />
+    <figure className="space-y-3" aria-labelledby="message-map-title">
       <figcaption className="space-y-1">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Architecture map</p>
         <h2 id="message-map-title" className="text-lg font-bold text-foreground">문자·알림톡 발송 솔루션 구성도</h2>
@@ -382,8 +383,7 @@ export default function MessageDeliveryArchitectureViz() {
       </div>
     </section>
 
-    <section id={inspectorId} tabIndex={-1} className="space-y-3 rounded-xl border border-border bg-background p-3 sm:p-5" aria-labelledby="message-inspector-title">
-        <ArchitectureBack inspectorId={inspectorId} />
+    <section id={inspectorId} className="space-y-3 rounded-xl border border-border bg-background p-3 sm:p-5" aria-labelledby="message-inspector-title">
       <div className="space-y-1">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Component inspector</p>
         <h2 id="message-inspector-title" className="text-base font-bold">구성 요소 상세</h2>

@@ -1,4 +1,4 @@
-import { ArchitectureSelection, ArchitectureBack } from "@/components/ArchitectureSelection";
+import { ArchitectureSelection } from "@/components/ArchitectureSelection";
 import { useState } from "react";
 import {
   AppWindow, Boxes, Check, ClipboardList, CodeXml, CreditCard,
@@ -155,7 +155,8 @@ export default function ShopifyArchitectureViz() {
 
   return (
     <div className="shopify-architecture grid gap-6" data-testid="shopify-architecture">
-      <ArchitectureSelection inspectorId={inspectorId} name={selected.label} role={selected.role[0]} /><figure className="space-y-3" aria-labelledby="shopify-map-title">
+      <ArchitectureSelection name={selected.label} role={selected.role[0]} />
+      <figure className="space-y-3" aria-labelledby="shopify-map-title">
         <figcaption className="space-y-1">
           <p className="text-[11px] font-semibold tracking-widest text-muted-foreground">ARCHITECTURE MAP</p>
           <h2 id="shopify-map-title" className="text-xl font-bold">Shopify 커머스 구조도</h2>
@@ -263,11 +264,10 @@ export default function ShopifyArchitectureViz() {
       </section>
 
       <section
-        id={inspectorId} tabIndex={-1}
+        id={inspectorId}
         aria-labelledby="shopify-inspector-title"
         className="space-y-3 rounded-xl border border-border bg-background p-3 sm:p-5"
       >
-        <ArchitectureBack inspectorId={inspectorId} />
         <div>
           <p className="text-[11px] font-semibold tracking-widest text-muted-foreground">COMPONENT INSPECTOR</p>
           <h2 id="shopify-inspector-title" className="mt-1 text-base font-bold">기능 상세</h2>

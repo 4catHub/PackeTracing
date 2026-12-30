@@ -15,7 +15,7 @@ Read the repository root AGENTS.md and the current content schema, registry, rou
 
 ## Visualization layout
 
-The shared Detail page presents the overview and key takeaways before the complete diagram. Inside the visualization, place the selectable map first, followed by two exploration areas. Detailed explanation follows the inspector. Provide a selected-component role summary near the map, a focusable inspector shortcut, and a return-to-selection action.
+The shared Detail page presents the overview and key takeaways before the complete diagram. Inside the visualization, place the selectable map first, followed by two exploration areas. Detailed explanation follows the inspector. Provide a selected-component role summary near the map. Keep the inspector visible in its normal position; omit separate inspector shortcuts and return-to-selection actions.
 
 ### Architecture Map
 
@@ -28,7 +28,7 @@ The shared Detail page presents the overview and key takeaways before the comple
 ### Architecture Explorer
 
 - Below the map, collect the subset of components most useful to understand or apply the product. Use compact, keyboard-accessible component buttons with the same names and icons as the map.
-- Give map and explorer buttons short labels, visible focus, accessible selected states, and a link to the shared inspector via `aria-controls`. Keep matching options synchronized. For a map-only interface, show its detail without marking an unrelated explorer card as selected.
+- Give map and explorer buttons short labels, visible focus, accessible selected states, and an association with the shared inspector via `aria-controls`. Keep matching options synchronized. For a map-only interface, show its detail without marking an unrelated explorer card as selected.
 - Keep all options visible and show a meaningful default selection.
 
 ### Component Inspector
@@ -54,7 +54,7 @@ The shared Detail page presents the overview and key takeaways before the comple
 
 1. Register typed content under `data/content/architectures` and the top-level catalog. Bind the React and TypeScript visualization lazily under `architectures`. Use the existing route, Detail, SEO, sitemap, and content audit.
 2. Check that the audit rejects populated `steps` on Architecture items and that other categories still display their steps.
-3. Verify the map and all relationship labels at desktop and narrow widths in light and dark mode. Test selection from both the map and the explorer by mouse and keyboard, synchronized selected states, hyphen lists, in-place inspector updates, and stable map and scroll position. Verify that playback controls are absent.
+3. Verify the map and all relationship labels at desktop and narrow widths in light and dark mode. Test selection from both the map and the explorer by mouse and keyboard, synchronized selected states, hyphen lists, in-place inspector updates, and stable map and scroll position. Verify that playback controls, inspector shortcuts and return-to-selection buttons are absent, and that no unexpected control characters appear in the visualization.
 4. Run TypeScript checks, the production build, and the sitemap and content checks. Identify any unverified state explicitly.
 5. Follow the repository delivery policy for a single commit and PR review.
 

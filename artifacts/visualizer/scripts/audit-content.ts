@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { getLearningIntroduction } from "../src/data/content/learning-introductions";
 import { workflowTopic } from "../src/data/content/workflow-topics";
 import { searchCatalog } from "../src/lib/catalog";
@@ -10,6 +11,15 @@ import { getContentReferences } from "../src/data/content/references";
 const keys = new Set<string>();
 const errors: string[] = [];
 let relatedCount = 0;
+// Raw control characters accidentally pasted into JSX can render as stray glyphs.
+const visualizationDir = new URL("../src/visualizations/", import.meta.url);
+for (const file of readdirSync(visualizationDir)) {
+  if (!file.endsWith(".tsx")) continue;
+  const source = readFileSync(new URL(file, visualizationDir), "utf8");
+  if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(source)) {
+    errors.push(`Unexpected control character in visualization: ${file}`);
+  }
+}
 const catalogFields = ({ category, slug, title, subtitle, tags }: (typeof contentCatalog)[number] | (typeof contentData)[number]) => ({ category, slug, title, subtitle, tags });
 if (JSON.stringify(contentCatalog.map(catalogFields)) !== JSON.stringify(contentData.map(catalogFields))) {
   errors.push("Lightweight catalog is stale; run scripts/generate-catalog.ts");
