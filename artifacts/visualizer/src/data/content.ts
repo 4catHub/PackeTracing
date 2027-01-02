@@ -1,3 +1,4 @@
+import { umberFinchContent } from "./content/attacks/umber-finch";
 import { leaderboardCoupContent } from "./content/attacks/leaderboardcoup";
 import { runtimeLanguageBenchmarkContent } from "./content/workflows/runtime-language-benchmark";
 import { artexArchitectureContent } from "./content/architectures/artex";
@@ -81,6 +82,7 @@ export type {
 } from "./content/content-types";
 
 export const contentData: ContentItem[] = [
+  umberFinchContent,
   leaderboardCoupContent,
   runtimeLanguageBenchmarkContent,
   artexArchitectureContent,

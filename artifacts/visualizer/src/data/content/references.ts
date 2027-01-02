@@ -346,6 +346,13 @@ export const CONTENT_REFERENCES: Record<string, readonly ContentReference[]> = {
     { title: "USACO Guide 누적합", url: "https://usaco.guide/silver/prefix-sums" },
     { title: "CP-Algorithms 세그먼트 트리", url: "https://cp-algorithms.com/data_structures/segment_tree.html" },
   ],
+  "attack:umber-finch": [
+    { title: "Claude Help Center · Umber Finch 실험 중단 및 수집 범위", url: "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" },
+    { title: "LiteLoaderCC · 독립 클라이언트 분석 보고서", url: "https://github.com/LiteLoaderCC/claude-risk-control-report" },
+    { title: "LayoutXML · 로컬 실행·전송 흔적 점검", url: "https://github.com/LayoutXML/Umber-Finch-check" },
+    { title: "MindStudio · Umber Finch 동작과 독립 분석 수치", url: "https://www.mindstudio.ai/blog/anthropic-umber-finch-spyware-scandal" },
+    { title: "Claude Help Center · 별개 Sift 데이터 공유 문제", url: "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" },
+  ],
   "attack:leaderboardcoup": [
     { title: "JFrog Security Research · LeaderboardCoup 캠페인 분석과 영향 목록", url: "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" },
     { title: "Vercel Security · skills.sh 악성 스킬 공지와 대응 안내", url: "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" },
