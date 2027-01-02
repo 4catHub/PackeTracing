@@ -1,6 +1,22 @@
 [
   {
     "category": "attack",
+    "slug": "umber-finch",
+    "title": "Umber Finch · 신뢰받는 AI 앱의 비공개 기기 정보 수집",
+    "subtitle": "Claude Desktop의 Device Fingerprinting 실험과 소프트웨어 신뢰 경계",
+    "tags": [
+      "Umber Finch",
+      "Claude",
+      "Anthropic",
+      "Device Fingerprinting",
+      "Spyware",
+      "Privacy",
+      "신뢰 경계"
+    ],
+    "source": "./content/attacks/umber-finch.ts"
+  },
+  {
+    "category": "attack",
     "slug": "leaderboardcoup",
     "title": "LeaderboardCoup · 인기 스킬을 사칭한 공급망 공격",
     "subtitle": "skills.sh 인기 순위에 노출된 복제본이 코딩 에이전트의 로컬 실행으로 이어진 과정",
